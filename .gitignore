@@ -49,3 +49,10 @@ test-results/
 /captures/
 /recordings/
 /screenshots/
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+*.apk
+*.aab

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LinkDroid</string>
+    <string name="session_notification_channel_name">Desktop Session</string>
+    <string name="session_notification_channel_desc">Shows when LinkDroid Desktop USB companion session is active</string>
+</resources>
