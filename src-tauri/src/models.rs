@@ -29,7 +29,12 @@ pub struct AppError {
 }
 
 impl AppError {
-    pub fn new(code: ErrorCode, message: impl Into<String>, details: Option<String>, recoverable: bool) -> Self {
+    pub fn new(
+        code: ErrorCode,
+        message: impl Into<String>,
+        details: Option<String>,
+        recoverable: bool,
+    ) -> Self {
         Self {
             code,
             message: message.into(),

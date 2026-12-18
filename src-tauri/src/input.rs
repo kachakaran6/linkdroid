@@ -75,8 +75,16 @@ pub fn send_keyevent(serial: &str, keycode: u32) -> Result<(), AppError> {
 pub fn sanitize_adb_text(input: &str) -> String {
     input
         .chars()
-        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, ' ' | '.' | ',' | '-' | '_' | '@' | '/' | ':'))
-        .map(|c| if c == ' ' { "%s".to_string() } else { c.to_string() })
+        .filter(|c| {
+            c.is_ascii_alphanumeric() || matches!(c, ' ' | '.' | ',' | '-' | '_' | '@' | '/' | ':')
+        })
+        .map(|c| {
+            if c == ' ' {
+                "%s".to_string()
+            } else {
+                c.to_string()
+            }
+        })
         .collect()
 }
 

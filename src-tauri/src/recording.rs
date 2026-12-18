@@ -4,7 +4,7 @@ use std::process::Command;
 
 use chrono::Utc;
 
-use crate::adb::{configure_command, find_adb_path, find_scrcpy_path};
+use crate::adb::{configure_command, find_adb_path};
 use crate::mirroring::capture_adb_preview_png;
 use crate::models::{AppError, CaptureItem, ErrorCode};
 use crate::process::ProcessRegistry;
@@ -71,53 +71,27 @@ pub fn start_recording(
     let file_path = dir.join(&file_name);
     let path_str = file_path.display().to_string();
 
-    if let Some(scrcpy_path) = find_scrcpy_path() {
-        let mut cmd = Command::new(scrcpy_path);
-        cmd.args([
-            "--serial",
-            &safe_serial,
-            "--no-window",
-            "--no-audio",
-            "--max-fps",
-            &max_fps.clamp(15, 60).to_string(),
-            "--video-bit-rate",
-            &format!("{}M", bitrate_mbps.clamp(2, 24)),
-            "--record",
-            &path_str,
-        ]);
-        configure_command(&mut cmd);
-        let child = cmd.spawn().map_err(|e| {
-            AppError::new(
-                ErrorCode::RecordingWriteFailed,
-                "Failed to start scrcpy recording.",
-                Some(e.to_string()),
-                true,
-            )
-        })?;
-        registry.insert(format!("record-{}", safe_serial), child);
-    } else if let Some(adb_path) = find_adb_path() {
-        // Fallback: start ADB screenrecord on device; will be pulled on stop or kept if scrcpy absent.
-        let remote_tmp = format!("/sdcard/Download/{}", file_name);
-        let mut cmd = Command::new(adb_path);
-        cmd.args(["-s", &safe_serial, "shell", "screenrecord", &remote_tmp]);
-        configure_command(&mut cmd);
-        let child = cmd.spawn().map_err(|e| {
-            AppError::new(
-                ErrorCode::RecordingWriteFailed,
-                "Failed to start ADB screenrecord.",
-                Some(e.to_string()),
-                true,
-            )
-        })?;
-        registry.insert(format!("record-{}", safe_serial), child);
-    } else {
-        return Err(AppError::new(
+    let adb_path = find_adb_path().ok_or_else(|| {
+        AppError::new(
             ErrorCode::AdbNotFound,
-            "Neither scrcpy nor ADB was found for recording.",
+            "ADB was not found for recording.",
             None,
             true,
-        ));
-    }
+        )
+    })?;
+    let remote_tmp = format!("/sdcard/Download/{}", file_name);
+    let mut cmd = Command::new(adb_path);
+    cmd.args(["-s", &safe_serial, "shell", "screenrecord", &remote_tmp]);
+    configure_command(&mut cmd);
+    let child = cmd.spawn().map_err(|e| {
+        AppError::new(
+            ErrorCode::RecordingWriteFailed,
+            "Failed to start ADB screenrecord.",
+            Some(e.to_string()),
+            true,
+        )
+    })?;
+    registry.insert(format!("record-{}", safe_serial), child);
 
     Ok(CaptureItem {
         id: file_name.clone(),

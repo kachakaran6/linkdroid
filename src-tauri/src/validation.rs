@@ -100,12 +100,18 @@ mod tests {
 
     #[test]
     fn accepts_valid_usb_and_tcp_serials() {
-        assert_eq!(validate_device_serial("RF8M90ABCDE").unwrap(), "RF8M90ABCDE");
+        assert_eq!(
+            validate_device_serial("RF8M90ABCDE").unwrap(),
+            "RF8M90ABCDE"
+        );
         assert_eq!(
             validate_device_serial("192.168.1.42:5555").unwrap(),
             "192.168.1.42:5555"
         );
-        assert_eq!(validate_device_serial("emulator-5554").unwrap(), "emulator-5554");
+        assert_eq!(
+            validate_device_serial("emulator-5554").unwrap(),
+            "emulator-5554"
+        );
     }
 
     #[test]

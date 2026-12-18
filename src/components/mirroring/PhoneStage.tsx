@@ -208,7 +208,7 @@ export function PhoneStage({ compact = false }: PhoneStageProps) {
           </div>
         ) : previewFrameBase64 ? (
           <img
-            src={`data:image/png;base64,${previewFrameBase64}`}
+            src={`data:${previewFrameBase64.startsWith("iVBOR") ? "image/png" : "image/jpeg"};base64,${previewFrameBase64}`}
             alt="Mirrored Android screen"
             className="h-full w-full object-contain"
             draggable={false}

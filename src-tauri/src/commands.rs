@@ -1,5 +1,6 @@
 use std::path::PathBuf;
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use chrono::Utc;
 use tauri::{AppHandle, LogicalSize, Manager, Size, State, WebviewUrl, WebviewWindowBuilder};
@@ -7,8 +8,7 @@ use tauri::{AppHandle, LogicalSize, Manager, Size, State, WebviewUrl, WebviewWin
 use crate::adb::{check_adb_and_scrcpy_status, list_connected_devices, restart_adb_server};
 use crate::input::{send_keyevent, send_swipe, send_tap, send_text};
 use crate::mirroring::{
-    capture_adb_preview_png, get_device_capabilities, start_mirroring_session,
-    stop_mirroring_session,
+    base64_encode, capture_adb_preview_png, get_device_capabilities, start_first_party_stream,
 };
 use crate::models::{
     AdbStatus, AndroidDevice, AppError, CaptureItem, DeviceCapabilities, DeviceStatus,
@@ -25,6 +25,7 @@ pub struct AppState {
     pub registry: ProcessRegistry,
     pub config_path: PathBuf,
     pub preferences: Mutex<UserPreferences>,
+    pub stream_stop_flag: Mutex<Option<Arc<AtomicBool>>>,
 }
 
 #[tauri::command]
@@ -52,21 +53,31 @@ pub fn get_capabilities(
 
 #[tauri::command]
 pub fn start_mirroring(
+    app: AppHandle,
     state: State<'_, AppState>,
     device_id: String,
     config: StreamConfig,
 ) -> Result<SessionState, AppError> {
-    let layout = state
-        .preferences
-        .lock()
-        .map(|p| p.phone_window_layout.clone())
-        .unwrap_or_default();
-    start_mirroring_session(&state.registry, &device_id, &config, &layout)
+    if let Ok(mut guard) = state.stream_stop_flag.lock() {
+        if let Some(prev) = guard.take() {
+            prev.store(true, Ordering::Relaxed);
+        }
+        let flag = Arc::new(AtomicBool::new(false));
+        *guard = Some(flag.clone());
+        return start_first_party_stream(app, flag, &device_id, &config);
+    }
+    Err(AppError::new(ErrorCode::InternalError, "Stream state lock poisoned.", None, true))
 }
 
 #[tauri::command]
-pub fn stop_mirroring(state: State<'_, AppState>, session_id: String) -> bool {
-    stop_mirroring_session(&state.registry, &session_id)
+pub fn stop_mirroring(state: State<'_, AppState>, _session_id: String) -> bool {
+    if let Ok(mut guard) = state.stream_stop_flag.lock() {
+        if let Some(flag) = guard.take() {
+            flag.store(true, Ordering::Relaxed);
+            return true;
+        }
+    }
+    false
 }
 
 #[tauri::command]
@@ -128,7 +139,13 @@ pub fn start_device_recording(
         .lock()
         .map(|p| p.capture_directory.clone())
         .map_err(|_| AppError::new(ErrorCode::InternalError, "Lock poisoned", None, false))?;
-    start_recording(&state.registry, &device_id, &capture_dir, max_fps, bitrate_mbps)
+    start_recording(
+        &state.registry,
+        &device_id,
+        &capture_dir,
+        max_fps,
+        bitrate_mbps,
+    )
 }
 
 #[tauri::command]
@@ -161,11 +178,14 @@ pub fn remove_capture_item(state: State<'_, AppState>, file_path: String) -> Res
 
 #[tauri::command]
 pub fn get_preferences(state: State<'_, AppState>) -> Result<UserPreferences, AppError> {
-    state
-        .preferences
-        .lock()
-        .map(|p| p.clone())
-        .map_err(|_| AppError::new(ErrorCode::InternalError, "Failed to read preferences.", None, false))
+    state.preferences.lock().map(|p| p.clone()).map_err(|_| {
+        AppError::new(
+            ErrorCode::InternalError,
+            "Failed to read preferences.",
+            None,
+            false,
+        )
+    })
 }
 
 #[tauri::command]
@@ -217,7 +237,10 @@ pub fn run_diagnostics(state: State<'_, AppState>) -> DiagnosticReport {
 
     let mut notes = Vec::new();
     if !adb_status.available {
-        notes.push("ADB was not detected. Install Android Platform-Tools and restart LinkDroid.".to_string());
+        notes.push(
+            "ADB was not detected. Install Android Platform-Tools and restart LinkDroid."
+                .to_string(),
+        );
     }
     if !adb_status.scrcpy_available {
         notes.push("scrcpy was not detected on PATH. Live high-FPS mirroring requires scrcpy; ADB snapshot preview remains available.".to_string());
@@ -240,10 +263,7 @@ pub fn run_diagnostics(state: State<'_, AppState>) -> DiagnosticReport {
 }
 
 #[tauri::command]
-pub fn open_floating_phone_window(
-    app: AppHandle,
-    layout: WindowLayout,
-) -> Result<(), AppError> {
+pub fn open_floating_phone_window(app: AppHandle, layout: WindowLayout) -> Result<(), AppError> {
     if let Some(existing) = app.get_webview_window("phone-view") {
         let _ = existing.show();
         let _ = existing.set_focus();
@@ -298,10 +318,20 @@ pub fn set_window_always_on_top(
     always_on_top: bool,
 ) -> Result<(), AppError> {
     let win = app.get_webview_window(&label).ok_or_else(|| {
-        AppError::new(ErrorCode::InvalidInput, "Target window not found.", None, true)
+        AppError::new(
+            ErrorCode::InvalidInput,
+            "Target window not found.",
+            None,
+            true,
+        )
     })?;
     win.set_always_on_top(always_on_top).map_err(|e| {
-        AppError::new(ErrorCode::InternalError, "Failed to update always-on-top.", Some(e.to_string()), true)
+        AppError::new(
+            ErrorCode::InternalError,
+            "Failed to update always-on-top.",
+            Some(e.to_string()),
+            true,
+        )
     })
 }
 
@@ -312,49 +342,47 @@ pub fn set_window_borderless(
     borderless: bool,
 ) -> Result<(), AppError> {
     let win = app.get_webview_window(&label).ok_or_else(|| {
-        AppError::new(ErrorCode::InvalidInput, "Target window not found.", None, true)
+        AppError::new(
+            ErrorCode::InvalidInput,
+            "Target window not found.",
+            None,
+            true,
+        )
     })?;
     win.set_decorations(!borderless).map_err(|e| {
-        AppError::new(ErrorCode::InternalError, "Failed to update borderless mode.", Some(e.to_string()), true)
+        AppError::new(
+            ErrorCode::InternalError,
+            "Failed to update borderless mode.",
+            Some(e.to_string()),
+            true,
+        )
     })
 }
 
 #[tauri::command]
-pub fn set_window_compact(
-    app: AppHandle,
-    label: String,
-    compact: bool,
-) -> Result<(), AppError> {
+pub fn set_window_compact(app: AppHandle, label: String, compact: bool) -> Result<(), AppError> {
     let win = app.get_webview_window(&label).ok_or_else(|| {
-        AppError::new(ErrorCode::InvalidInput, "Target window not found.", None, true)
+        AppError::new(
+            ErrorCode::InvalidInput,
+            "Target window not found.",
+            None,
+            true,
+        )
     })?;
-    let (w, h) = if compact { (340.0, 660.0) } else { (440.0, 840.0) };
+    let (w, h) = if compact {
+        (340.0, 660.0)
+    } else {
+        (440.0, 840.0)
+    };
     win.set_size(Size::Logical(LogicalSize::new(w, h)))
         .map_err(|e| {
-            AppError::new(ErrorCode::InternalError, "Failed to resize window.", Some(e.to_string()), true)
+            AppError::new(
+                ErrorCode::InternalError,
+                "Failed to resize window.",
+                Some(e.to_string()),
+                true,
+            )
         })
 }
 
-fn base64_encode(input: &[u8]) -> String {
-    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut out = String::with_capacity(input.len().div_ceil(3) * 4);
-    for chunk in input.chunks(3) {
-        let b0 = chunk[0] as u32;
-        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
-        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
-        let triple = (b0 << 16) | (b1 << 8) | b2;
-        out.push(TABLE[((triple >> 18) & 0x3F) as usize] as char);
-        out.push(TABLE[((triple >> 12) & 0x3F) as usize] as char);
-        if chunk.len() > 1 {
-            out.push(TABLE[((triple >> 6) & 0x3F) as usize] as char);
-        } else {
-            out.push('=');
-        }
-        if chunk.len() > 2 {
-            out.push(TABLE[(triple & 0x3F) as usize] as char);
-        } else {
-            out.push('=');
-        }
-    }
-    out
-}
+

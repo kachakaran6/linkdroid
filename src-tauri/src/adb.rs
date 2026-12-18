@@ -118,7 +118,12 @@ pub fn check_adb_and_scrcpy_status() -> AdbStatus {
             match cmd.output() {
                 Ok(out) if out.status.success() => {
                     let text = String::from_utf8_lossy(&out.stdout);
-                    let first = text.lines().next().unwrap_or("ADB available").trim().to_string();
+                    let first = text
+                        .lines()
+                        .next()
+                        .unwrap_or("ADB available")
+                        .trim()
+                        .to_string();
                     (true, Some(first), None)
                 }
                 Ok(out) => (
@@ -144,7 +149,12 @@ pub fn check_adb_and_scrcpy_status() -> AdbStatus {
             match cmd.output() {
                 Ok(out) if out.status.success() => {
                     let text = String::from_utf8_lossy(&out.stdout);
-                    let first = text.lines().next().unwrap_or("scrcpy available").trim().to_string();
+                    let first = text
+                        .lines()
+                        .next()
+                        .unwrap_or("scrcpy available")
+                        .trim()
+                        .to_string();
                     (true, Some(first))
                 }
                 _ => (false, None),

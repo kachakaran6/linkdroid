@@ -33,6 +33,7 @@ pub fn run() {
                 registry: ProcessRegistry::default(),
                 config_path,
                 preferences: Mutex::new(preferences),
+                stream_stop_flag: Mutex::new(None),
             });
             Ok(())
         })

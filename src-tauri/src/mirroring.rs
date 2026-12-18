@@ -1,125 +1,144 @@
+use std::io::Read;
+use std::net::TcpStream;
 use std::process::Command;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::thread;
+use std::time::Duration;
 
 use chrono::Utc;
+use tauri::{AppHandle, Emitter};
 
-use crate::adb::{configure_command, find_adb_path, find_scrcpy_path};
+use crate::adb::{configure_command, find_adb_path};
 use crate::models::{
     AppError, DeviceCapabilities, ErrorCode, SessionState, SessionStatus, StreamConfig,
-    WindowLayout,
 };
-use crate::process::ProcessRegistry;
 use crate::validation::{validate_device_serial, validate_stream_config};
 
-/// Builds validated argument list for `scrcpy`.
-pub fn build_scrcpy_args(
-    serial: &str,
-    config: &StreamConfig,
-    layout: &WindowLayout,
-    record_path: Option<&str>,
-) -> Vec<String> {
-    let mut args = vec![
-        "--serial".to_string(),
-        serial.to_string(),
-        "--max-size".to_string(),
-        config.max_size.to_string(),
-        "--max-fps".to_string(),
-        config.max_fps.to_string(),
-        "--video-bit-rate".to_string(),
-        format!("{}M", config.video_bitrate_mbps),
-        "--video-codec".to_string(),
-        config.codec.clone(),
-        "--window-title".to_string(),
-        format!("LinkDroid — {}", serial),
-    ];
+pub const STREAM_LOCAL_PORT: u16 = 19876;
 
-    if layout.always_on_top {
-        args.push("--always-on-top".to_string());
-    }
-    if layout.borderless {
-        args.push("--window-borderless".to_string());
-    }
-    if config.show_touches {
-        args.push("--show-touches".to_string());
-    }
-    if config.stay_awake {
-        args.push("--stay-awake".to_string());
-    }
-    if config.turn_screen_off {
-        args.push("--turn-screen-off".to_string());
-    }
-    if !config.audio_enabled {
-        args.push("--no-audio".to_string());
-    }
-
-    match config.orientation.as_str() {
-        "portrait" => {
-            args.push("--lock-video-orientation=0".to_string());
-        }
-        "landscape" => {
-            args.push("--lock-video-orientation=1".to_string());
-        }
-        _ => {}
-    }
-
-    if let Some(path) = record_path {
-        args.push("--record".to_string());
-        args.push(path.to_string());
-    }
-
-    args
+#[derive(Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FramePayload {
+    pub device_id: String,
+    pub width: u32,
+    pub height: u32,
+    pub jpeg_base64: String,
 }
 
-pub fn start_mirroring_session(
-    registry: &ProcessRegistry,
+/// Checks whether `com.linkdroid.flow` (or `.debug`) is installed on the Android device.
+pub fn is_companion_installed(serial: &str) -> bool {
+    let Some(adb_path) = find_adb_path() else {
+        return false;
+    };
+    let mut cmd = Command::new(adb_path);
+    cmd.args(["-s", serial, "shell", "pm", "list", "packages", "com.linkdroid.flow"]);
+    configure_command(&mut cmd);
+    let Ok(out) = cmd.output() else {
+        return false;
+    };
+    let text = String::from_utf8_lossy(&out.stdout);
+    text.contains("com.linkdroid.flow")
+}
+
+/// Sets up `adb forward tcp:19876 localabstract:linkdroid_stream` and streams JPEG frames
+/// from our first-party Android app into the Tauri UI via `linkdroid://frame` events.
+pub fn start_first_party_stream(
+    app: AppHandle,
+    stop_flag: Arc<AtomicBool>,
     device_id: &str,
     config: &StreamConfig,
-    layout: &WindowLayout,
 ) -> Result<SessionState, AppError> {
     let safe_serial = validate_device_serial(device_id)?;
     let safe_config = validate_stream_config(config)?;
-
-    let scrcpy_path = find_scrcpy_path().ok_or_else(|| {
+    let adb_path = find_adb_path().ok_or_else(|| {
         AppError::new(
-            ErrorCode::ScrcpyNotFound,
-            "scrcpy mirroring engine was not found.",
-            Some("Install scrcpy (e.g. via `winget install Genymobile.scrcpy`) and ensure scrcpy.exe is on PATH.".to_string()),
+            ErrorCode::AdbNotFound,
+            "Android Debug Bridge (ADB) was not found.",
+            None,
             true,
         )
     })?;
 
-    let args = build_scrcpy_args(&safe_serial, &safe_config, layout, None);
-    let mut cmd = Command::new(scrcpy_path);
-    cmd.args(&args);
-    configure_command(&mut cmd);
-
-    let child = cmd.spawn().map_err(|e| {
+    let mut fwd = Command::new(&adb_path);
+    fwd.args([
+        "-s",
+        &safe_serial,
+        "forward",
+        &format!("tcp:{}", STREAM_LOCAL_PORT),
+        "localabstract:linkdroid_stream",
+    ]);
+    configure_command(&mut fwd);
+    let fwd_out = fwd.output().map_err(|e| {
         AppError::new(
             ErrorCode::StreamStartFailed,
-            "Failed to launch scrcpy mirroring engine.",
+            "Failed to establish USB ADB port forward.",
             Some(e.to_string()),
             true,
         )
     })?;
+    if !fwd_out.status.success() {
+        return Err(AppError::new(
+            ErrorCode::StreamStartFailed,
+            "ADB port forward failed. Check USB connection and authorization.",
+            Some(String::from_utf8_lossy(&fwd_out.stderr).trim().to_string()),
+            true,
+        ));
+    }
 
-    let session_id = format!("mirror-{}", safe_serial);
-    registry.insert(session_id.clone(), child);
+    let serial_clone = safe_serial.clone();
+    thread::spawn(move || {
+        while !stop_flag.load(Ordering::Relaxed) {
+            match TcpStream::connect(("127.0.0.1", STREAM_LOCAL_PORT)) {
+                Ok(mut stream) => {
+                    let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
+                    let mut header = [0u8; 12];
+                    while !stop_flag.load(Ordering::Relaxed) {
+                        if stream.read_exact(&mut header).is_err() {
+                            break;
+                        }
+                        let len = u32::from_be_bytes([header[0], header[1], header[2], header[3]]) as usize;
+                        let width = u32::from_be_bytes([header[4], header[5], header[6], header[7]]);
+                        let height = u32::from_be_bytes([header[8], header[9], header[10], header[11]]);
+
+                        if len == 0 || len > 8 * 1024 * 1024 {
+                            break;
+                        }
+                        let mut jpeg = vec![0u8; len];
+                        if stream.read_exact(&mut jpeg).is_err() {
+                            break;
+                        }
+                        let payload = FramePayload {
+                            device_id: serial_clone.clone(),
+                            width,
+                            height,
+                            jpeg_base64: base64_encode(&jpeg),
+                        };
+                        let _ = app.emit("linkdroid://frame", payload);
+                    }
+                }
+                Err(_) => {
+                    thread::sleep(Duration::from_millis(500));
+                }
+            }
+        }
+    });
 
     Ok(SessionState {
-        session_id,
+        session_id: format!("stream-{}", safe_serial),
         device_id: safe_serial,
         status: SessionStatus::Active,
         started_at: Utc::now().timestamp_millis(),
         stream_config: safe_config,
-        engine_mode: "scrcpy".to_string(),
-        message: Some("Live USB mirroring active via scrcpy.".to_string()),
+        engine_mode: "linkdroid-first-party".to_string(),
+        message: Some(
+            "Connected via LinkDroid USB stream. Tap Start Screen Sharing in LinkDroid Mobile."
+                .to_string(),
+        ),
     })
 }
 
-pub fn stop_mirroring_session(registry: &ProcessRegistry, session_id: &str) -> bool {
-    registry.stop(session_id)
-}
-
-/// Captures a single PNG frame over ADB (`exec-out screencap -p`) for preview or diagnostics.
+/// Captures a single PNG frame over ADB (`exec-out screencap -p`) for preview or screenshots.
 pub fn capture_adb_preview_png(device_id: &str) -> Result<Vec<u8>, AppError> {
     let safe_serial = validate_device_serial(device_id)?;
     let adb_path = find_adb_path().ok_or_else(|| {
@@ -155,42 +174,48 @@ pub fn capture_adb_preview_png(device_id: &str) -> Result<Vec<u8>, AppError> {
     Ok(out.stdout)
 }
 
-pub fn get_device_capabilities(device_id: &str, sdk_int: Option<u32>) -> Result<DeviceCapabilities, AppError> {
+pub fn get_device_capabilities(
+    device_id: &str,
+    sdk_int: Option<u32>,
+) -> Result<DeviceCapabilities, AppError> {
     let safe_serial = validate_device_serial(device_id)?;
-    let scrcpy_available = find_scrcpy_path().is_some();
     let adb_available = find_adb_path().is_some();
-
-    let (audio_supported, audio_reason) = match (scrcpy_available, sdk_int) {
-        (false, _) => (
-            false,
-            "Requires scrcpy 2.0+ and Android 11 (API 30) or higher.".to_string(),
-        ),
-        (true, Some(sdk)) if sdk >= 30 => (
-            true,
-            format!("Supported via scrcpy audio forwarding (Android API {}).", sdk),
-        ),
-        (true, Some(sdk)) => (
-            false,
-            format!(
-                "Android API {} detected. Audio forwarding requires Android 11 (API 30) or higher.",
-                sdk
-            ),
-        ),
-        (true, None) => (
-            false,
-            "Android API level unknown. Connect and authorize device to detect audio support."
-                .to_string(),
-        ),
-    };
+    let companion_installed = is_companion_installed(&safe_serial);
 
     Ok(DeviceCapabilities {
         device_id: safe_serial,
         adb_control: adb_available,
-        scrcpy_mirroring: scrcpy_available,
-        audio_forwarding_supported: audio_supported,
-        audio_support_reason: audio_reason,
+        scrcpy_mirroring: companion_installed,
+        audio_forwarding_supported: false,
+        audio_support_reason:
+            "First-party LinkDroid USB stream focuses on low-latency video & control; audio forwarding is gated."
+                .to_string(),
         android_sdk: sdk_int,
     })
+}
+
+pub fn base64_encode(input: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(input.len().div_ceil(3) * 4);
+    for chunk in input.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
+        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
+        let triple = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[((triple >> 18) & 0x3F) as usize] as char);
+        out.push(TABLE[((triple >> 12) & 0x3F) as usize] as char);
+        if chunk.len() > 1 {
+            out.push(TABLE[((triple >> 6) & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        if chunk.len() > 2 {
+            out.push(TABLE[(triple & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -198,30 +223,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn builds_expected_scrcpy_args() {
-        let cfg = StreamConfig {
-            max_size: 1280,
-            max_fps: 60,
-            video_bitrate_mbps: 8,
-            codec: "h264".to_string(),
-            orientation: "portrait".to_string(),
-            show_touches: true,
-            stay_awake: true,
-            turn_screen_off: false,
-            audio_enabled: false,
-        };
-        let layout = WindowLayout {
-            always_on_top: true,
-            borderless: true,
-            ..WindowLayout::default()
-        };
-        let args = build_scrcpy_args("RF8M90ABCDE", &cfg, &layout, None);
-        assert!(args.contains(&"--serial".to_string()));
-        assert!(args.contains(&"RF8M90ABCDE".to_string()));
-        assert!(args.contains(&"--always-on-top".to_string()));
-        assert!(args.contains(&"--window-borderless".to_string()));
-        assert!(args.contains(&"--show-touches".to_string()));
-        assert!(args.contains(&"--no-audio".to_string()));
-        assert!(args.contains(&"--lock-video-orientation=0".to_string()));
+    fn encodes_base64_cleanly() {
+        assert_eq!(base64_encode(b"linkdroid"), "bGlua2Ryb2lk");
     }
 }

@@ -87,24 +87,17 @@ export function DeviceDashboardScreen() {
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-[var(--text-secondary)]">
-              Mirroring Engine (scrcpy)
+              Mirroring Engine
             </span>
-            <span
-              className={cn(
-                "rounded px-2 py-0.5 text-[11px] font-medium",
-                adbStatus?.scrcpyAvailable
-                  ? "bg-[var(--status-success)]/15 text-[var(--status-success)]"
-                  : "bg-[var(--status-warning)]/15 text-[var(--status-warning)]"
-              )}
-            >
-              {adbStatus?.scrcpyAvailable ? "Ready" : "Not Installed"}
+            <span className="rounded bg-[var(--status-success)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--status-success)]">
+              First-Party
             </span>
           </div>
           <div className="mt-1.5 truncate font-mono text-[12px] text-[var(--text-primary)]">
-            {adbStatus?.scrcpyVersion || "Install scrcpy for 60 FPS live mirroring"}
+            LinkDroid USB Stream (com.linkdroid.flow)
           </div>
           <div className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">
-            {adbStatus?.scrcpyPath || "ADB snapshot preview & remote control remain available"}
+            Built-in MediaProjection over ADB USB forward — zero third-party mirroring apps
           </div>
         </div>
       </div>

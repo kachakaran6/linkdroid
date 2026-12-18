@@ -1,5 +1,7 @@
 import { useEffect } from "react";
+import { listen } from "@tauri-apps/api/event";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { isTauriRuntime } from "@/services/native-api";
 import { StatusBanner } from "@/components/layout/StatusBanner";
 import { RecordingConfirmModal } from "@/components/recording/RecordingConfirmModal";
 import { AboutScreen } from "@/features/about/AboutScreen";
@@ -53,10 +55,18 @@ export function App() {
     }
   }, [theme]);
 
-  // Initial load
+  // Initial load & first-party USB frame listener
   useEffect(() => {
     void loadPreferences();
     void refreshAdbAndDevices();
+
+    if (!isTauriRuntime()) return;
+    const unlistenPromise = listen<{ jpegBase64: string }>("linkdroid://frame", (event) => {
+      useAppStore.setState({ previewFrameBase64: event.payload.jpegBase64 });
+    });
+    return () => {
+      void unlistenPromise.then((fn) => fn());
+    };
   }, [loadPreferences, refreshAdbAndDevices]);
 
   // Global keyboard shortcuts
