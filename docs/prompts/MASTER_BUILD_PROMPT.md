@@ -18,7 +18,7 @@ Rules:
 - Do not implement multiple roadmap tasks in one run.
 - Do not add unapproved dependencies.
 - Do not refactor unrelated files.
-- Do not change package identity `com.samyukt.droidflow`.
+- Do not change package identity `com.samyukt.linkdroid`.
 - Do not fabricate commands, test results, device support or performance claims.
 - Do not bypass Android permissions or protected-screen restrictions.
 - Do not commit, push or publish unless explicitly instructed.

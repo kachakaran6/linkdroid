@@ -1,7 +1,7 @@
 # HANDOVER — Living Project Context
 
 **Last updated:** 2026-12-18  
-**Project:** LinkDroid (`com.samyukt.droidflow`)  
+**Project:** LinkDroid (`com.samyukt.linkdroid`)  
 **Tagline:** Your Android. Your Desktop. Connected.  
 **Target:** Android phone to Windows 10/11 over USB  
 **Current repository stage:** Initial Tauri 2 + React + TypeScript + Rust implementation scaffolded and frontend verified
@@ -23,7 +23,7 @@
   - `npm run build` — production bundle built (`dist/`)
 
 ## Implemented (Rust / Tauri Native Backend — Pending Windows SDK Linker)
-- `src-tauri/` scaffolded with `Cargo.toml`, `tauri.conf.json` (`com.samyukt.droidflow`), `capabilities/default.json`, and `src-tauri/icons/`.
+- `src-tauri/` scaffolded with `Cargo.toml`, `tauri.conf.json` (`com.samyukt.linkdroid`), `capabilities/default.json`, and `src-tauri/icons/`.
 - Modules implemented: `models.rs`, `validation.rs`, `process.rs` (supervised child registry + `RunEvent::Exit` cleanup), `adb.rs`, `mirroring.rs`, `input.rs`, `recording.rs`, `settings.rs`, `commands.rs`, `lib.rs`, `main.rs`.
 
 ## Known Blockers & Unverified Items

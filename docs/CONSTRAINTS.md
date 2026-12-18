@@ -8,7 +8,7 @@ Until an owner explicitly approves a change, do not:
 - Rewrite, delete, rename, or bulk-format repository governance documents.
 - Replace the mirroring engine or change the ADB/scrcpy protocol implementation.
 - Change the Tauri/Rust command boundary or IPC contract.
-- Change package identity `com.samyukt.droidflow`.
+- Change package identity `com.samyukt.linkdroid`.
 - Change app identity, signing configuration, release workflow, update signing, or installer identity.
 - Add a cloud service, account system, telemetry, analytics, crash uploader, or remote-control server.
 - Add a database or sync user data to a remote service.

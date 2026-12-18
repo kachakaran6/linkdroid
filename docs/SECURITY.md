@@ -1,6 +1,6 @@
 # SECURITY — Security and Privacy Model
 
-LinkDroid (`com.samyukt.droidflow`) is a **local-first** Windows desktop utility.
+LinkDroid (`com.samyukt.linkdroid`) is a **local-first** Windows desktop utility.
 
 ## 1. Core Security Principles
 

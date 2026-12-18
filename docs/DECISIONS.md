@@ -40,6 +40,6 @@ Record the reason behind each important choice. Add new entries; do not silently
 
 ## ADR-007 — Package identifier
 **Status:** Accepted  
-**Decision:** Reserve `com.samyukt.droidflow` as the Android companion/package identity if an Android package is built.  
+**Decision:** Reserve `com.samyukt.linkdroid` as the Android companion/package identity if an Android package is built.  
 **Why:** The requested identifier is part of product identity.  
 **Trade-off:** The Windows executable and installer have their own Windows app identity; do not assume Android package IDs automatically define Windows bundle IDs.

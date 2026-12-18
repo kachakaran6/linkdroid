@@ -24,7 +24,7 @@ export function AboutScreen() {
           <div className="rounded-lg bg-[var(--bg-app)] p-3">
             <div className="text-[11.5px] text-[var(--text-secondary)]">Package Identity</div>
             <div className="font-mono font-medium text-[var(--text-primary)]">
-              com.samyukt.droidflow
+              com.samyukt.linkdroid
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 {
   "project": "DroidFlow",
-  "package_identity": "com.samyukt.droidflow",
+  "package_identity": "com.samyukt.linkdroid",
   "target_platforms": [
     "Android",
     "Windows 10/11"

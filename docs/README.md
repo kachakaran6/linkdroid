@@ -1,6 +1,6 @@
 # DroidFlow
 
-**Package ID:** `com.samyukt.droidflow`  
+**Package ID:** `com.samyukt.linkdroid`  
 **Product:** Android-to-Windows USB screen sharing and presentation utility  
 **Repository status:** Documentation and repository-governance starter pack  
 **Initial release target:** `v0.1.0-alpha.1`

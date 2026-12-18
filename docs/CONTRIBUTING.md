@@ -1,6 +1,6 @@
 # CONTRIBUTING — LinkDroid
 
-Thank you for contributing to LinkDroid (`com.samyukt.droidflow`).
+Thank you for contributing to LinkDroid (`com.samyukt.linkdroid`).
 
 ## Before You Start
 

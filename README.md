@@ -2,7 +2,7 @@
 
 **Your Android. Your Desktop. Connected.**
 
-- **Package ID:** `com.samyukt.droidflow`
+- **Package ID:** `com.samyukt.linkdroid`
 - **Target Platform:** Windows 10 and Windows 11 (Android phones over USB)
 - **Repository:** https://github.com/kachakaran6/linkdroid
 

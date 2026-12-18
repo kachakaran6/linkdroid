@@ -1,6 +1,6 @@
 # TESTING — QA and Device Verification Matrix
 
-This document defines the automated checks and manual/device verification matrix for LinkDroid (`com.samyukt.droidflow`).
+This document defines the automated checks and manual/device verification matrix for LinkDroid (`com.samyukt.linkdroid`).
 
 > **Rule:** Never mark a test or device as verified unless it was actually executed after the latest relevant change.
 
