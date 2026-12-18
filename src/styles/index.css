@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #171A21;
+  --text-secondary: #687080;
+  --border-subtle: #E4E7EC;
+  --accent-primary: #356AE6;
+  --accent-hover: #2957C7;
+  --accent-muted: rgba(53, 106, 230, 0.1);
+  --status-success: #16845B;
+  --status-warning: #A96B12;
+  --status-danger: #C43D4B;
+  --shadow-subtle: 0 1px 2px rgba(23, 26, 33, 0.06), 0 1px 3px rgba(23, 26, 33, 0.04);
+  --shadow-elevated: 0 8px 24px rgba(23, 26, 33, 0.08);
+}
+
+.dark {
+  --bg-app: #111318;
+  --bg-surface: #1A1D24;
+  --bg-elevated: #222630;
+  --text-primary: #F3F4F6;
+  --text-secondary: #A1A8B5;
+  --border-subtle: #303642;
+  --accent-primary: #7C9EFF;
+  --accent-hover: #96B2FF;
+  --accent-muted: rgba(124, 158, 255, 0.14);
+  --status-success: #16845B;
+  --status-warning: #A96B12;
+  --status-danger: #C43D4B;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
