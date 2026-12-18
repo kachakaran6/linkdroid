@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" role="img" aria-labelledby="title">
+  <title id="title">DroidFlow</title>
+  <g transform="translate(8 6) scale(.48)">
+    <rect x="19" y="42" width="91" height="172" rx="18" fill="none" stroke="#356AE6" stroke-width="12"/>
+    <path d="M47 65h35M57 190h15" stroke="#356AE6" stroke-width="8" stroke-linecap="round"/>
+    <rect x="145" y="65" width="94" height="104" rx="10" fill="none" stroke="#171A21" stroke-width="12"/>
+    <path d="M192 170v24m-27 0h54" stroke="#171A21" stroke-width="12" stroke-linecap="round"/>
+    <path d="M110 128h35m-12-12 12 12-12 12" fill="none" stroke="#356AE6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="150" y="91" font-family="Inter, Segoe UI, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#171A21">DroidFlow</text>
+</svg>

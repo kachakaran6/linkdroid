@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+vendor/
+
+# Builds
+dist/
+build/
+target/
+src-tauri/target/
+out/
+release/
+*.msi
+*.exe
+*.dmg
+*.AppImage
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+secrets/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+.cache/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Local user data / captures
+captures/
+recordings/
+screenshots/
