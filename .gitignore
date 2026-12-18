@@ -46,6 +46,6 @@ playwright-report/
 test-results/
 
 # Local user data / captures
-captures/
-recordings/
-screenshots/
+/captures/
+/recordings/
+/screenshots/
