@@ -45,7 +45,11 @@ Record the reason behind each important choice. Add new entries; do not silently
 **Trade-off:** Keep both identifiers documented across `tauri.conf.json` and `android/app/build.gradle.kts`.
 
 ## ADR-008 — Android companion complements ADB/scrcpy (Architecture A)
-**Status:** Accepted  
-**Decision:** LinkDroid Mobile (`com.linkdroid.flow`) complements the desktop ADB/scrcpy mirroring engine rather than implementing a duplicate MediaProjection video-streaming pipeline.  
-**Why:** LinkDroid Desktop already manages USB discovery via ADB and high-FPS video/input via scrcpy. Duplicating a second screen-capture engine on Android would add battery drain, MediaProjection consent friction on every session, and maintenance overhead.  
-**Trade-off:** Live video mirroring continues to rely on ADB + scrcpy; the Android app provides onboarding, USB debugging diagnostics, hardware/codec capability reporting, a visible Foreground Service session indicator, and a local USB-forwarded (`localabstract:linkdroid_companion`) status bridge.
+**Status:** Superseded by ADR-009  
+**Decision:** Originally proposed complementing third-party scrcpy.
+
+## ADR-009 — First-party MediaProjection streaming (Zero third-party mirroring apps)
+**Status:** Accepted (Owner-directed)  
+**Decision:** LinkDroid Mobile (`com.linkdroid.flow`) captures the Android screen directly using Android's official `MediaProjection` + `VirtualDisplay` + `ImageReader` inside `CompanionSessionService`, and streams frames over `localabstract:linkdroid_stream` forwarded via `adb forward` directly into LinkDroid Desktop's `PhoneStage` and `FloatingPhoneWindow`.  
+**Why:** The repository owner requires 100% first-party software with zero third-party mirroring executables (`scrcpy` removed and uninstalled).  
+**Trade-off:** Requires the user to tap "Start Screen Sharing" in LinkDroid Mobile once per session to grant Android's `MediaProjection` consent.
