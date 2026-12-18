@@ -61,8 +61,8 @@ pub fn start_recording(
     registry: &ProcessRegistry,
     device_id: &str,
     capture_dir: &str,
-    max_fps: u32,
-    bitrate_mbps: u32,
+    _max_fps: u32,
+    _bitrate_mbps: u32,
 ) -> Result<CaptureItem, AppError> {
     let safe_serial = validate_device_serial(device_id)?;
     let dir = ensure_capture_dir(capture_dir)?;

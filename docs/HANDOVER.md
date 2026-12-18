@@ -21,6 +21,8 @@
   - `npm run typecheck` — 0 errors
   - `npm test` — 6/6 tests passed (`src/test/app.test.tsx`)
   - `npm run build` — production bundle built (`dist/`)
+  - `cargo test --manifest-path src-tauri/Cargo.toml` (`stable-x86_64-pc-windows-gnu`) — **8/8 tests passed**
+  - `npm run tauri build` — **Built** `src-tauri\target\release\linkdroid.exe` and NSIS installer `src-tauri\target\release\bundle\nsis\LinkDroid_0.1.0-alpha.1_x64-setup.exe`
 
 ## Implemented (Rust / Tauri Native Backend — Pending Windows SDK Linker)
 - `src-tauri/` scaffolded with `Cargo.toml`, `tauri.conf.json` (`com.samyukt.linkdroid`), `capabilities/default.json`, and `src-tauri/icons/`.

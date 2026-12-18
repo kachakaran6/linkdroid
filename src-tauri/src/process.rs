@@ -30,6 +30,7 @@ impl ProcessRegistry {
         false
     }
 
+    #[allow(dead_code)]
     pub fn is_running(&self, key: &str) -> bool {
         if let Ok(mut guard) = self.processes.lock() {
             if let Some(child) = guard.get_mut(key) {
