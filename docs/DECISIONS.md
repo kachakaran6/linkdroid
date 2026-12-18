@@ -40,6 +40,12 @@ Record the reason behind each important choice. Add new entries; do not silently
 
 ## ADR-007 — Package identifier
 **Status:** Accepted  
-**Decision:** Reserve `com.samyukt.linkdroid` as the Android companion/package identity if an Android package is built.  
-**Why:** The requested identifier is part of product identity.  
-**Trade-off:** The Windows executable and installer have their own Windows app identity; do not assume Android package IDs automatically define Windows bundle IDs.
+**Decision:** Reserve `com.samyukt.linkdroid` for the Windows desktop bundle and `com.linkdroid.flow` for the Android mobile companion application.  
+**Why:** Aligns the desktop and mobile identifiers cleanly with LinkDroid.  
+**Trade-off:** Keep both identifiers documented across `tauri.conf.json` and `android/app/build.gradle.kts`.
+
+## ADR-008 — Android companion complements ADB/scrcpy (Architecture A)
+**Status:** Accepted  
+**Decision:** LinkDroid Mobile (`com.linkdroid.flow`) complements the desktop ADB/scrcpy mirroring engine rather than implementing a duplicate MediaProjection video-streaming pipeline.  
+**Why:** LinkDroid Desktop already manages USB discovery via ADB and high-FPS video/input via scrcpy. Duplicating a second screen-capture engine on Android would add battery drain, MediaProjection consent friction on every session, and maintenance overhead.  
+**Trade-off:** Live video mirroring continues to rely on ADB + scrcpy; the Android app provides onboarding, USB debugging diagnostics, hardware/codec capability reporting, a visible Foreground Service session indicator, and a local USB-forwarded (`localabstract:linkdroid_companion`) status bridge.

@@ -31,5 +31,14 @@
 2. **scrcpy not on PATH:** `adb` (`1.0.41` / `35.0.2-12147458`) is installed, but `scrcpy` is not installed on this machine.
 3. **Physical Android device testing:** `adb devices -l` returned 0 attached devices during this session. Real-device USB mirroring, input forwarding, rotation, and conferencing window-sharing remain unverified.
 
+## Completed & Verified (Android Mobile — `android/`)
+- **Package ID:** `com.linkdroid.flow` (`com.linkdroid.flow.debug` for debug builds)
+- **Architecture:** Architecture A (complements desktop ADB/scrcpy; no duplicate video capture).
+- **Modules:** Jetpack Compose + Material 3 design system (`core/designsystem`), Navigation Compose (`core/navigation`), DataStore preferences & session history (`data/local`), `DeviceInspector` (`data/device`), `PermissionHelper` (`core/permissions`), `CompanionSessionService` + `CompanionSocketServer` (`service/`), and all 9 screens (`Onboarding`, `Home`, `ConnectWindows`, `ScreenSharing`, `Permissions`, `Sessions`, `DeviceInfo`, `Privacy`, `Settings`).
+- **Android Checks Passed (2026-12-18):**
+  - `.\gradlew.bat testDebugUnitTest assembleDebug` — **Passed**
+  - `.\gradlew.bat connectedDebugAndroidTest` on physical `I2011` (Android 13, `3086027538000H5`) — **2/2 passed**
+  - `.\gradlew.bat installDebug assembleRelease` — **Passed** (R8 + `lintVitalRelease` clean; launched on `I2011`)
+
 ## Next Single Task
 Install the Windows 10/11 SDK in Visual Studio 2022 Build Tools, run `cargo test --manifest-path src-tauri/Cargo.toml` and `npm run tauri dev`, and validate ADB/scrcpy mirroring against a physical Android device.
