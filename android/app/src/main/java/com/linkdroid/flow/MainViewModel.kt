@@ -22,6 +22,7 @@ data class LinkDroidUiState(
     val preferences: AppPreferences = AppPreferences(),
     val deviceInfo: DeviceHardwareInfo? = null,
     val sessionActive: Boolean = false,
+    val screenStreamingActive: Boolean = false,
     val sessionStartedAtMillis: Long? = null,
     val sessionHistory: List<SessionRecord> = emptyList(),
     val permissions: List<PermissionStatusItem> = emptyList(),
@@ -41,13 +42,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         prefsRepo.preferences,
         _deviceInfo,
         CompanionSessionService.isRunning,
+        CompanionSessionService.isStreamingScreen,
         CompanionSessionService.startedAtMillis,
         prefsRepo.sessionHistory,
-    ) { prefs, info, active, startedAt, history ->
+    ) { values ->
+        val prefs = values[0] as AppPreferences
+        val info = values[1] as DeviceHardwareInfo?
+        val active = values[2] as Boolean
+        val streaming = values[3] as Boolean
+        val startedAt = values[4] as Long?
+        @Suppress("UNCHECKED_CAST")
+        val history = values[5] as List<SessionRecord>
         LinkDroidUiState(
             preferences = prefs,
             deviceInfo = info,
             sessionActive = active,
+            screenStreamingActive = streaming,
             sessionStartedAtMillis = startedAt,
             sessionHistory = history,
             permissions = PermissionHelper.buildPermissionList(app, active),
@@ -104,6 +114,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     transport = "USB (ADB / scrcpy)",
                     desktopName = "Windows Desktop",
                     status = "Active",
+                ),
+            )
+        }
+    }
+
+    fun startScreenSharingWithProjection(resultCode: Int, data: android.content.Intent) {
+        CompanionSessionService.startWithProjection(app, resultCode, data)
+        val now = System.currentTimeMillis()
+        viewModelScope.launch {
+            prefsRepo.recordSession(
+                SessionRecord(
+                    id = UUID.randomUUID().toString().take(8),
+                    startedAtMillis = now,
+                    transport = "USB (LinkDroid First-Party Stream)",
+                    desktopName = "Windows Desktop",
+                    status = "Streaming",
                 ),
             )
         }

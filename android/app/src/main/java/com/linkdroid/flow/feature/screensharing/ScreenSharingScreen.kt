@@ -1,6 +1,11 @@
 package com.linkdroid.flow.feature.screensharing
 
+import android.app.Activity
+import android.content.Context
 import android.content.res.Configuration
+import android.media.projection.MediaProjectionManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,10 +16,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.linkdroid.flow.LinkDroidUiState
 import com.linkdroid.flow.core.designsystem.KeyValueRow
@@ -25,9 +32,10 @@ import com.linkdroid.flow.core.designsystem.StatusPill
 @Composable
 fun ScreenSharingScreen(
     uiState: LinkDroidUiState,
-    onStartSession: () -> Unit,
+    onStartScreenProjection: (Int, android.content.Intent) -> Unit,
     onStopSession: () -> Unit,
 ) {
+    val context = LocalContext.current
     val ext = LocalLinkDroidColors.current
     val info = uiState.deviceInfo
     val orientation = LocalConfiguration.current.orientation
@@ -35,6 +43,15 @@ fun ScreenSharingScreen(
         "Landscape"
     } else {
         "Portrait"
+    }
+
+    val projectionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        val data = result.data
+        if (result.resultCode == Activity.RESULT_OK && data != null) {
+            onStartScreenProjection(result.resultCode, data)
+        }
     }
 
     Column(
@@ -46,7 +63,7 @@ fun ScreenSharingScreen(
     ) {
         Text("Screen Sharing", style = MaterialTheme.typography.headlineSmall)
         Text(
-            text = "Architecture A: USB mirroring is driven by LinkDroid Desktop via ADB & scrcpy.",
+            text = "First-party LinkDroid USB streaming via Android MediaProjection. Zero third-party mirroring apps required.",
             style = MaterialTheme.typography.bodySmall,
             color = ext.textSecondary,
         )
@@ -56,24 +73,30 @@ fun ScreenSharingScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Companion Session", style = MaterialTheme.typography.titleMedium)
+                Text("Live USB Stream", style = MaterialTheme.typography.titleMedium)
                 StatusPill(
-                    label = if (uiState.sessionActive) "Active" else "Idle",
-                    color = if (uiState.sessionActive) ext.success else ext.textSecondary,
+                    label = if (uiState.screenStreamingActive) "Streaming" else if (uiState.sessionActive) "Ready" else "Idle",
+                    color = if (uiState.screenStreamingActive) ext.success else ext.textSecondary,
                 )
             }
             Text(
-                text = "Start the companion service to keep a visible session indicator on your phone and expose hardware capabilities over USB to LinkDroid Desktop.",
+                text = "Tap Start Screen Sharing to grant Android screen-capture consent and stream frames directly over USB to LinkDroid Desktop.",
                 style = MaterialTheme.typography.bodySmall,
                 color = ext.textSecondary,
             )
-            if (uiState.sessionActive) {
-                Button(onClick = onStopSession, modifier = Modifier.fillMaxWidth()) {
-                    Text("Stop Companion Session")
+            if (uiState.screenStreamingActive) {
+                OutlinedButton(onClick = onStopSession, modifier = Modifier.fillMaxWidth()) {
+                    Text("Stop Screen Sharing")
                 }
             } else {
-                Button(onClick = onStartSession, modifier = Modifier.fillMaxWidth()) {
-                    Text("Start Companion Session")
+                Button(
+                    onClick = {
+                        val mpm = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                        projectionLauncher.launch(mpm.createScreenCaptureIntent())
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Start Screen Sharing")
                 }
             }
         }
@@ -88,10 +111,7 @@ fun ScreenSharingScreen(
             KeyValueRow("Refresh Rate", "${info?.refreshRateHz ?: 60} Hz")
             KeyValueRow("H.264 Hardware Encoder", if (info?.supportsH264 == true) "Supported" else "Unavailable")
             KeyValueRow("HEVC (H.265) Encoder", if (info?.supportsHevc == true) "Supported" else "Unavailable")
-            KeyValueRow(
-                "Audio Forwarding",
-                if ((info?.sdkInt ?: 0) >= 30) "Android 11+ supported (via scrcpy)" else "Requires Android 11+",
-            )
+            KeyValueRow("USB Socket", "localabstract:linkdroid_stream")
         }
     }
 }

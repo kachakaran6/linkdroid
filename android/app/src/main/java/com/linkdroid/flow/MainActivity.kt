@@ -179,7 +179,7 @@ fun LinkDroidAppShell(
             composable(LinkDroidRoutes.SCREEN_SHARING) {
                 ScreenSharingScreen(
                     uiState = uiState,
-                    onStartSession = vm::startCompanionSession,
+                    onStartScreenProjection = vm::startScreenSharingWithProjection,
                     onStopSession = vm::stopCompanionSession,
                 )
             }
