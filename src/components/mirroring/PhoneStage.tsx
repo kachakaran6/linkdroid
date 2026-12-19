@@ -43,6 +43,7 @@ export function PhoneStage({ compact = false }: PhoneStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const pointerDownRef = useRef<{ x: number; y: number; time: number } | null>(null);
   const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(null);
   const [pulses, setPulses] = useState<TouchPulse[]>([]);
 
@@ -104,12 +105,7 @@ export function PhoneStage({ compact = false }: PhoneStageProps) {
     spawnPulse(e.clientX, e.clientY);
 
     if (remoteControlEnabled && selectedDevice?.status === "connected") {
-      // Map normalized surface coordinates to standard 1080x1920 reference space
-      const targetW = isLandscape ? 1920 : 1080;
-      const targetH = isLandscape ? 1080 : 1920;
-      const phoneX = Math.round((x / rect.width) * targetW);
-      const phoneY = Math.round((y / rect.height) * targetH);
-      void nativeApi.sendTap(selectedDevice.id, phoneX, phoneY).catch(() => {});
+      pointerDownRef.current = { x, y, time: Date.now() };
     }
   };
 
@@ -152,9 +148,38 @@ export function PhoneStage({ compact = false }: PhoneStageProps) {
     lastPointRef.current = { x, y };
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e?: React.PointerEvent<HTMLDivElement>) => {
     isDrawingRef.current = false;
     lastPointRef.current = null;
+
+    const start = pointerDownRef.current;
+    pointerDownRef.current = null;
+    if (!start || !e || !stageRef.current || !remoteControlEnabled || selectedDevice?.status !== "connected") {
+      return;
+    }
+
+    const rect = stageRef.current.getBoundingClientRect();
+    const endX = e.clientX - rect.left;
+    const endY = e.clientY - rect.top;
+    const dx = endX - start.x;
+    const dy = endY - start.y;
+    const dist = Math.hypot(dx, dy);
+
+    const targetW = isLandscape ? 1920 : 1080;
+    const targetH = isLandscape ? 1080 : 1920;
+    const sx1 = Math.round((start.x / rect.width) * targetW);
+    const sy1 = Math.round((start.y / rect.height) * targetH);
+
+    if (dist >= 12) {
+      const sx2 = Math.round((endX / rect.width) * targetW);
+      const sy2 = Math.round((endY / rect.height) * targetH);
+      const durationMs = Math.max(50, Math.min(3000, Date.now() - start.time));
+      void nativeApi
+        .sendSwipe(selectedDevice.id, sx1, sy1, sx2, sy2, durationMs)
+        .catch(() => {});
+    } else {
+      void nativeApi.sendTap(selectedDevice.id, sx1, sy1).catch(() => {});
+    }
   };
 
   return (

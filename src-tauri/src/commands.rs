@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -17,8 +18,8 @@ use crate::models::{
 };
 use crate::process::ProcessRegistry;
 use crate::recording::{
-    delete_capture, ensure_capture_dir, list_captures, start_recording, stop_recording,
-    take_screenshot,
+    delete_capture, ensure_capture_dir, list_captures, pull_finished_recording, start_recording,
+    stop_recording, take_screenshot,
 };
 use crate::settings::{load_preferences, save_preferences};
 
@@ -27,6 +28,7 @@ pub struct AppState {
     pub config_path: PathBuf,
     pub preferences: Mutex<UserPreferences>,
     pub stream_stop_flag: Mutex<Option<Arc<AtomicBool>>>,
+    pub active_recordings: Mutex<HashMap<String, (String, String)>>,
 }
 
 #[tauri::command]
@@ -148,13 +150,23 @@ pub fn start_device_recording(
         .lock()
         .map(|p| p.capture_directory.clone())
         .map_err(|_| AppError::new(ErrorCode::InternalError, "Lock poisoned", None, false))?;
-    start_recording(
+    let item = start_recording(
         &state.registry,
         &device_id,
         &capture_dir,
         max_fps,
         bitrate_mbps,
-    )
+    )?;
+    if let Ok(mut guard) = state.active_recordings.lock() {
+        guard.insert(
+            device_id,
+            (
+                format!("/sdcard/Download/{}", item.file_name),
+                item.file_path.clone(),
+            ),
+        );
+    }
+    Ok(item)
 }
 
 #[tauri::command]
@@ -162,7 +174,18 @@ pub fn stop_device_recording(
     state: State<'_, AppState>,
     device_id: String,
 ) -> Result<bool, AppError> {
-    stop_recording(&state.registry, &device_id)
+    let stopped = stop_recording(&state.registry, &device_id)?;
+    let pending = state
+        .active_recordings
+        .lock()
+        .ok()
+        .and_then(|mut guard| guard.remove(&device_id));
+    if let Some((remote_path, local_path)) = pending {
+        // Give Android screenrecord a brief moment to flush the MP4 container
+        std::thread::sleep(std::time::Duration::from_millis(500));
+        pull_finished_recording(&device_id, &remote_path, &local_path)?;
+    }
+    Ok(stopped)
 }
 
 #[tauri::command]

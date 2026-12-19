@@ -36,6 +36,7 @@ pub fn run() {
                 config_path,
                 preferences: Mutex::new(preferences),
                 stream_stop_flag: Mutex::new(None),
+                active_recordings: Mutex::new(std::collections::HashMap::new()),
             });
             if let Some(win) = app.get_webview_window("main") {
                 eprintln!("[linkdroid] main window found, calling show()");
