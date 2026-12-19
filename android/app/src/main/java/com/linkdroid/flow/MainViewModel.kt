@@ -111,7 +111,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 SessionRecord(
                     id = UUID.randomUUID().toString().take(8),
                     startedAtMillis = now,
-                    transport = "USB (ADB / scrcpy)",
+                    transport = "USB cable",
                     desktopName = "Windows Desktop",
                     status = "Active",
                 ),
