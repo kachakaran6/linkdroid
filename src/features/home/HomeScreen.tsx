@@ -285,7 +285,8 @@ export function HomeScreen() {
             )}
           </div>
 
-          {/* Primary action: ONLY in Ready or Error */}
+          {/* Primary action slot (fixed min-height to prevent layout jump) */}
+          <div className="min-h-[44px]">
           {homeState === "Ready" && (
             <button
               type="button"
@@ -310,11 +311,12 @@ export function HomeScreen() {
             <button
               type="button"
               onClick={() => setScreen("live")}
-              className="flex h-10 items-center justify-center rounded-[var(--ld-r-button)] bg-[color-mix(in_srgb,var(--ld-accent)_12%,transparent)] px-5 text-[14px] font-semibold text-[var(--ld-accent)] transition-transform duration-[var(--ld-dur-press)] ease-[var(--ld-ease)] hover:opacity-90 active:scale-[.98]"
+              className="flex h-11 items-center justify-center rounded-[var(--ld-r-button)] bg-[color-mix(in_srgb,var(--ld-accent)_12%,transparent)] px-5 text-[14px] font-semibold text-[var(--ld-accent)] transition-transform duration-[var(--ld-dur-press)] ease-[var(--ld-ease)] hover:opacity-90 active:scale-[.98]"
             >
               Open live view
             </button>
           )}
+          </div>
 
           {/* Inline "Show me how" after 20s in NoPhone / NeedsDebugging */}
           {(homeState === "NoPhone" || homeState === "NeedsDebugging") &&

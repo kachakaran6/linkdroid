@@ -83,7 +83,7 @@ export function FloatingToolbar({
 
   const iconBtnClass = (active = false, danger = false) =>
     cn(
-      "flex h-10 w-10 items-center justify-center rounded-full transition-all duration-[var(--ld-dur-state)] ease-[var(--ld-ease)] active:scale-[.98] active:duration-[var(--ld-dur-press)]",
+      "flex h-11 w-11 items-center justify-center rounded-full transition-all duration-[var(--ld-dur-state)] ease-[var(--ld-ease)] active:scale-[.98] active:duration-[var(--ld-dur-press)]",
       danger
         ? "bg-[color-mix(in_srgb,var(--ld-danger)_18%,transparent)] text-[var(--ld-danger)]"
         : active

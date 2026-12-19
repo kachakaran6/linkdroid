@@ -22,7 +22,8 @@
   --ld-dur-press:120ms; --ld-dur-state:200ms; --ld-dur-sheet:320ms;
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   --ld-bg:#111318; --ld-surface:#1A1D24; --ld-elevated:#222630;
   --ld-text:#F3F4F6; --ld-text-muted:#A1A8B5; --ld-border:#303642;
   --ld-accent:#7C9EFF; --ld-on-accent:#0B1020;
