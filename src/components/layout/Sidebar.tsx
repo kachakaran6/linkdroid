@@ -169,7 +169,7 @@ export function Sidebar() {
             <Settings className="h-4 w-4" />
           </button>
           <span className="shrink-0 whitespace-nowrap tabular-nums text-[11px] font-normal text-[var(--ld-text-muted)]">
-            v0.1.0-alpha.1
+            v0.2.0
           </span>
         </div>
 

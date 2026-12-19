@@ -11,7 +11,7 @@ LinkDroid is a local-first Windows desktop utility built with **Tauri 2, Rust, R
 ## Key Capabilities
 
 - **USB Connection & Diagnostics:** Automatic ADB discovery, multi-device enumeration, USB debugging authorization status, driver/connection diagnostics, and disconnect/reconnect recovery.
-- **Screen Mirroring:** scrcpy-compatible USB mirroring with portrait/landscape orientation handling, aspect-ratio locking, configurable resolution/FPS/bitrate, and live performance telemetry.
+- **Screen Mirroring:** First-party USB screen sharing (`com.linkdroid.flow` over `localabstract:linkdroid_stream`, zero third-party mirroring apps) with portrait/landscape orientation handling and configurable resolution/FPS/bitrate.
 - **Native Windows Phone Window:** Real Tauri/Windows window management — drag, resize, minimize, maximize, restore, always-on-top, borderless/compact/PiP modes, multi-monitor positioning, and layout persistence.
 - **Remote Control:** Mouse tap/drag/swipe, keyboard/text input, Back/Home/Recent/Volume/Rotation actions, and explicit user-triggered clipboard transfer.
 - **Meeting Mode & Privacy:** Presentation-focused layout, compact hideable toolbar, annotation pen/highlighter/laser pointer, touch/click highlights, instant privacy hide / blank-screen mode, and visible user-confirmed local recording.
@@ -21,7 +21,7 @@ LinkDroid is a local-first Windows desktop utility built with **Tauri 2, Rust, R
 
 - **Desktop Shell & Native Bridge:** Tauri 2 + Rust
 - **Frontend UI:** React 19 + TypeScript + Vite + Tailwind CSS + Lucide Icons + Zustand
-- **Device Transport & Mirroring:** ADB + scrcpy-compatible engine
+- **Device Transport & Mirroring:** First-party Android companion (`MediaProjection` over ADB USB forward)
 
 ## Documentation
 

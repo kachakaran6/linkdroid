@@ -25,6 +25,8 @@ release/
 *.p12
 *.pfx
 *.key
+*.jks
+*.keystore
 secrets/
 
 # IDE / OS

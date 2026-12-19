@@ -10,41 +10,41 @@ Do one task per AI prompt. A task should be small enough to review independently
 - [x] DF-005 Add CI workflow for checks.
 
 ## Milestone 1 — Device discovery
-- [ ] DF-010 Add native ADB availability check.
-- [ ] DF-011 Implement USB device enumeration.
-- [ ] DF-012 Model device states and typed errors.
-- [ ] DF-013 Build device dashboard UI.
-- [ ] DF-014 Add first-time USB debugging guide.
-- [ ] DF-015 Test unauthorized, offline and disconnected states.
+- [x] DF-010 Add native ADB availability check.
+- [x] DF-011 Implement USB device enumeration.
+- [x] DF-012 Model device states and typed errors.
+- [x] DF-013 Build adaptive Home UI (UX-02).
+- [x] DF-014 Add inline USB debugging guide.
+- [x] DF-015 Test unauthorized, offline and disconnected states.
 
-## Milestone 2 — Mirroring proof of concept
-- [ ] DF-020 Pin and review selected scrcpy-compatible version/license.
-- [ ] DF-021 Start and supervise mirroring process.
-- [ ] DF-022 Establish USB tunnel and receive stream.
-- [ ] DF-023 Render stream in dedicated surface/window.
-- [ ] DF-024 Handle orientation and resize.
-- [ ] DF-025 Validate latency/FPS on named devices.
+## Milestone 2 — First-party mirroring (ADR-009)
+- [x] DF-020 Replace third-party scrcpy with first-party `com.linkdroid.flow` streaming.
+- [x] DF-021 Desktop-driven install & consent-dialog launch (UX-08).
+- [x] DF-022 Establish USB tunnel (`localabstract:linkdroid_stream`) and receive frames.
+- [x] DF-023 Render stream in `PhoneStage` with floating glass toolbar (UX-04).
+- [x] DF-024 Handle orientation and resize.
+- [ ] DF-025 Validate latency/FPS and 5-user timed setup test (UX-10).
 
 ## Milestone 3 — Control and desktop behavior
-- [ ] DF-030 Add mouse input forwarding.
-- [ ] DF-031 Add keyboard/text input forwarding.
-- [ ] DF-032 Add Back/Home/Recent controls where supported.
-- [ ] DF-033 Implement always-on-top.
-- [ ] DF-034 Implement floating and compact window.
-- [ ] DF-035 Persist window layout preferences.
+- [x] DF-030 Add mouse tap & swipe/drag input forwarding.
+- [x] DF-031 Add keyboard/text input forwarding.
+- [x] DF-032 Add Back/Home/Recent/Volume controls.
+- [x] DF-033 Implement always-on-top.
+- [x] DF-034 Implement floating and compact window.
+- [x] DF-035 Persist window layout preferences.
 
 ## Milestone 4 — Meeting workflow
-- [ ] DF-040 Implement Meeting Mode layout.
-- [ ] DF-041 Add touch/click indicator.
-- [ ] DF-042 Add annotation tools.
-- [ ] DF-043 Add privacy hide/blank action.
+- [x] DF-040 Implement Meeting Mode toggle & one-time share guide sheet.
+- [x] DF-041 Add touch/click indicator.
+- [x] DF-042 Add annotation tools.
+- [x] DF-043 Add privacy hide/blank action.
 - [ ] DF-044 Document and test window/desktop sharing in target meeting apps.
 
 ## Milestone 5 — Capture
-- [ ] DF-050 Implement screenshot save dialog/destination.
-- [ ] DF-051 Implement local recording.
-- [ ] DF-052 Add visible recording state and confirmation.
-- [ ] DF-053 Add capture history and file actions.
+- [x] DF-050 Implement screenshot save destination.
+- [x] DF-051 Implement local recording & MP4 pull from `/sdcard/Download/`.
+- [x] DF-052 Add visible recording state and confirmation modal (COPY-DECK).
+- [x] DF-053 Add unified Library with filter chips and file actions (UX-03).
 
 ## Milestone 6 — Advanced, gated by proof of concept
 - [ ] DF-060 Evaluate phone audio forwarding.

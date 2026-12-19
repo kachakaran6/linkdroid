@@ -1836,7 +1836,7 @@ checksum = "91d3c7928816ab9ebef4682f0ade7e64c74f0ecd50428cef4eeaa5aa62155307"
 
 [[package]]
 name = "linkdroid"
-version = "0.1.0-alpha.1"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "serde",

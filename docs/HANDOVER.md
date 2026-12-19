@@ -1,9 +1,9 @@
 # HANDOVER — LinkDroid Complete AI Context
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-19 (v0.2.0 release hardening)  
 **Product:** LinkDroid — *Your Android. Your Desktop. Connected.*  
 **Repository:** `D:\linkdroid` (`https://github.com/kachakaran6/linkdroid.git`)  
-**Branch:** `main` (latest commit `b80bcd0`, plus local uncommitted instant-frame-cache & `win.show()` fixes in `ScreenCaptureStreamer.kt`, `mirroring.rs`, `lib.rs`)  
+**Branch:** `release/v0.2.0` (tagged `checkpoint-before-v0.2.0` at `b80bcd0`)  
 **Identities:**
 - Windows Desktop (`src-tauri/tauri.conf.json`): `com.samyukt.linkdroid`
 - Android Mobile (`android/app/build.gradle.kts`): `com.linkdroid.flow` (`com.linkdroid.flow.debug` for debug builds)
@@ -85,7 +85,7 @@ Both Desktop (`src/styles/index.css`) and Mobile (`android/.../core/designsystem
 
 ## 6. Known Limitations & Pending Work
 
-1. **Interactive Desktop Verification:** Agent-launched GUI processes run in a non-interactive desktop session; the user must launch `linkdroid.exe` from their own Windows session to visually verify live frames in `PhoneStage` and `FloatingPhoneWindow`.
-2. **UI Polish:** `HomeDashboardScreen.kt` on Android still has one minor label `"ADB + scrcpy (Desktop-controlled)"` that should be updated to `"LinkDroid USB Stream (First-Party)"`.
-3. **Android Recording Pull:** `recording.rs` starts `adb shell screenrecord` on device (`/sdcard/Download/...`) — pulling the finished MP4 to Windows `captureDirectory` on `stop_recording` and adding swipe/drag gestures in `PhoneStage.tsx` are good next enhancements.
-4. **Release Signing:** Android release APK is unsigned (`app-release-unsigned.apk`) and Windows installer is unsigned; both need signing keys before public distribution.
+1. **Interactive Desktop Verification:** Agent-launched GUI processes run in a non-interactive desktop session; the user must launch `linkdroid.exe` from their own Windows session to visually verify live frames and drag-resize performance in `PhoneStage` and `FloatingPhoneWindow`.
+2. **Release Signing:** Android release signing config now reads `LINKDROID_KEYSTORE_PATH`, `LINKDROID_KEYSTORE_PASSWORD`, `LINKDROID_KEY_ALIAS`, and `LINKDROID_KEY_PASSWORD` from env vars / external `gradle.properties`. Until those secrets are provided, the APK (`app-release-unsigned.apk`) and Windows NSIS installer remain **unsigned**.
+3. **OEM Install Prompts:** On Xiaomi (MIUI/HyperOS) and some Oppo (ColorOS) phones, users may still need to enable "Install via USB" or tap Allow on an extra prompt during desktop-driven setup.
+4. **Timed Setup Test (Human QA):** Run `docs/ld-ux/UX-CHECKLIST.md` section A with 5 first-time users on a fresh phone.
