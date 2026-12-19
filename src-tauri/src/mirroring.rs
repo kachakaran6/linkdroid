@@ -87,7 +87,19 @@ pub fn start_first_party_stream(
     }
 
     let serial_clone = safe_serial.clone();
+    let app_clone = app.clone();
     thread::spawn(move || {
+        if let Ok(png) = capture_adb_preview_png(&serial_clone) {
+            let _ = app_clone.emit(
+                "linkdroid://frame",
+                FramePayload {
+                    device_id: serial_clone.clone(),
+                    width: 0,
+                    height: 0,
+                    jpeg_base64: base64_encode(&png),
+                },
+            );
+        }
         while !stop_flag.load(Ordering::Relaxed) {
             match TcpStream::connect(("127.0.0.1", STREAM_LOCAL_PORT)) {
                 Ok(mut stream) => {

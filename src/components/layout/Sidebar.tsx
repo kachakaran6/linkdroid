@@ -1,19 +1,12 @@
 import {
-  Activity,
-  Camera,
-  Film,
-  HelpCircle,
-  Info,
-  Keyboard,
-  MonitorSmartphone,
-  Presentation,
-  Settings,
-  Smartphone,
-  Sparkles,
-  Sun,
-  Moon,
+  FolderKanban,
+  Home,
   Monitor,
-  Usb,
+  MonitorSmartphone,
+  Moon,
+  Radio,
+  Settings,
+  Sun,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/stores/useAppStore";
@@ -23,29 +16,35 @@ interface NavItem {
   id: AppScreen;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
-  group: "start" | "workspace" | "library" | "system";
+  matches: AppScreen[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "welcome", label: "Welcome", icon: Sparkles, group: "start" },
-  { id: "usb-setup", label: "USB Setup Guide", icon: Usb, group: "start" },
-  { id: "devices", label: "Devices", icon: Smartphone, group: "workspace" },
-  { id: "connection", label: "Connection", icon: MonitorSmartphone, group: "workspace" },
-  { id: "mirroring", label: "Live Mirroring", icon: Smartphone, group: "workspace" },
-  { id: "meeting", label: "Meeting Mode", icon: Presentation, group: "workspace" },
-  { id: "screenshots", label: "Screenshots", icon: Camera, group: "library" },
-  { id: "recordings", label: "Recordings", icon: Film, group: "library" },
-  { id: "settings", label: "Settings", icon: Settings, group: "system" },
-  { id: "shortcuts", label: "Shortcuts", icon: Keyboard, group: "system" },
-  { id: "diagnostics", label: "Diagnostics", icon: Activity, group: "system" },
-  { id: "about", label: "About", icon: Info, group: "system" },
+  {
+    id: "home",
+    label: "Home",
+    icon: Home,
+    matches: ["home", "welcome", "usb-setup", "devices", "connection"],
+  },
+  {
+    id: "live",
+    label: "Live",
+    icon: Radio,
+    matches: ["live", "mirroring", "meeting"],
+  },
+  {
+    id: "library",
+    label: "Library",
+    icon: FolderKanban,
+    matches: ["library", "screenshots", "recordings"],
+  },
 ];
 
-const GROUPS: Array<{ key: NavItem["group"]; label: string }> = [
-  { key: "start", label: "Getting Started" },
-  { key: "workspace", label: "Workspace" },
-  { key: "library", label: "Captures" },
-  { key: "system", label: "System" },
+const SETTINGS_SCREENS: AppScreen[] = [
+  "settings",
+  "shortcuts",
+  "diagnostics",
+  "about",
 ];
 
 export function Sidebar() {
@@ -58,6 +57,7 @@ export function Sidebar() {
   const setTheme = useAppStore((s) => s.setTheme);
 
   const selectedDevice = devices.find((d) => d.id === selectedDeviceId);
+  const isSettingsActive = SETTINGS_SCREENS.includes(screen);
 
   const cycleTheme = () => {
     const order: ThemeMode[] = ["system", "light", "dark"];
@@ -66,114 +66,126 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="flex h-full w-60 shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <aside className="ld-glass flex h-full w-60 shrink-0 flex-col rounded-none border-y-0 border-l-0 border-r border-[var(--ld-glass-edge)]">
       {/* Brand Header */}
-      <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-primary)] text-white">
+      <div className="flex items-center gap-2.5 border-b border-[var(--ld-glass-edge)] px-4 py-3.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ld-accent)] text-[var(--ld-on-accent)]">
           <MonitorSmartphone className="h-4 w-4" />
         </div>
         <div className="min-w-0">
-          <div className="text-[14px] font-semibold tracking-tight text-[var(--text-primary)]">
+          <div className="text-[14px] font-semibold tracking-tight text-[var(--ld-text)]">
             LinkDroid
           </div>
-          <div className="truncate text-[11px] text-[var(--text-secondary)]">
+          <div className="truncate text-[11px] font-normal text-[var(--ld-text-muted)]">
             Your Android. Your Desktop.
           </div>
         </div>
       </div>
 
       {/* Active Device Pill */}
-      <div className="border-b border-[var(--border-subtle)] px-3 py-2.5">
+      <div className="border-b border-[var(--ld-glass-edge)] px-3 py-2.5">
         <button
           type="button"
-          onClick={() => setScreen("devices")}
-          className="flex w-full items-center justify-between rounded-md border border-[var(--border-subtle)] bg-[var(--bg-app)] px-2.5 py-2 text-left transition-colors hover:border-[var(--accent-primary)]"
-          title="View connected Android devices"
+          onClick={() => setScreen("home")}
+          className="flex w-full items-center justify-between rounded-lg border border-[var(--ld-glass-edge)] bg-[var(--ld-surface)]/55 px-2.5 py-2 text-left transition-colors hover:border-[var(--ld-accent)]/50"
+          title="Go to Home"
         >
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span
                 className={cn(
-                  "inline-block h-2 w-2 rounded-full",
+                  "inline-block h-2 w-2 shrink-0 rounded-full",
                   session?.status === "active"
-                    ? "bg-[var(--accent-primary)]"
+                    ? "bg-[var(--ld-success)]"
                     : selectedDevice?.status === "connected"
-                      ? "bg-[var(--status-success)]"
+                      ? "bg-[var(--ld-accent)]"
                       : selectedDevice?.status === "unauthorized"
-                        ? "bg-[var(--status-warning)]"
-                        : "bg-[var(--text-secondary)]"
+                        ? "bg-[var(--ld-warning)]"
+                        : "bg-[var(--ld-text-muted)]"
                 )}
               />
-              <span className="truncate text-[12px] font-medium text-[var(--text-primary)]">
-                {selectedDevice?.model || selectedDevice?.id || "No device selected"}
+              <span className="truncate text-[12px] font-semibold text-[var(--ld-text)]">
+                {selectedDevice?.model || "No phone"}
               </span>
             </div>
-            <div className="mt-0.5 pl-3.5 text-[11px] text-[var(--text-secondary)]">
+            <div className="mt-0.5 pl-3.5 text-[11px] font-normal text-[var(--ld-text-muted)]">
               {session?.status === "active"
-                ? "Mirroring"
+                ? "Live"
                 : selectedDevice
                   ? selectedDevice.status === "connected"
-                    ? "Connected"
+                    ? "Ready"
                     : selectedDevice.status === "unauthorized"
-                      ? "Waiting for authorization"
-                      : selectedDevice.status
-                  : "Disconnected"}
+                      ? "Waiting for Allow"
+                      : "Disconnected"
+                  : "Waiting for cable"}
             </div>
           </div>
-          <HelpCircle className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
         </button>
       </div>
 
-      {/* Navigation */}
+      {/* Primary Navigation: Home, Live, Library */}
       <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-2.5 py-3">
-        {GROUPS.map((group) => (
-          <div key={group.key} className="mb-4 last:mb-0">
-            <div className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              {group.label}
-            </div>
-            <div className="space-y-0.5">
-              {NAV_ITEMS.filter((item) => item.group === group.key).map((item) => {
-                const Icon = item.icon;
-                const active = screen === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setScreen(item.id)}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors",
-                      active
-                        ? "bg-[var(--accent-muted)] text-[var(--accent-primary)]"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-app)] hover:text-[var(--text-primary)]"
-                    )}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span className="truncate">{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        <div className="space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = item.matches.includes(screen);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setScreen(item.id)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] transition-colors",
+                  active
+                    ? "bg-[color-mix(in_srgb,var(--ld-accent)_14%,transparent)] font-semibold text-[var(--ld-accent)]"
+                    : "font-normal text-[var(--ld-text-muted)] hover:bg-[color-mix(in_srgb,var(--ld-text)_5%,transparent)] hover:text-[var(--ld-text)]"
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="truncate">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
-      {/* Footer Theme Switcher */}
-      <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-3 py-2.5">
-        <span className="text-[11px] text-[var(--text-secondary)]">v0.1.0-alpha.1</span>
+      {/* Footer: Settings gear, version, theme switcher */}
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--ld-glass-edge)] px-3 py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setScreen("settings")}
+            aria-label="Settings"
+            title="Settings"
+            aria-current={isSettingsActive ? "page" : undefined}
+            className={cn(
+              "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors",
+              isSettingsActive
+                ? "bg-[color-mix(in_srgb,var(--ld-accent)_14%,transparent)] text-[var(--ld-accent)]"
+                : "text-[var(--ld-text-muted)] hover:bg-[color-mix(in_srgb,var(--ld-text)_6%,transparent)] hover:text-[var(--ld-text)]"
+            )}
+          >
+            <Settings className="h-4 w-4" />
+          </button>
+          <span className="shrink-0 whitespace-nowrap tabular-nums text-[11px] font-normal text-[var(--ld-text-muted)]">
+            v0.1.0-alpha.1
+          </span>
+        </div>
+
         <button
           type="button"
           onClick={cycleTheme}
           aria-label={`Theme: ${theme}. Click to switch`}
           title={`Theme: ${theme}`}
-          className="flex h-7 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] px-2 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--ld-glass-edge)] bg-[var(--ld-surface)]/45 px-2 text-[11px] font-medium text-[var(--ld-text-muted)] transition-colors hover:border-[var(--ld-border)] hover:text-[var(--ld-text)]"
         >
           {theme === "light" ? (
-            <Sun className="h-3.5 w-3.5" />
+            <Sun className="h-3.5 w-3.5 shrink-0" />
           ) : theme === "dark" ? (
-            <Moon className="h-3.5 w-3.5" />
+            <Moon className="h-3.5 w-3.5 shrink-0" />
           ) : (
-            <Monitor className="h-3.5 w-3.5" />
+            <Monitor className="h-3.5 w-3.5 shrink-0" />
           )}
           <span className="capitalize">{theme}</span>
         </button>

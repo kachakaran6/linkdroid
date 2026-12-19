@@ -6,6 +6,7 @@ use chrono::Utc;
 use tauri::{AppHandle, LogicalSize, Manager, Size, State, WebviewUrl, WebviewWindowBuilder};
 
 use crate::adb::{check_adb_and_scrcpy_status, list_connected_devices, restart_adb_server};
+use crate::companion_setup::{ensure_companion_installed_and_launched, CompanionSetupResult};
 use crate::input::{send_keyevent, send_swipe, send_tap, send_text};
 use crate::mirroring::{
     base64_encode, capture_adb_preview_png, get_device_capabilities, start_first_party_stream,
@@ -41,6 +42,14 @@ pub fn list_devices() -> Result<Vec<AndroidDevice>, AppError> {
 #[tauri::command]
 pub fn restart_adb() -> Result<(), AppError> {
     restart_adb_server()
+}
+
+#[tauri::command]
+pub fn setup_companion_app(
+    app: AppHandle,
+    device_id: String,
+) -> Result<CompanionSetupResult, AppError> {
+    ensure_companion_installed_and_launched(&app, &device_id)
 }
 
 #[tauri::command]

@@ -1,10 +1,16 @@
 package com.linkdroid.flow
 
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -16,6 +22,7 @@ import androidx.compose.material.icons.outlined.Usb
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -23,8 +30,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -32,6 +43,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.linkdroid.flow.core.designsystem.LinkDroidTheme
+import com.linkdroid.flow.ui.theme.LdBackdrop
+import com.linkdroid.flow.ui.theme.LocalLdColors
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
 import com.linkdroid.flow.core.navigation.LinkDroidRoutes
 import com.linkdroid.flow.feature.connection.ConnectWindowsScreen
 import com.linkdroid.flow.feature.deviceinfo.DeviceInfoScreen
@@ -44,12 +59,33 @@ import com.linkdroid.flow.feature.sessions.SessionsScreen
 import com.linkdroid.flow.feature.settings.SettingsScreen
 
 class MainActivity : ComponentActivity() {
+    private var autoRequestCapture by mutableStateOf(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        autoRequestCapture = intent?.getBooleanExtra(EXTRA_AUTO_REQUEST_CAPTURE, false) == true
         enableEdgeToEdge()
         setContent {
             val vm: MainViewModel = viewModel()
             val uiState by vm.uiState.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+
+            val projectionLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.StartActivityForResult(),
+            ) { result ->
+                val data = result.data
+                if (result.resultCode == Activity.RESULT_OK && data != null) {
+                    vm.startScreenSharingWithProjection(result.resultCode, data)
+                }
+            }
+
+            LaunchedEffect(autoRequestCapture) {
+                if (autoRequestCapture) {
+                    autoRequestCapture = false
+                    val manager = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                    projectionLauncher.launch(manager.createScreenCaptureIntent())
+                }
+            }
 
             DisposableEffect(uiState.preferences.keepScreenAwakeDuringSession) {
                 if (uiState.preferences.keepScreenAwakeDuringSession) {
@@ -66,6 +102,18 @@ class MainActivity : ComponentActivity() {
                 LinkDroidAppShell(vm = vm, uiState = uiState)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_AUTO_REQUEST_CAPTURE, false)) {
+            autoRequestCapture = true
+        }
+    }
+
+    companion object {
+        const val EXTRA_AUTO_REQUEST_CAPTURE = "com.linkdroid.flow.extra.AUTO_REQUEST_CAPTURE"
     }
 }
 
@@ -93,7 +141,11 @@ fun LinkDroidAppShell(
         LinkDroidRoutes.SETTINGS,
     )
 
+    LdBackdrop {
+    CompositionLocalProvider(LocalContentColor provides LocalLdColors.current.text) {
     Scaffold(
+        containerColor = Color.Transparent,
+        contentColor = LocalLdColors.current.text,
         topBar = {
             if (currentRoute != LinkDroidRoutes.ONBOARDING && currentRoute !in topLevelRoutes) {
                 TopAppBar(
@@ -219,5 +271,7 @@ fun LinkDroidAppShell(
                 )
             }
         }
+    }
+    }
     }
 }

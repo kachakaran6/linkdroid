@@ -1,46 +1,91 @@
-# HANDOVER — Living Project Context
+# HANDOVER — LinkDroid Complete AI Context
 
-**Last updated:** 2026-12-18  
-**Project:** LinkDroid (`com.samyukt.linkdroid`)  
-**Tagline:** Your Android. Your Desktop. Connected.  
-**Target:** Android phone to Windows 10/11 over USB  
-**Current repository stage:** Initial Tauri 2 + React + TypeScript + Rust implementation scaffolded and frontend verified
+**Last updated:** 2026-12-19  
+**Product:** LinkDroid — *Your Android. Your Desktop. Connected.*  
+**Repository:** `D:\linkdroid` (`https://github.com/kachakaran6/linkdroid.git`)  
+**Branch:** `main` (latest commit `b80bcd0`, plus local uncommitted instant-frame-cache & `win.show()` fixes in `ScreenCaptureStreamer.kt`, `mirroring.rs`, `lib.rs`)  
+**Identities:**
+- Windows Desktop (`src-tauri/tauri.conf.json`): `com.samyukt.linkdroid`
+- Android Mobile (`android/app/build.gradle.kts`): `com.linkdroid.flow` (`com.linkdroid.flow.debug` for debug builds)
 
-## Current Branch & Git Status
-- **Branch:** `main` (initialized with `origin` -> `https://github.com/kachakaran6/linkdroid.git`)
-- **Latest commit:** Uncommitted working tree (ready for review & initial commit)
+---
 
-## Completed & Verified (Frontend)
-- Root project setup: `README.md`, `.gitignore`, `.env.example`, `.github/` templates & CI workflow (`.github/workflows/ci.yml`), `package.json`, `vite.config.ts`, `vitest.config.ts`, `eslint.config.js`, `tsconfig.json`.
-- Design system (`src/styles/index.css`) implementing `BRANDKIT.md` light/dark/system tokens, Inter/Segoe UI typography, tabular numerals, and Lucide iconography.
-- Typed IPC & Zustand store (`src/types/linkdroid.ts`, `src/services/native-api.ts`, `src/stores/useAppStore.ts`).
-- All 14 UI screens/views implemented with loading, empty, error, unauthorized, and disconnected states:
-  - Welcome, First-Time USB Setup, Device Dashboard, Device Connection & Capabilities, Live Mirroring Workspace, Floating Phone Window (`?window=phone-view`), Meeting Mode (with Pen, Highlighter, Laser Pointer, Touch Ripples, Privacy Hide, and conferencing share guide), Screenshot & Recording Libraries, Recording Confirmation Modal + persistent indicator, Settings, Keyboard Shortcuts, Diagnostics, and About.
-- **Checks passed (2026-12-18):**
-  - `npm run lint` — 0 errors
-  - `npm run typecheck` — 0 errors
-  - `npm test` — 6/6 tests passed (`src/test/app.test.tsx`)
-  - `npm run build` — production bundle built (`dist/`)
-  - `cargo test --manifest-path src-tauri/Cargo.toml` (`stable-x86_64-pc-windows-gnu`) — **8/8 tests passed**
-  - `npm run tauri build` — **Built** `src-tauri\target\release\linkdroid.exe` and NSIS installer `src-tauri\target\release\bundle\nsis\LinkDroid_0.1.0-alpha.1_x64-setup.exe`
+## 1. Architecture Overview (100% First-Party, Zero Third-Party Mirroring)
 
-## Implemented (Rust / Tauri Native Backend — Pending Windows SDK Linker)
-- `src-tauri/` scaffolded with `Cargo.toml`, `tauri.conf.json` (`com.samyukt.linkdroid`), `capabilities/default.json`, and `src-tauri/icons/`.
-- Modules implemented: `models.rs`, `validation.rs`, `process.rs` (supervised child registry + `RunEvent::Exit` cleanup), `adb.rs`, `mirroring.rs`, `input.rs`, `recording.rs`, `settings.rs`, `commands.rs`, `lib.rs`, `main.rs`.
+Per **ADR-009**, LinkDroid uses **zero third-party mirroring executables** (`scrcpy` was removed and uninstalled). All screen capture, USB streaming, and desktop rendering are implemented first-party:
 
-## Known Blockers & Unverified Items
-1. **Local Windows 10/11 SDK missing (`BUG-001`):** `cargo test --manifest-path src-tauri/Cargo.toml` failed at link time with `LINK : fatal error LNK1181: cannot open input file 'kernel32.lib'` because Visual Studio 2022 Community on this machine only has Windows Kits 8.1 installed. Install the **Windows 10/11 SDK** component in Visual Studio Installer (or run in GitHub Actions `windows-latest`) to compile and run `cargo test` and `npm run tauri build`.
-2. **scrcpy not on PATH:** `adb` (`1.0.41` / `35.0.2-12147458`) is installed, but `scrcpy` is not installed on this machine.
-3. **Physical Android device testing:** `adb devices -l` returned 0 attached devices during this session. Real-device USB mirroring, input forwarding, rotation, and conferencing window-sharing remain unverified.
+1. **Android (`com.linkdroid.flow`)** captures the display via `MediaProjection` + `VirtualDisplay` + `ImageReader` inside `CompanionSessionService` (`foregroundServiceType="connectedDevice|mediaProjection"`).
+2. **USB Stream Protocol (`localabstract:linkdroid_stream`):**
+   - `ScreenCaptureStreamer.kt` compresses frames to JPEG (`maxDim = 960px`, ~25 FPS, caches latest frame for instant delivery on client connect) and writes `[4-byte BE length][4-byte BE width][4-byte BE height][JPEG bytes]` over `LocalServerSocket("linkdroid_stream")`.
+3. **Companion Status Protocol (`localabstract:linkdroid_companion`):**
+   - `CompanionSocketServer.kt` accepts line-delimited JSON `{"type":"ping","protocolVersion":1}` and returns `CompanionStatusResponse` (appVersion, manufacturer, model, androidVersion, sdkInt, adbEnabled, sessionActive, displayWidth, displayHeight, refreshRateHz, supportsH264, supportsHevc).
+4. **Windows Desktop (`src-tauri/` + `src/`):**
+   - `mirroring.rs` runs `adb -s <serial> forward tcp:19876 localabstract:linkdroid_stream`, emits an immediate `adb exec-out screencap -p` preview frame, and streams live JPEG frames from `127.0.0.1:19876` to React via Tauri event `"linkdroid://frame"`.
+   - Remote control (`input.rs`) sends validated `adb shell input tap/swipe/keyevent/text` commands.
+   - Local-first privacy: no cloud backend, no database, no telemetry, no silent recording.
 
-## Completed & Verified (Android Mobile — `android/`)
-- **Package ID:** `com.linkdroid.flow` (`com.linkdroid.flow.debug` for debug builds)
-- **Architecture:** Architecture A (complements desktop ADB/scrcpy; no duplicate video capture).
-- **Modules:** Jetpack Compose + Material 3 design system (`core/designsystem`), Navigation Compose (`core/navigation`), DataStore preferences & session history (`data/local`), `DeviceInspector` (`data/device`), `PermissionHelper` (`core/permissions`), `CompanionSessionService` + `CompanionSocketServer` (`service/`), and all 9 screens (`Onboarding`, `Home`, `ConnectWindows`, `ScreenSharing`, `Permissions`, `Sessions`, `DeviceInfo`, `Privacy`, `Settings`).
-- **Android Checks Passed (2026-12-18):**
-  - `.\gradlew.bat testDebugUnitTest assembleDebug` — **Passed**
-  - `.\gradlew.bat connectedDebugAndroidTest` on physical `I2011` (Android 13, `3086027538000H5`) — **2/2 passed**
-  - `.\gradlew.bat installDebug assembleRelease` — **Passed** (R8 + `lintVitalRelease` clean; launched on `I2011`)
+---
 
-## Next Single Task
-Install the Windows 10/11 SDK in Visual Studio 2022 Build Tools, run `cargo test --manifest-path src-tauri/Cargo.toml` and `npm run tauri dev`, and validate ADB/scrcpy mirroring against a physical Android device.
+## 2. Design System, Theme & UI Rules
+
+Both Desktop (`src/styles/index.css`) and Mobile (`android/.../core/designsystem/Theme.kt`) share the exact same **Linear / Raycast-inspired** minimal utility design system (`docs/BRANDKIT.md`):
+
+- **Light Mode:** Background `#F6F7F9`, Surface/Elevated `#FFFFFF`, Primary Text `#171A21`, Secondary Text `#687080`, Border `#E4E7EC`, Primary Accent `#356AE6`
+- **Dark Mode:** Background `#111318`, Surface `#1A1D24`, Elevated `#222630`, Primary Text `#F3F4F6`, Secondary Text `#A1A8B5`, Border `#303642`, Primary Accent `#7C9EFF`
+- **Semantic Colors:** Success `#16845B`, Warning `#A96B12`, Danger `#C43D4B`
+- **Theme Support:** `system`, `light`, `dark` persisted locally on both platforms.
+- **Typography & Rules:** Inter / Segoe UI fallback, 4px spacing grid, `tabular-nums` for metrics/FPS/duration, Lucide icons on Desktop, Material Icons on Android, no neon/glow/excessive gradients/emoji icons.
+
+---
+
+## 3. Tech Stack & Design Patterns
+
+### Windows Desktop (`src/` + `src-tauri/`)
+- **Shell & Native:** Tauri 2 + Rust (`std::process::Command` without shell interpolation, `ProcessRegistry` with `RunEvent::Exit` cleanup, `validation.rs` strict serial/bounds checks).
+- **Frontend:** React 19 + TypeScript (strict) + Vite 7 + Tailwind CSS v4 + Zustand (`useAppStore.ts`) + Lucide React.
+- **IPC Pattern:** Typed Tauri commands in `src-tauri/src/commands.rs` mirrored by `src/services/native-api.ts` and `src/types/linkdroid.ts`.
+
+### Android Mobile (`android/`)
+- **Stack:** Kotlin 2.1.20, Jetpack Compose (BOM 2025.04.01), Material 3, Navigation Compose, Lifecycle ViewModel + `StateFlow`, DataStore Preferences, Kotlinx Serialization, Coroutines, Gradle Kotlin DSL (`minSdk = 26`, `targetSdk = 35`).
+- **Architecture:** Clean Architecture (`core/` designsystem, navigation, permissions -> `domain/` models -> `data/` DataStore + `DeviceInspector` -> `service/` `CompanionSessionService`, `CompanionSocketServer`, `ScreenCaptureStreamer` -> `feature/` 9 screens + `MainViewModel`).
+
+---
+
+## 4. Implemented & Verified Features
+
+### Windows Desktop (All 14 Screens/Views Implemented)
+- **Onboarding & Setup:** Welcome screen, First-Time USB Setup Guide.
+- **Device Management:** Device Dashboard (ADB check, multi-device enumeration, connected/unauthorized/offline/missing-ADB states), Device Connection & Capabilities screen.
+- **Mirroring & Native Window:** Live Mirroring Workspace (`PhoneStage` rendering live JPEG/PNG frames), Native Floating Phone Window (`?window=phone-view` via `WebviewWindowBuilder`), Always-on-Top, Borderless, Compact PiP, Portrait/Landscape toggle.
+- **Remote Control:** Click-to-tap, Back/Home/Recent/Vol+/Vol-, text input, explicit PC-clipboard push, enable/disable toggle.
+- **Meeting Mode & Privacy:** Presentation layout presets (`Balanced`, `Compact PiP`, `Stage Focus`), hideable toolbar, Annotation Canvas (Pen, Highlighter, Laser Pointer, Clear), Touch Ripples, Privacy Hide / Blank-Screen overlay, Zoom/Meet/Teams window-sharing instructions.
+- **Captures & System:** Screenshot capture (`adb exec-out screencap -p`), Recording confirmation modal + persistent recording indicator + `adb shell screenrecord`, Screenshot & Recording Libraries (open folder, delete), Settings (theme, resolution/FPS/bitrate defaults, capture directory picker), Keyboard Shortcuts, Diagnostics, About.
+
+### Android Mobile (All 9 Screens Implemented)
+- **Screens:** Onboarding, Home Dashboard, Connect to Windows (checks `ADB_ENABLED` & USB cable), Screen Sharing (`MediaProjection` consent + `localabstract:linkdroid_stream`), Permissions Manager (`POST_NOTIFICATIONS` on API 33+, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `FOREGROUND_SERVICE_MEDIA_PROJECTION`), Session Management (live timer + DataStore session history), Device Information (manufacturer, model, API level, resolution, refresh rate, H.264/HEVC codec support), Privacy & Security, Settings (theme, notifications, keep screen awake).
+
+---
+
+## 5. Build Toolchain & Verified Test Results
+
+- **Windows Rust Toolchain:** Directory override in `D:\linkdroid` set to `stable-x86_64-pc-windows-gnu` paired with 64-bit WinLibs MinGW-w64 (`BrechtSanders.WinLibs.POSIX.MSVCRT` via `winget`).
+- **Frontend Checks (Passed):** `npm run lint`, `npm run typecheck`, `npm test` (`6/6` Vitest), `npm run build` (`dist/`).
+- **Rust Checks (Passed):** `cargo test --manifest-path src-tauri/Cargo.toml` (`8/8` tests passed).
+- **Desktop Release Artifacts (Built):**
+  - Executable: `D:\linkdroid\src-tauri\target\release\linkdroid.exe`
+  - NSIS Installer: `D:\linkdroid\src-tauri\target\release\bundle\nsis\LinkDroid_0.1.0-alpha.1_x64-setup.exe`
+- **Android Checks (Passed on physical `Vivo I2011`, Android 13, `3086027538000H5`):**
+  - `.\gradlew.bat testDebugUnitTest` — Passed
+  - `.\gradlew.bat connectedDebugAndroidTest` — `2/2` Compose UI tests passed
+  - `.\gradlew.bat assembleDebug` & `installDebug` — Passed (`D:\linkdroid\android\app\build\outputs\apk\debug\app-debug.apk`)
+  - `.\gradlew.bat assembleRelease` — Passed (`D:\linkdroid\android\app\build\outputs\apk\release\app-release-unsigned.apk`)
+  - **Live USB Protocol Verified:** `adb forward tcp:19877 localabstract:linkdroid_companion` returned valid JSON status; `adb forward tcp:19876 localabstract:linkdroid_stream` streamed live `430x960` JPEG frames (`ffd8ff`, 40,145 bytes).
+
+---
+
+## 6. Known Limitations & Pending Work
+
+1. **Interactive Desktop Verification:** Agent-launched GUI processes run in a non-interactive desktop session; the user must launch `linkdroid.exe` from their own Windows session to visually verify live frames in `PhoneStage` and `FloatingPhoneWindow`.
+2. **UI Polish:** `HomeDashboardScreen.kt` on Android still has one minor label `"ADB + scrcpy (Desktop-controlled)"` that should be updated to `"LinkDroid USB Stream (First-Party)"`.
+3. **Android Recording Pull:** `recording.rs` starts `adb shell screenrecord` on device (`/sdcard/Download/...`) — pulling the finished MP4 to Windows `captureDirectory` on `stop_recording` and adding swipe/drag gestures in `PhoneStage.tsx` are good next enhancements.
+4. **Release Signing:** Android release APK is unsigned (`app-release-unsigned.apk`) and Windows installer is unsigned; both need signing keys before public distribution.

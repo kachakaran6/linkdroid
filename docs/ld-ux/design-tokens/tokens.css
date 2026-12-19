@@ -1,0 +1,107 @@
+/* LinkDroid design tokens + glass utilities (desktop). Source of truth: tokens.json */
+:root {
+  --ld-bg:#F6F7F9; --ld-surface:#FFFFFF; --ld-elevated:#FFFFFF;
+  --ld-text:#171A21; --ld-text-muted:#687080; --ld-border:#E4E7EC;
+  --ld-accent:#356AE6; --ld-on-accent:#FFFFFF;
+  --ld-success:#16845B; --ld-warning:#A96B12; --ld-danger:#C43D4B;
+
+  --ld-glass-fill:rgba(255,255,255,.66); --ld-glass-fill-strong:rgba(255,255,255,.82);
+  --ld-glass-stroke:rgba(255,255,255,.70); --ld-glass-edge:rgba(23,26,33,.06);
+  --ld-glass-highlight:rgba(255,255,255,.55);
+  --ld-blur:24px; --ld-saturate:160%;
+
+  --ld-shadow-sm:0 1px 2px rgba(23,26,33,.06);
+  --ld-shadow-md:0 8px 24px rgba(23,26,33,.08), 0 1px 2px rgba(23,26,33,.06);
+  --ld-shadow-lg:0 24px 60px rgba(23,26,33,.14), 0 2px 6px rgba(23,26,33,.06);
+
+  --ld-r-control:8px; --ld-r-button:12px; --ld-r-card:16px; --ld-r-sheet:24px; --ld-r-pill:999px;
+  --ld-s1:4px; --ld-s2:8px; --ld-s3:12px; --ld-s4:16px; --ld-s5:20px; --ld-s6:24px; --ld-s8:32px;
+
+  --ld-font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --ld-ease:cubic-bezier(.22,1,.36,1);
+  --ld-dur-press:120ms; --ld-dur-state:200ms; --ld-dur-sheet:320ms;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ld-bg:#111318; --ld-surface:#1A1D24; --ld-elevated:#222630;
+  --ld-text:#F3F4F6; --ld-text-muted:#A1A8B5; --ld-border:#303642;
+  --ld-accent:#7C9EFF; --ld-on-accent:#0B1020;
+  --ld-success:#43B987; --ld-warning:#E7B45B; --ld-danger:#F0717C;
+  --ld-glass-fill:rgba(34,38,48,.62); --ld-glass-fill-strong:rgba(34,38,48,.80);
+  --ld-glass-stroke:rgba(255,255,255,.10); --ld-glass-edge:rgba(0,0,0,.40);
+  --ld-glass-highlight:rgba(255,255,255,.08);
+  --ld-shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --ld-shadow-md:0 8px 24px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.4);
+  --ld-shadow-lg:0 24px 60px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+/* "system" theme: set no data-theme; follow the OS */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --ld-bg:#111318; --ld-surface:#1A1D24; --ld-elevated:#222630;
+    --ld-text:#F3F4F6; --ld-text-muted:#A1A8B5; --ld-border:#303642;
+    --ld-accent:#7C9EFF; --ld-on-accent:#0B1020;
+    --ld-success:#43B987; --ld-warning:#E7B45B; --ld-danger:#F0717C;
+    --ld-glass-fill:rgba(34,38,48,.62); --ld-glass-fill-strong:rgba(34,38,48,.80);
+    --ld-glass-stroke:rgba(255,255,255,.10); --ld-glass-edge:rgba(0,0,0,.40);
+    --ld-glass-highlight:rgba(255,255,255,.08);
+    --ld-shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --ld-shadow-md:0 8px 24px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.4);
+    --ld-shadow-lg:0 24px 60px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ld-dur-press:0ms; --ld-dur-state:0ms; --ld-dur-sheet:0ms; }
+}
+
+/* ---------- Utilities ---------- */
+.ld-base { font-family:var(--ld-font); color:var(--ld-text); font-size:14px; line-height:20px; -webkit-font-smoothing:antialiased; }
+
+/* Backdrop gives glass something to sit on. Keep glows subtle. */
+.ld-backdrop {
+  background:
+    radial-gradient(60% 50% at 12% 0%, color-mix(in srgb, var(--ld-accent) 14%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 100% 18%, color-mix(in srgb, var(--ld-accent) 8%, transparent), transparent 70%),
+    var(--ld-bg);
+}
+
+.ld-glass {
+  background:var(--ld-glass-fill);
+  -webkit-backdrop-filter:blur(var(--ld-blur)) saturate(var(--ld-saturate));
+  backdrop-filter:blur(var(--ld-blur)) saturate(var(--ld-saturate));
+  border:1px solid var(--ld-glass-stroke);
+  box-shadow:var(--ld-shadow-md), inset 0 1px 0 var(--ld-glass-highlight), 0 0 0 .5px var(--ld-glass-edge);
+  border-radius:var(--ld-r-card);
+}
+.ld-glass-strong { background:var(--ld-glass-fill-strong); }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .ld-glass, .ld-glass-strong { background:var(--ld-surface); border-color:var(--ld-border); }
+}
+
+.ld-btn {
+  font:600 14px/20px var(--ld-font); height:36px; padding:0 16px; border:0; cursor:pointer;
+  border-radius:var(--ld-r-button); transition:transform var(--ld-dur-press) var(--ld-ease), background var(--ld-dur-state) var(--ld-ease);
+}
+.ld-btn:active { transform:scale(.98); }
+.ld-btn:focus-visible { outline:2px solid var(--ld-accent); outline-offset:2px; }
+.ld-btn-primary { background:var(--ld-accent); color:var(--ld-on-accent); height:44px; padding:0 24px; box-shadow:var(--ld-shadow-sm), inset 0 1px 0 rgba(255,255,255,.18); }
+.ld-btn-tonal { background:color-mix(in srgb, var(--ld-accent) 12%, transparent); color:var(--ld-accent); }
+.ld-btn-danger { background:color-mix(in srgb, var(--ld-danger) 14%, transparent); color:var(--ld-danger); }
+
+.ld-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:var(--ld-r-pill); font:500 12px/16px var(--ld-font);
+  background:color-mix(in srgb, currentColor 12%, transparent); }
+.ld-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+.ld-ring { width:160px; height:160px; border-radius:50%; display:grid; place-items:center; }
+.ld-ring[data-state="waiting"] { animation:ld-pulse 2.4s ease-in-out infinite; }
+@keyframes ld-pulse { 50% { opacity:.55; } }
+@media (prefers-reduced-motion: reduce) { .ld-ring[data-state="waiting"] { animation:none; } }
+
+/* Tailwind v4 wiring (verify syntax against your Tailwind docs):
+@theme inline {
+  --color-ld-bg: var(--ld-bg);  --color-ld-surface: var(--ld-surface);
+  --color-ld-text: var(--ld-text); --color-ld-muted: var(--ld-text-muted);
+  --color-ld-border: var(--ld-border); --color-ld-accent: var(--ld-accent);
+}
+*/

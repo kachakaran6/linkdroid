@@ -30,6 +30,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "resources": {
+      "resources/linkdroid-companion.apk": "linkdroid-companion.apk"
+    },
     "icon": [
       "icons/icon.ico",
       "icons/icon.png"

@@ -15,8 +15,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.linkdroid.flow.LinkDroidUiState
+import com.linkdroid.flow.R
 import com.linkdroid.flow.core.designsystem.KeyValueRow
 import com.linkdroid.flow.core.designsystem.LinkDroidCard
 import com.linkdroid.flow.core.designsystem.LocalLinkDroidColors
@@ -52,35 +54,31 @@ fun HomeDashboardScreen(
             Column {
                 Text("LinkDroid Mobile", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "Your Android. Your Desktop. Connected.",
+                    stringResource(R.string.app_tagline),
                     style = MaterialTheme.typography.bodySmall,
                     color = ext.textSecondary,
                 )
             }
             StatusPill(
-                label = if (uiState.sessionActive) "Session Active" else "Standby",
+                label = if (uiState.sessionActive) stringResource(R.string.status_sharing) else stringResource(R.string.status_standby),
                 color = if (uiState.sessionActive) ext.success else ext.textSecondary,
             )
         }
 
         // Connection Status Card
         LinkDroidCard {
-            Text("Desktop Connection", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.section_connection), style = MaterialTheme.typography.titleMedium)
             KeyValueRow(
-                label = "USB Cable",
-                value = if (info?.usbChargingOrConnected == true) "USB Connected" else "Not detected",
+                label = stringResource(R.string.row_cable),
+                value = if (info?.usbChargingOrConnected == true) stringResource(R.string.status_connected) else stringResource(R.string.status_not_detected),
             )
             KeyValueRow(
-                label = "USB Debugging",
-                value = if (info?.adbEnabled == true) "Enabled" else "Disabled",
+                label = stringResource(R.string.row_debug),
+                value = if (info?.adbEnabled == true) stringResource(R.string.status_on) else stringResource(R.string.status_off),
             )
             KeyValueRow(
-                label = "Mirroring Engine",
-                value = "ADB + scrcpy (Desktop-controlled)",
-            )
-            KeyValueRow(
-                label = "Companion Bridge",
-                value = if (uiState.sessionActive) "Listening (USB-forwarded)" else "Stopped",
+                label = stringResource(R.string.label_connection_type),
+                value = stringResource(R.string.value_usb_direct),
             )
 
             Row(
@@ -94,21 +92,21 @@ fun HomeDashboardScreen(
                         onClick = onStopSession,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Stop Companion")
+                        Text(stringResource(R.string.btn_stop))
                     }
                 } else {
                     Button(
                         onClick = onStartSession,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Start Companion")
+                        Text(stringResource(R.string.btn_start))
                     }
                 }
                 OutlinedButton(
                     onClick = onRefresh,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Refresh")
+                    Text(stringResource(R.string.btn_refresh))
                 }
             }
         }

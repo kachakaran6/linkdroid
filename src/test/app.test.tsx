@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "@/app/App";
 import { formatBytes, formatDuration } from "@/lib/utils";
 import { normalizeAppError } from "@/services/native-api";
@@ -73,7 +73,7 @@ describe("LinkDroid utilities", () => {
 describe("LinkDroid store and UI", () => {
   beforeEach(() => {
     useAppStore.setState({
-      screen: "devices",
+      screen: "home",
       adbStatus: {
         available: false,
         scrcpyAvailable: false,
@@ -91,27 +91,53 @@ describe("LinkDroid store and UI", () => {
     });
   });
 
-  it("renders Device Dashboard with missing ADB guidance when ADB is unavailable", async () => {
+  it("renders adaptive Home screen with setup checklist when no device is connected", async () => {
     render(<App />);
-    expect(screen.getByText("Device Dashboard")).toBeInTheDocument();
-    expect(await screen.findByText("ADB Not Found on Windows")).toBeInTheDocument();
-    expect(await screen.findByText("No Android Devices Connected")).toBeInTheDocument();
-  });
-
-  it("navigates to Meeting Mode and toggles Privacy Hide", async () => {
-    render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Meeting Mode" }));
     expect(
-      screen.getByText(
-        "Presentation-ready phone stage with annotations, touch highlights, and instant privacy hide."
-      )
+      await screen.findByText("Turn on USB debugging")
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Privacy Hide" }));
-    expect(screen.getByText("Privacy Hide Active")).toBeInTheDocument();
+    expect(screen.getByLabelText("Setup checklist")).toBeInTheDocument();
+    expect(
+      screen.getByText("About 90 seconds. Android only. No account.")
+    ).toBeInTheDocument();
   });
 
-  it("displays unauthorized device state accurately", async () => {
+  it("navigates to Live, toggles Meeting mode, and toggles Privacy Hide", async () => {
+    render(<App />);
+    fireEvent.click(
+      within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole(
+        "button",
+        { name: "Live" }
+      )
+    );
+    const toolbar = screen.getByRole("toolbar", { name: "Live controls" });
+    expect(within(toolbar).getAllByRole("button")).toHaveLength(9);
+
+    fireEvent.click(within(toolbar).getByRole("button", { name: "Meeting mode" }));
+    expect(screen.getByText("Share in your meeting")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Got it" }));
+
+    fireEvent.click(
+      within(toolbar).getByRole("button", { name: "Hide phone screen" })
+    );
+    expect(screen.getByText("Phone screen hidden")).toBeInTheDocument();
+  });
+
+  it("opens the More menu with secondary controls", () => {
+    useAppStore.setState({ screen: "live" });
+    render(<App />);
+    const toolbar = screen.getByRole("toolbar", { name: "Live controls" });
+    fireEvent.click(within(toolbar).getByRole("button", { name: "More" }));
+    const menu = screen.getByRole("menu", { name: "More controls" });
+    expect(within(menu).getByRole("menuitem", { name: "Volume up" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Volume down" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Text input" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Clipboard push" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Clear drawings" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Settings" })).toBeInTheDocument();
+  });
+
+  it("displays WaitingAllow state accurately for an unauthorized device", async () => {
     const { nativeApi } = await import("@/services/native-api");
     vi.mocked(nativeApi.getAdbStatus).mockResolvedValueOnce({
       available: true,
@@ -127,13 +153,17 @@ describe("LinkDroid store and UI", () => {
     ]);
 
     render(<App />);
-    expect((await screen.findAllByText("Waiting for authorization")).length).toBeGreaterThan(0);
-    expect(await screen.findByRole("button", { name: /Open Workspace/i })).toBeDisabled();
+    expect(
+      await screen.findByText("Tap Allow on your phone")
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Connect" })
+    ).not.toBeInTheDocument();
   });
 
   it("requires explicit confirmation before starting recording", () => {
     useAppStore.setState({
-      screen: "mirroring",
+      screen: "live",
       adbStatus: { available: true, scrcpyAvailable: true },
       devices: [{ id: "DEV1", model: "Galaxy S24", status: "connected" }],
       selectedDeviceId: "DEV1",
@@ -141,6 +171,11 @@ describe("LinkDroid store and UI", () => {
 
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Record" }));
-    expect(screen.getByText("Start Local Screen Recording?")).toBeInTheDocument();
+    expect(screen.getByText("Start recording?")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Your phone screen will be saved on this computer. Nothing is uploaded."
+      )
+    ).toBeInTheDocument();
   });
 });

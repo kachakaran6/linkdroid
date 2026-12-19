@@ -14,32 +14,36 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.linkdroid.flow.ui.theme.LdRadius
+import com.linkdroid.flow.ui.theme.LdSpace
+import com.linkdroid.flow.ui.theme.LocalLdColors
+import com.linkdroid.flow.ui.theme.ldGlass
 
 @Composable
 fun LinkDroidCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val ext = LocalLinkDroidColors.current
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, ext.border),
-    ) {
+    val c = LocalLdColors.current
+    CompositionLocalProvider(LocalContentColor provides c.text) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = modifier
+                .fillMaxWidth()
+                .ldGlass(shape = RoundedCornerShape(LdRadius.card))
+                .padding(LdSpace.s4),
+            verticalArrangement = Arrangement.spacedBy(LdSpace.s2),
             content = content,
         )
     }

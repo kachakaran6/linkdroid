@@ -59,6 +59,7 @@ interface LinkDroidStore {
   previewFrameBase64: string | null;
   previewLoading: boolean;
   devicesLoading: boolean;
+  isInstalling: boolean;
   lastError: AppError | null;
   preferences: UserPreferences;
   captures: CaptureItem[];
@@ -112,8 +113,18 @@ interface LinkDroidStore {
   toggleCompact: () => Promise<void>;
 }
 
+function getInitialScreen(): AppScreen {
+  if (import.meta.env.DEV && typeof window !== "undefined") {
+    const param = new URLSearchParams(window.location.search).get("screen");
+    if (param === "live" || param === "library" || param === "settings" || param === "home") {
+      return param;
+    }
+  }
+  return "home";
+}
+
 export const useAppStore = create<LinkDroidStore>((set, get) => ({
-  screen: "devices",
+  screen: getInitialScreen(),
   adbStatus: null,
   devices: [],
   selectedDeviceId: null,
@@ -122,6 +133,7 @@ export const useAppStore = create<LinkDroidStore>((set, get) => ({
   previewFrameBase64: null,
   previewLoading: false,
   devicesLoading: false,
+  isInstalling: false,
   lastError: null,
   preferences: DEFAULT_PREFERENCES,
   captures: [],
@@ -131,7 +143,7 @@ export const useAppStore = create<LinkDroidStore>((set, get) => ({
   privacyHidden: false,
   meetingToolbarHidden: false,
   annotationTool: "none",
-  annotationColor: "#356AE6",
+  annotationColor: "var(--ld-accent)",
   touchHighlightsEnabled: true,
   presentationPreset: "balanced",
   isRecording: false,

@@ -52,6 +52,16 @@ export const nativeApi = {
   getAdbStatus: (): Promise<AdbStatus> => safeInvoke("get_adb_status"),
   listDevices: (): Promise<AndroidDevice[]> => safeInvoke("list_devices"),
   restartAdb: (): Promise<void> => safeInvoke("restart_adb"),
+  setupCompanionApp: (deviceId: string): Promise<{
+    deviceId: string;
+    packageName: string;
+    component: string;
+    installedNow: boolean;
+    checkMs: number;
+    installMs: number;
+    launchMs: number;
+    totalMs: number;
+  }> => safeInvoke("setup_companion_app", { deviceId }),
   getCapabilities: (deviceId: string, sdkInt?: number | null): Promise<DeviceCapabilities> =>
     safeInvoke("get_capabilities", { deviceId, sdkInt: sdkInt ?? null }),
   startMirroring: (deviceId: string, config: StreamConfig): Promise<SessionState> =>

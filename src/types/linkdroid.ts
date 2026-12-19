@@ -136,6 +136,9 @@ export interface DiagnosticReport {
 }
 
 export type AppScreen =
+  | "home"
+  | "live"
+  | "library"
   | "welcome"
   | "usb-setup"
   | "devices"

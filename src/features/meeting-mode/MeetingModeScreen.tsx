@@ -26,7 +26,12 @@ const PRESETS: Array<{ id: PresentationPreset; label: string }> = [
   { id: "stage-focus", label: "Stage Focus" },
 ];
 
-const COLORS = ["#356AE6", "#C43D4B", "#16845B", "#A96B12"];
+const COLORS = [
+  "var(--ld-accent)",
+  "var(--ld-danger)",
+  "var(--ld-success)",
+  "var(--ld-warning)",
+];
 
 export function MeetingModeScreen() {
   const selectedDeviceId = useAppStore((s) => s.selectedDeviceId);
