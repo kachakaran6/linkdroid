@@ -5,7 +5,13 @@ export default [
   ...tseslint.configs.recommended,
   ...eslintPluginAstro.configs.recommended,
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**", ".lighthouseci/**"],
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      "node_modules/**",
+      ".lighthouseci/**",
+      "qa-artifacts/**",
+    ],
   },
   {
     rules: {

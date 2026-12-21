@@ -92,7 +92,7 @@ const headlineWords = [
         aria-hidden="true"
       ></div>
 
-      <div class="grid items-center gap-6 lg:grid-cols-[240px_1fr_1.45fr] lg:gap-4">
+      <div class="grid min-w-0 items-center gap-6 lg:grid-cols-[240px_1fr_1.45fr] lg:gap-4">
         <!-- Android phone mockup -->
         <div
           data-hero-phone
@@ -118,7 +118,7 @@ const headlineWords = [
               </p>
             </div>
 
-            <div class="rounded-xl border border-ld-border bg-ld-bg p-2.5 text-xs">
+            <div class="rounded-xl border border-ld-border bg-ld-surface p-2.5 text-xs">
               <div class="flex items-center justify-between py-1">
                 <span class="text-ld-muted">Cable</span>
                 <span class="font-medium text-ld-success">Connected</span>
@@ -198,17 +198,17 @@ const headlineWords = [
         <!-- Windows desktop window mockup -->
         <div
           data-hero-laptop
-          class="w-full rounded-2xl border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)]"
+          class="min-w-0 w-full rounded-2xl border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)]"
         >
-          <div class="mb-3 flex items-center justify-between border-b border-ld-border pb-2.5 text-xs">
-            <div class="flex items-center gap-2">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-ld-border pb-2.5 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="font-semibold text-ld-text">
                 LinkDroid · Desktop Live
               </span>
               <span class="ld-pill ld-pill-success">Live over USB</span>
             </div>
             <div
-              class="flex items-center gap-2 text-ld-muted"
+              class="hidden items-center gap-2 text-ld-muted sm:flex"
               aria-hidden="true"
             >
               <span class="inline-block h-0.5 w-2.5 bg-current"></span>
@@ -219,7 +219,7 @@ const headlineWords = [
 
           <div
             data-hero-screen
-            class="relative flex flex-col items-center justify-center rounded-xl border border-ld-border bg-ld-surface p-4"
+            class="relative flex min-w-0 flex-col items-center justify-center rounded-xl border border-ld-border bg-ld-surface p-3 sm:p-4"
           >
             <CapturePlaceholder
               captureId="desktop-live-toolbar"
@@ -230,7 +230,7 @@ const headlineWords = [
 
             <div
               data-hero-toolbar
-              class="ld-glass ld-glass-strong mt-3 inline-flex items-center gap-3 rounded-full px-4 py-2 text-xs text-ld-text"
+              class="ld-glass ld-glass-strong mt-3 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl px-3.5 py-2 text-xs text-ld-text sm:rounded-full sm:px-4"
             >
               <span class="inline-flex items-center gap-1.5">
                 <Icon name="chevron-left" size={14} />

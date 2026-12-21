@@ -8,6 +8,9 @@ export default defineConfig({
   site: siteUrl,
   output: "static",
   trailingSlash: "never",
+  build: {
+    inlineStylesheets: "always",
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

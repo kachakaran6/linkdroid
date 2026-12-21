@@ -53,20 +53,13 @@ export function initMotion(): void {
   gsap.ticker.add(tickerCallback);
   gsap.ticker.lagSmoothing(0);
 
-  // 1. Hero headline entrance (< 1.2s total, transform/opacity only)
+  // 1. Hero headline entrance (< 1.2s total, keep opacity visible for fast LCP)
   const heroWords = gsap.utils.toArray<HTMLElement>("[data-hero-word]");
   if (heroWords.length > 0) {
-    const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-    intro.fromTo(
+    gsap.fromTo(
       heroWords,
-      { yPercent: 110, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.04 },
-    );
-    intro.fromTo(
-      "[data-hero-sub], [data-hero-actions], [data-hero-meta]",
-      { y: 14, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.42, stagger: 0.07 },
-      "-=0.28",
+      { yPercent: 28 },
+      { yPercent: 0, duration: 0.45, stagger: 0.03, ease: "power3.out" },
     );
   }
 
@@ -291,18 +284,17 @@ export function initMotion(): void {
     );
   }
 
-  // 8.6 Footer oversized wordmark reveal + count fades
+  // 8.6 Footer oversized wordmark reveal + count fades (keep opacity=1 for AA contrast)
   const footerWordmark = document.querySelector<HTMLElement>(
     "[data-footer-wordmark]",
   );
   if (footerWordmark) {
     gsap.fromTo(
       footerWordmark,
-      { yPercent: 45, opacity: 0.1 },
+      { yPercent: 45 },
       {
         yPercent: 0,
-        opacity: 1,
-        duration: 0.65,
+        duration: 0.55,
         ease: "power3.out",
         scrollTrigger: {
           trigger: footerWordmark,
