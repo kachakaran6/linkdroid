@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 interface RelatedLink {
   href: string;
@@ -28,6 +29,18 @@ const {
   relatedLinks,
   jsonLd,
 } = Astro.props;
+
+const defaultJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: title, path: canonicalPath },
+  ]),
+  buildArticleJsonLd({
+    headline: title,
+    description,
+    path: canonicalPath,
+  }),
+];
 ---
 
 <BaseLayout
@@ -35,7 +48,7 @@ const {
   description={description}
   canonicalPath={canonicalPath}
   ogType="article"
-  jsonLd={jsonLd}
+  jsonLd={jsonLd ?? defaultJsonLd}
 >
   <article class="py-14 sm:py-20">
     <div class="ld-container">

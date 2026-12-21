@@ -3,16 +3,30 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import DownloadSection from "@/components/sections/DownloadSection.astro";
 import Icon from "@/components/Icon.astro";
 import { getLatestRelease } from "@/lib/releases";
+import {
+  buildAndroidAppJsonLd,
+  buildBreadcrumbJsonLd,
+  buildWindowsAppJsonLd,
+} from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const release = await getLatestRelease();
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Download", path: "/download" },
+  ]),
+  buildWindowsAppJsonLd(release),
+  buildAndroidAppJsonLd(release),
+];
 ---
 
 <BaseLayout
   title="Download LinkDroid for Windows and Android"
-  description="Download LinkDroid for Windows 10/11 and the Android companion APK. Verify SHA-256 checksums and follow the USB setup steps."
+  description="Download LinkDroid for Windows 10 or 11 and the Android companion app. Check SHA-256 hashes and follow USB setup steps for first-time use."
   canonicalPath="/download"
   version={release.version}
+  jsonLd={jsonLd}
 >
   <section class="pt-14 pb-4 sm:pt-20">
     <div class="ld-container">

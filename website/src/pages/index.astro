@@ -11,10 +11,22 @@ import DownloadSection from "@/components/sections/DownloadSection.astro";
 import FaqSection from "@/components/sections/FaqSection.astro";
 import FinalCtaSection from "@/components/sections/FinalCtaSection.astro";
 import { getLatestRelease } from "@/lib/releases";
+import {
+  buildAndroidAppJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  buildWindowsAppJsonLd,
+} from "@/lib/seo";
 
 const release = await getLatestRelease();
 const windowsUrl = release.windowsAsset?.url ?? "/download";
 const androidUrl = release.androidAsset?.url ?? "/download";
+const jsonLd = [
+  buildOrganizationJsonLd(),
+  buildWebSiteJsonLd(),
+  buildWindowsAppJsonLd(release),
+  buildAndroidAppJsonLd(release),
+];
 ---
 
 <BaseLayout
@@ -22,6 +34,7 @@ const androidUrl = release.androidAsset?.url ?? "/download";
   description="LinkDroid shows your Android phone screen on Windows 10 and 11 over USB. Tap, swipe, type, draw and record locally with no account or cloud."
   canonicalPath="/"
   version={release.version}
+  jsonLd={jsonLd}
   enableMotion={true}
 >
   <HeroSection

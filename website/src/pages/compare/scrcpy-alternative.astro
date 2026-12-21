@@ -1,6 +1,22 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+
+const compareTitle = "LinkDroid vs scrcpy on Windows";
+const compareDescription =
+  "An honest comparison between LinkDroid and Genymobile scrcpy on Windows, covering verified scrcpy strengths and when each tool fits best.";
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Compare with scrcpy", path: "/compare/scrcpy-alternative" },
+  ]),
+  buildArticleJsonLd({
+    headline: compareTitle,
+    description: compareDescription,
+    path: "/compare/scrcpy-alternative",
+  }),
+];
 
 const rows = [
   {
@@ -53,8 +69,10 @@ const rows = [
 
 <BaseLayout
   title="LinkDroid vs scrcpy: Honest Comparison for Windows | LinkDroid"
-  description="An honest comparison between LinkDroid and Genymobile scrcpy on Windows, including verified scrcpy strengths and when each tool fits best."
+  description={compareDescription}
   canonicalPath="/compare/scrcpy-alternative"
+  ogType="article"
+  jsonLd={jsonLd}
 >
   <article class="py-14 sm:py-20">
     <div class="ld-container max-w-4xl">
