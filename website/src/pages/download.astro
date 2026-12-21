@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DownloadSection from "@/components/sections/DownloadSection.astro";
+import Icon from "@/components/Icon.astro";
+import { getLatestRelease } from "@/lib/releases";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+const release = await getLatestRelease();
+---
+
+<BaseLayout
+  title="Download LinkDroid for Windows and Android"
+  description="Download LinkDroid for Windows 10/11 and the Android companion APK. Verify SHA-256 checksums and follow the USB setup steps."
+  canonicalPath="/download"
+  version={release.version}
+>
+  <section class="pt-14 pb-4 sm:pt-20">
+    <div class="ld-container">
+      <div class="max-w-3xl">
+        <p class="ld-eyebrow m-0">Downloads · Version {release.version}</p>
+        <h1 class="mt-3 text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.03em] text-ld-text">
+          Download LinkDroid.
+        </h1>
+        <p class="ld-measure mt-4 mb-0 text-lg text-ld-muted">
+          Windows 10 or 11 (64-bit), Android 8.0 or newer, and a USB data cable.
+          No account or cloud setup required.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <DownloadSection release={release} />
+
+  <section class="border-t border-ld-border py-16 sm:py-20">
+    <div class="ld-container">
+      <h2 class="text-2xl text-ld-text sm:text-3xl">
+        Install help for specific phones
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-ld-border bg-ld-surface p-6">
+          <h3 class="text-lg text-ld-text">Xiaomi (MIUI and HyperOS)</h3>
+          <p class="mt-2 mb-0 text-sm leading-relaxed text-ld-muted">
+            Xiaomi phones often block USB app installation by default. Open
+            Developer options and switch on <strong>Install via USB</strong>
+            (Xiaomi may require a signed-in Mi Account and SIM card), or
+            download the Android APK on this page and open it directly on the
+            phone.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-ld-border bg-ld-surface p-6">
+          <h3 class="text-lg text-ld-text">Oppo and Realme (ColorOS)</h3>
+          <p class="mt-2 mb-0 text-sm leading-relaxed text-ld-muted">
+            Watch the phone screen for an extra <strong>Install via USB</strong>
+            confirmation prompt when LinkDroid Desktop sets up the phone, or
+            enable <strong>Disable permission monitoring</strong> inside
+            Developer options.
+          </p>
+        </div>
+      </div>
+
+      {release.checksumsAsset && (
+        <div class="mt-8 rounded-2xl border border-ld-border bg-ld-surface p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg text-ld-text">Checksum manifest</h3>
+              <p class="mt-1 mb-0 text-sm text-ld-muted">
+                Full SHA-256 manifest published alongside the release assets.
+              </p>
+            </div>
+            <a
+              href={release.checksumsAsset.url}
+              class="ld-btn ld-btn-secondary"
+            >
+              <Icon name="download" size={16} />
+              <span>Download SHA256SUMS.txt</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      <p class="mt-8 text-sm text-ld-muted">
+        Need help? Read the{" "}
+        <a
+          href="/guides/mirror-android-to-pc-usb"
+          class="font-semibold text-ld-accent no-underline hover:underline"
+        >
+          USB mirroring setup guide
+        </a>{" "}
+        or check{" "}
+        <a
+          href={`${SITE_CONFIG.githubUrl}/releases`}
+          class="font-semibold text-ld-accent no-underline hover:underline"
+          rel="noopener noreferrer"
+        >
+          GitHub Releases
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,178 @@
+---
+import GuideLayout from "@/layouts/GuideLayout.astro";
+
+const title = "How to Enable USB Debugging on Android";
+const description =
+  "A brand-agnostic guide to turning on Developer options and USB debugging on Samsung, Pixel, Xiaomi, Oppo, Realme and Vivo phones for USB mirroring.";
+---
+
+<GuideLayout
+  title={title}
+  metaTitle="How to Enable USB Debugging on Android | LinkDroid Guide"
+  description={description}
+  canonicalPath="/guides/enable-usb-debugging"
+  eyebrow="Guide"
+  readingTime="5 min read"
+  relatedLinks={[
+    {
+      href: "/guides/mirror-android-to-pc-usb",
+      label: "Mirror Android to PC over USB",
+    },
+    {
+      href: "/guides/control-android-from-pc",
+      label: "Control Android from PC",
+    },
+    { href: "/download", label: "Download LinkDroid" },
+  ]}
+>
+  <h2>Why Android hides USB debugging</h2>
+  <p>
+    Android keeps USB debugging turned off by default so a stranger cannot plug
+    into an unlocked phone and send commands over USB. Turning it on does not
+    void your warranty or root your phone, and you can switch it off at any
+    time. LinkDroid needs USB debugging enabled so your Windows PC can discover
+    the phone over the cable, install the companion app, and forward mouse and
+    keyboard input.
+  </p>
+
+  <h2>The quickest way on almost any Android phone</h2>
+  <p>
+    Instead of memorizing nested Settings menus that change with every phone
+    brand, use the search bar at the top of Android Settings:
+  </p>
+  <ol>
+    <li>
+      Open the <strong>Settings</strong> app on your phone.
+    </li>
+    <li>
+      Tap the search icon and type <strong>Build number</strong>.
+    </li>
+    <li>
+      Tap the result (usually inside About phone or Software information) and
+      tap <strong>Build number seven times</strong>. Enter your phone PIN or
+      pattern if asked. Android will confirm that Developer options is now on.
+    </li>
+    <li>
+      Return to the main Settings search bar and search for{" "}
+      <strong>USB debugging</strong>.
+    </li>
+    <li>
+      Switch <strong>USB debugging</strong> on and confirm the prompt.
+    </li>
+  </ol>
+  <p>
+    If the LinkDroid Android app is already installed on your phone, its Home
+    screen also gives you an <strong>Open settings</strong> button that takes
+    you straight to the right page when USB debugging is off.
+  </p>
+
+  <h2>Notes by phone brand</h2>
+
+  <h3>Google Pixel and stock Android</h3>
+  <p>
+    Open Settings, go to <strong>About phone</strong>, scroll to the bottom, and
+    tap <strong>Build number</strong> seven times. Then open{" "}
+    <strong>System</strong>, choose <strong>Developer options</strong>, and turn
+    on <strong>USB debugging</strong>.
+  </p>
+
+  <h3>Samsung Galaxy (One UI)</h3>
+  <p>
+    On Samsung phones, Build number lives inside <strong>About phone</strong>{" "}
+    and then <strong>Software information</strong>. Tap Build number seven
+    times, enter your lock screen PIN, then go back to the bottom of the main
+    Settings list to find <strong>Developer options</strong> and enable{" "}
+    <strong>USB debugging</strong>.
+  </p>
+
+  <h3>Xiaomi, Redmi and POCO (MIUI and HyperOS)</h3>
+  <p>
+    Open Settings, tap <strong>About phone</strong>, and tap{" "}
+    <strong>OS version</strong> or <strong>MIUI version</strong> seven times.
+    Developer options appears under <strong>Additional settings</strong>. Turn
+    on <strong>USB debugging</strong>.
+  </p>
+  <p>
+    Xiaomi adds two extra switches in Developer options that matter for USB
+    tools:
+  </p>
+  <ul>
+    <li>
+      <strong>Install via USB:</strong> Needed if you want LinkDroid Desktop to
+      install the phone app automatically over the cable. Xiaomi may ask for a
+      signed-in Mi Account and an active SIM card to toggle this. If you prefer
+      not to use a Mi Account, download the APK from our{" "}
+      <a
+        href="/download"
+        class="font-semibold text-ld-accent no-underline hover:underline"
+      >
+        download page
+      </a>{" "}
+      and install it manually on the phone.
+    </li>
+    <li>
+      <strong>USB debugging (Security settings):</strong> Required on many
+      Xiaomi devices before a connected PC can inject taps and keystrokes.
+    </li>
+  </ul>
+
+  <h3>Oppo and Realme (ColorOS / Realme UI)</h3>
+  <p>
+    Go to <strong>About device</strong>, tap <strong>Version</strong>, and tap{" "}
+    <strong>Version number</strong> seven times. Developer options sits under{" "}
+    <strong>Additional settings</strong> (or System settings). Enable{" "}
+    <strong>USB debugging</strong>. If USB installation is blocked during setup,
+    watch for the phone's Install via USB prompt or turn on{" "}
+    <strong>Disable permission monitoring</strong> near the bottom of Developer
+    options.
+  </p>
+
+  <h3>Vivo and iQOO (Funtouch OS)</h3>
+  <p>
+    Go to <strong>About phone</strong>, choose{" "}
+    <strong>Software information</strong>, and tap <strong>Build number</strong>{" "}
+    seven times. Open <strong>System management</strong> (or System), open{" "}
+    <strong>Developer options</strong>, and turn on{" "}
+    <strong>USB debugging</strong>.
+  </p>
+
+  <h2>Approving your computer safely</h2>
+  <p>
+    When you plug into Windows with USB debugging on, Android checks the
+    computer's RSA key fingerprint and asks{" "}
+    <strong>Allow USB debugging?</strong>. Only tap{" "}
+    <strong>Always allow from this computer</strong> on a computer you own and
+    control. On a shared or public PC, leave that box unchecked or avoid
+    connecting with USB debugging turned on.
+  </p>
+
+  <h2>USB debugging toggle is greyed out?</h2>
+  <p>
+    If the USB debugging switch is greyed out while plugged in, unplug the USB
+    cable first, switch USB debugging on while disconnected, and then reconnect
+    the cable. Some corporate MDM work profiles also lock Developer options by
+    policy. In that case your organization's IT administrator controls the
+    setting.
+  </p>
+
+  <h2>Checking that your cable and port actually carry data</h2>
+  <p>
+    Even when USB debugging is switched on, a charge-only cable will stop your
+    Windows PC from seeing the phone. When you plug a data-capable cable in,
+    Android normally displays a persistent notification such as{" "}
+    <strong>Charging this device via USB</strong>. Tap that notification and
+    switch the USB mode to <strong>File transfer</strong> or{" "}
+    <strong>MTP</strong>. If no USB notification appears at all while the
+    battery icon shows charging, try a different cable and plug directly into a
+    rear or side USB port on your laptop rather than an unpowered hub.
+  </p>
+
+  <h2>When you are finished</h2>
+  <p>
+    You can leave USB debugging enabled for quick future sessions, or toggle it
+    back off anytime from Developer options. If you ever switch PCs or want to
+    clear older computer approvals, tap{" "}
+    <strong>Revoke USB debugging authorizations</strong> right below the USB
+    debugging toggle.
+  </p>
+</GuideLayout>

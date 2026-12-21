@@ -1,0 +1,179 @@
+---
+import GuideLayout from "@/layouts/GuideLayout.astro";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+const title = "How to Mirror Your Android Screen to a Windows PC Over USB";
+const description =
+  "Step-by-step guide to showing your Android phone screen on Windows 10 or 11 using a USB cable, with troubleshooting for cables, USB debugging and black screens.";
+---
+
+<GuideLayout
+  title={title}
+  metaTitle="Mirror Android Screen to PC over USB | LinkDroid Guide"
+  description={description}
+  canonicalPath="/guides/mirror-android-to-pc-usb"
+  eyebrow="Guide"
+  readingTime="6 min read"
+  relatedLinks={[
+    { href: "/guides/enable-usb-debugging", label: "Enable USB debugging" },
+    {
+      href: "/guides/control-android-from-pc",
+      label: "Control Android from PC",
+    },
+    {
+      href: "/guides/show-phone-screen-in-zoom-meet-teams",
+      label: "Share phone screen in Zoom, Meet or Teams",
+    },
+  ]}
+>
+  <h2>Before you start: what you need</h2>
+  <p>
+    Mirroring your phone over USB avoids Wi-Fi drops, router firewalls and cloud
+    accounts. Every frame moves directly across the cable from your Android
+    device to your Windows computer. Before plugging in, confirm three basic
+    requirements:
+  </p>
+  <ul>
+    <li>
+      <strong>A Windows 10 or Windows 11 PC (64-bit):</strong> LinkDroid runs
+      natively on Windows and does not require installing separate terminal
+      tools.
+    </li>
+    <li>
+      <strong>An Android phone running Android 8.0 or newer:</strong> Android
+      8.0 (API 26) and up are supported. iPhone and iPad are not supported.
+    </li>
+    <li>
+      <strong>A USB cable that carries data:</strong> Many inexpensive cables
+      included with power banks, desk lamps, or wireless earbuds only have power
+      wires inside. If your phone starts charging when plugged in but never
+      shows a USB notification, swap to a known data cable.
+    </li>
+  </ul>
+
+  <h2>Step 1: Install LinkDroid on Windows</h2>
+  <p>
+    Download the Windows installer from the{" "}
+    <a
+      href="/download"
+      class="font-semibold text-ld-accent no-underline hover:underline"
+    >
+      LinkDroid download page
+    </a>
+    . Because early releases are not yet code-signed, Windows SmartScreen may
+    display a prompt saying it protected your PC. Verify the file's SHA-256 hash
+    with PowerShell first, then choose More info and Run anyway.
+  </p>
+  <p>
+    Open LinkDroid from the Start menu. On its Home screen you will see four
+    automatic readiness steps: Cable, USB debugging, Allow on phone, and Start
+    sharing. You do not need to click Next buttons between steps because the app
+    advances automatically as each step completes.
+  </p>
+
+  <h2>Step 2: Connect the USB cable and pick File transfer</h2>
+  <p>
+    Plug one end of the cable into your Windows PC (avoid unpowered front-panel
+    hubs if you run into drops) and the other into your phone. Unlock your
+    phone. If Android asks what to use the USB connection for, choose{" "}
+    <strong>File transfer (MTP)</strong> rather than Charging only.
+  </p>
+  <p>
+    Once the phone is connected with a working data cable, LinkDroid Desktop
+    moves from Cable to USB debugging.
+  </p>
+
+  <h2>Step 3: Turn on USB debugging once</h2>
+  <p>
+    Android disables USB debugging by default to protect your device. You only
+    need to enable it one time per phone. Open Android Settings, search for{" "}
+    <strong>Build number</strong>, and tap it seven times until Developer
+    options unlocks. Then search Settings for <strong>USB debugging</strong> and
+    switch it on. If you get stuck finding Build number on your specific phone
+    brand, read our{" "}
+    <a
+      href="/guides/enable-usb-debugging"
+      class="font-semibold text-ld-accent no-underline hover:underline"
+    >
+      USB debugging guide
+    </a>
+    .
+  </p>
+
+  <h2>Step 4: Allow your computer on the phone</h2>
+  <p>
+    Keep your phone unlocked. Within a few seconds of turning on USB debugging,
+    Android opens a dialog asking <strong>Allow USB debugging?</strong> and
+    showing your computer's RSA key fingerprint.
+  </p>
+  <ol>
+    <li>
+      Tick <strong>Always allow from this computer</strong> so you do not have
+      to approve the same PC every session.
+    </li>
+    <li>
+      Tap <strong>Allow</strong>.
+    </li>
+  </ol>
+
+  <h2>Step 5: Automatic phone app setup</h2>
+  <p>
+    As soon as your computer is allowed, LinkDroid Desktop checks whether its
+    companion app ({SITE_CONFIG.androidId}) is installed on your phone. If not,
+    it installs the bundled APK over USB and opens it straight to the screen
+    capture prompt.
+  </p>
+  <p>
+    Some Android skins add an extra gate against USB installs. On Xiaomi devices
+    running MIUI or HyperOS, switch on <strong>Install via USB</strong> inside
+    Developer options. On Oppo and Realme devices running ColorOS, approve the
+    secondary confirmation dialog or install the standalone APK from the
+    download page.
+  </p>
+
+  <h2>Step 6: Tap Start now</h2>
+  <p>
+    Android requires an explicit screen-sharing confirmation at the start of
+    every session. When the system dialog asks whether LinkDroid can capture
+    what is on your screen, tap <strong>Start now</strong>. Your phone screen
+    appears inside LinkDroid Desktop's Live view, and the Android app shows a
+    persistent notification with a live timer and Stop button.
+  </p>
+  <p>
+    The first-time setup takes about {SITE_CONFIG.setupTimePlaceholder}. Future
+    connections are much faster: plug in the USB cable, open LinkDroid on
+    Windows, and tap Start now when your phone asks.
+  </p>
+
+  <h2>Troubleshooting common snags</h2>
+  <h3>Nothing happens when I plug in the phone</h3>
+  <p>
+    Nine times out of ten, the cable is charge-only or the USB port is loose.
+    Try a different USB cable and plug directly into a motherboard USB port on
+    your PC. Make sure the phone screen is unlocked, since many phones block USB
+    data while locked.
+  </p>
+
+  <h3>The Allow USB debugging prompt never appears</h3>
+  <p>
+    Unplug the USB cable, open Developer options on your phone, tap{" "}
+    <strong>Revoke USB debugging authorizations</strong>, toggle USB debugging
+    off and back on, and plug the cable back in while the phone is unlocked.
+  </p>
+
+  <h3>Certain apps show a black screen on the PC</h3>
+  <p>
+    Banking apps, password managers, payment screens and some streaming video
+    apps set Android's FLAG_SECURE flag, which tells Android to output black
+    frames to any screen capture session. This is intentional OS protection and
+    LinkDroid does not attempt to bypass it.
+  </p>
+
+  <h3>What about lag or frame rate?</h3>
+  <p>
+    LinkDroid streams frames up to 960 pixels on the long edge at around 25
+    frames per second. It is tuned for walkthroughs, UI reviews, teaching and
+    presentations rather than mobile gaming or high-framerate video playback.
+    Phone audio forwarding is not supported yet.
+  </p>
+</GuideLayout>
