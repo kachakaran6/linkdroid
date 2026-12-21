@@ -1,0 +1,81 @@
+---
+import CapturePlaceholder from "@/components/CapturePlaceholder.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<section class="border-y border-ld-border bg-ld-surface/40 py-20 sm:py-28">
+  <div class="ld-container">
+    <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="ld-eyebrow m-0">Meetings</p>
+        <h2 class="mt-3 text-ld-text">
+          Share the window, or the whole desktop.
+        </h2>
+        <p class="ld-measure mt-5 text-ld-muted">
+          Meeting apps share what Windows shows. Share the LinkDroid window to
+          show only the phone, or share your whole screen to show your laptop
+          and phone side by side.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2 text-xs text-ld-muted">
+          <span class="rounded-lg border border-ld-border bg-ld-surface px-3 py-1.5 font-medium text-ld-text">
+            Zoom
+          </span>
+          <span class="rounded-lg border border-ld-border bg-ld-surface px-3 py-1.5 font-medium text-ld-text">
+            Google Meet
+          </span>
+          <span class="rounded-lg border border-ld-border bg-ld-surface px-3 py-1.5 font-medium text-ld-text">
+            Microsoft Teams
+          </span>
+        </div>
+
+        <div class="mt-8">
+          <a
+            href="/guides/show-phone-screen-in-zoom-meet-teams"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ld-accent no-underline hover:underline"
+          >
+            <span>Read the meeting sharing guide</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-ld-border bg-ld-surface p-5 shadow-[var(--ld-shadow-md)] sm:p-6">
+        <div class="grid gap-4 sm:grid-cols-[1.3fr_0.9fr]">
+          <div class="rounded-2xl border border-ld-border bg-ld-bg p-4">
+            <div class="flex items-center justify-between text-xs text-ld-muted">
+              <span class="font-medium text-ld-text">Meeting window</span>
+              <span class="ld-mono-meta">Screen share</span>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-2.5">
+              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-border bg-ld-surface text-xs text-ld-muted">
+                Presenter
+              </div>
+              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-border bg-ld-surface text-xs text-ld-muted">
+                Colleague
+              </div>
+              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-border bg-ld-surface text-xs text-ld-muted">
+                Colleague
+              </div>
+              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-accent/50 bg-ld-accent/10 text-xs font-medium text-ld-accent">
+                LinkDroid stage
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-ld-border bg-ld-bg p-3">
+            <div class="mb-2 flex items-center justify-between text-xs text-ld-muted">
+              <span class="font-medium text-ld-text">LinkDroid window</span>
+              <span class="ld-pill text-ld-accent">On top</span>
+            </div>
+            <CapturePlaceholder
+              captureId="desktop-home-ready"
+              label="LinkDroid Desktop Home and Live stage beside a meeting grid"
+              aspectClass="aspect-[9/14]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

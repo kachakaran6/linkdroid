@@ -1,0 +1,160 @@
+---
+import CapturePlaceholder from "@/components/CapturePlaceholder.astro";
+import Icon from "@/components/Icon.astro";
+
+const cards = [
+  {
+    id: "desktop-live-control",
+    icon: "monitor" as const,
+    title: "Control it from your desk.",
+    body: "Click to tap, drag to swipe, type text, and use Back, Home and Recents without picking up the phone.",
+    label: "Live control from Windows desktop using mouse and keyboard",
+    isDrawDemo: false,
+  },
+  {
+    id: "floating-window-loop",
+    icon: "picture-in-picture" as const,
+    title: "A window that stays put.",
+    body: "Pop the phone out into a borderless window that stays on top of your other apps.",
+    label: "Floating always-on-top borderless phone window",
+    isDrawDemo: false,
+  },
+  {
+    id: "meeting-mode-presets",
+    icon: "presentation" as const,
+    title: "Meeting mode.",
+    body: "Three layouts for presenting, and a short guide to sharing the window in Zoom, Google Meet or Microsoft Teams.",
+    label: "Meeting mode layout presets in LinkDroid Desktop",
+    isDrawDemo: false,
+  },
+  {
+    id: "drawing-tools-active",
+    icon: "pen-tool" as const,
+    title: "Draw on the screen.",
+    body: "Pen, highlighter and laser pointer, plus touch ripples so people can follow your taps.",
+    label:
+      "Pen stroke, laser pointer and touch ripple over the mirrored phone screen",
+    isDrawDemo: true,
+  },
+  {
+    id: "privacy-hide-loop",
+    icon: "eye-off" as const,
+    title: "Hide it in one key.",
+    body: "Press Ctrl+H to blank the view on your PC. The connection stays open.",
+    label: "Privacy hide screen overlay keeping the USB session active",
+    isDrawDemo: false,
+  },
+  {
+    id: "capture-library",
+    icon: "camera" as const,
+    title: "Keep what you capture.",
+    body: "PNG screenshots and MP4 recordings go to a folder you choose. Recording always asks first and shows a timer.",
+    label: "LinkDroid Library showing local PNG screenshots and MP4 recordings",
+    isDrawDemo: false,
+  },
+];
+---
+
+<section id="features" class="py-20 sm:py-28">
+  <div class="ld-container">
+    <div class="max-w-3xl">
+      <p class="ld-eyebrow m-0">Features</p>
+      <h2 class="mt-3 text-ld-text">
+        Made for showing your phone to other people.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {cards.map((card) => (
+        <article
+          data-bento-card
+          class="ld-bento-card group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-ld-border bg-ld-surface p-6 shadow-[var(--ld-shadow-sm)]"
+        >
+          <div>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ld-border bg-ld-bg text-ld-accent">
+              <Icon name={card.icon} size={20} />
+            </span>
+            <h3 class="mt-4 text-ld-text">{card.title}</h3>
+            <p class="mt-2 mb-0 text-sm leading-relaxed text-ld-muted">
+              {card.body}
+            </p>
+          </div>
+
+          <div
+            data-bento-media
+            class="relative mt-6 overflow-hidden rounded-xl"
+          >
+            <CapturePlaceholder
+              captureId={card.id}
+              label={card.label}
+              aspectClass="aspect-[16/10]"
+            />
+
+            {card.isDrawDemo && (
+              <svg
+                data-draw-demo
+                viewBox="0 0 320 200"
+                class="pointer-events-none absolute inset-0 h-full w-full"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  data-draw-ripple
+                  cx="74"
+                  cy="126"
+                  r="12"
+                  stroke="var(--ld-accent)"
+                  stroke-width="2"
+                />
+                <path
+                  data-draw-stroke
+                  d="M74 126 C 115 70, 175 150, 244 74"
+                  stroke="var(--ld-accent)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <circle
+                  data-draw-laser
+                  cx="74"
+                  cy="126"
+                  r="6"
+                  fill="var(--ld-danger)"
+                />
+              </svg>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ld-bento-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    transition:
+      transform var(--ld-dur-state) var(--ld-ease),
+      border-color var(--ld-dur-state) var(--ld-ease);
+  }
+
+  .ld-bento-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--ld-accent) 12%, transparent),
+      transparent 70%
+    );
+    transition: opacity var(--ld-dur-state) var(--ld-ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ld-bento-card:hover::before {
+      opacity: 1;
+    }
+  }
+</style>

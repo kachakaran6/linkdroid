@@ -1,0 +1,280 @@
+---
+import Icon from "@/components/Icon.astro";
+import type { ReleaseInfo } from "@/lib/releases";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+interface Props {
+  release: ReleaseInfo;
+}
+
+const { release } = Astro.props;
+---
+
+<section
+  id="download"
+  class="border-t border-ld-border bg-ld-surface/40 py-20 sm:py-28"
+>
+  <div class="ld-container">
+    <div class="max-w-3xl">
+      <p class="ld-eyebrow m-0">Download</p>
+      <h2 class="mt-3 text-ld-text">Get LinkDroid for Windows and Android.</h2>
+      <p class="ld-measure mt-4 text-ld-muted">
+        Install the Windows app first. When you plug in your phone and allow USB
+        debugging, LinkDroid Desktop installs the Android app for you
+        automatically. You can also download the APK below for manual install.
+      </p>
+    </div>
+
+    {!release.available ? (
+      <div class="ld-glass mt-10 p-8">
+        <h3 class="text-ld-text">
+          Coming soon, watch the repository for releases.
+        </h3>
+        <p class="ld-measure mt-2 text-sm text-ld-muted">
+          No published release binary was found at build time. Visit GitHub
+          Releases to watch for updates.
+        </p>
+        <a
+          href={`${SITE_CONFIG.githubUrl}/releases`}
+          class="ld-btn ld-btn-primary mt-5"
+          rel="noopener noreferrer"
+        >
+          <span>Watch releases on GitHub</span>
+          <Icon name="external-link" size={16} />
+        </a>
+      </div>
+    ) : (
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <!-- Windows Card -->
+        <article class="ld-glass flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-accent">
+                  <Icon name="monitor" size={20} />
+                </span>
+                <div>
+                  <h3 class="text-ld-text">LinkDroid for Windows</h3>
+                  <p class="ld-mono-meta m-0 text-xs text-ld-muted">
+                    Windows 10 / 11 (64-bit) · {SITE_CONFIG.desktopId}
+                  </p>
+                </div>
+              </div>
+              {release.isPrerelease && (
+                <span class="ld-pill text-ld-warning">Pre-release</span>
+              )}
+            </div>
+
+            <dl class="ld-mono-meta mt-6 grid grid-cols-2 gap-3 rounded-xl border border-ld-border bg-ld-surface p-4 text-xs">
+              <div>
+                <dt class="text-ld-muted">Version</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  <span data-count-reveal>{release.version}</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">File size</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  {release.windowsAsset?.sizeFormatted ?? "Pending"}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">Published</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  {release.publishedDateFormatted}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">Asset</dt>
+                <dd class="m-0 mt-0.5 truncate font-semibold text-ld-text">
+                  {release.windowsAsset?.name ?? "LinkDroid-Setup.exe"}
+                </dd>
+              </div>
+              {release.windowsAsset?.sha256 && (
+                <div class="col-span-2 border-t border-ld-border pt-3">
+                  <dt class="text-ld-muted">SHA-256</dt>
+                  <dd class="m-0 mt-1 break-all text-ld-text">
+                    {release.windowsAsset.sha256}
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <ol class="mt-5 flex list-decimal flex-col gap-1.5 pl-5 text-sm text-ld-muted">
+              <li>Download and run the Windows installer.</li>
+              <li>Open LinkDroid from the Start menu.</li>
+              <li>Connect your Android phone with a USB data cable.</li>
+            </ol>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={
+                release.windowsAsset?.url ?? `${SITE_CONFIG.githubUrl}/releases`
+              }
+              class="ld-btn ld-btn-primary"
+              data-magnetic
+              data-track-download="download_windows"
+            >
+              <Icon name="download" size={18} />
+              <span>Download installer</span>
+            </a>
+            <a
+              href="/changelog"
+              class="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-ld-accent no-underline hover:underline"
+            >
+              Release notes
+            </a>
+          </div>
+        </article>
+
+        <!-- Android Card -->
+        <article class="ld-glass flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-accent">
+                  <Icon name="smartphone" size={20} />
+                </span>
+                <div>
+                  <h3 class="text-ld-text">LinkDroid for Android</h3>
+                  <p class="ld-mono-meta m-0 text-xs text-ld-muted">
+                    Android 8.0+ (API 26+) · {SITE_CONFIG.androidId}
+                  </p>
+                </div>
+              </div>
+              {release.isPrerelease && (
+                <span class="ld-pill text-ld-warning">Unsigned APK</span>
+              )}
+            </div>
+
+            <dl class="ld-mono-meta mt-6 grid grid-cols-2 gap-3 rounded-xl border border-ld-border bg-ld-surface p-4 text-xs">
+              <div>
+                <dt class="text-ld-muted">Version</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  <span data-count-reveal>{release.version}</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">File size</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  {release.androidAsset?.sizeFormatted ?? "Pending"}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">Published</dt>
+                <dd class="m-0 mt-0.5 font-semibold text-ld-text">
+                  {release.publishedDateFormatted}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-ld-muted">Asset</dt>
+                <dd class="m-0 mt-0.5 truncate font-semibold text-ld-text">
+                  {release.androidAsset?.name ?? "LinkDroid.apk"}
+                </dd>
+              </div>
+              {release.androidAsset?.sha256 && (
+                <div class="col-span-2 border-t border-ld-border pt-3">
+                  <dt class="text-ld-muted">SHA-256</dt>
+                  <dd class="m-0 mt-1 break-all text-ld-text">
+                    {release.androidAsset.sha256}
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <ol class="mt-5 flex list-decimal flex-col gap-1.5 pl-5 text-sm text-ld-muted">
+              <li>
+                Most users do not need this file separately because Desktop
+                installs it over USB.
+              </li>
+              <li>
+                Use this APK if your phone blocks USB installs (such as some
+                Xiaomi or Oppo devices).
+              </li>
+              <li>Open the APK on your phone and allow the install.</li>
+            </ol>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={
+                release.androidAsset?.url ?? `${SITE_CONFIG.githubUrl}/releases`
+              }
+              class="ld-btn ld-btn-secondary"
+              data-magnetic
+              data-track-download="download_android"
+            >
+              <Icon name="download" size={18} />
+              <span>Download APK</span>
+            </a>
+            <a
+              href="/changelog"
+              class="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-ld-accent no-underline hover:underline"
+            >
+              Release notes
+            </a>
+          </div>
+        </article>
+      </div>
+    )}
+
+    <!-- Verification & SmartScreen/Play Protect Accordions -->
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <details class="rounded-2xl border border-ld-border bg-ld-surface p-5">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ld-text">
+          <span>Windows SmartScreen warning and SHA-256 check</span>
+          <Icon name="chevron-down" size={18} class="shrink-0 text-ld-muted" />
+        </summary>
+        <div class="mt-3 text-sm leading-relaxed text-ld-muted">
+          <p class="mt-0">
+            "Windows protected your PC" means the installer is not yet
+            code-signed. Only click More info and then Run anyway after checking
+            the SHA-256 hash against the value above.
+          </p>
+          <pre class="ld-mono-meta overflow-x-auto rounded-xl border border-ld-border bg-ld-bg p-3 text-xs text-ld-text"><code>Get-FileHash .\LinkDroid_0.2.0_x64-setup.exe -Algorithm SHA256</code></pre>
+        </div>
+      </details>
+
+      <details class="rounded-2xl border border-ld-border bg-ld-surface p-5">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ld-text">
+          <span>Android Play Protect and manual APK install</span>
+          <Icon name="chevron-down" size={18} class="shrink-0 text-ld-muted" />
+        </summary>
+        <div class="mt-3 text-sm leading-relaxed text-ld-muted">
+          <p class="mt-0">
+            If you install the APK manually, allow installs from your browser or
+            file manager when Android asks, then open the APK. Play Protect may
+            warn that the app is unrecognized because it is not from the Play
+            Store. Compare the file's SHA-256 hash against the checksum above
+            before installing.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-6 text-sm">
+      <a
+        href="/guides/mirror-android-to-pc-usb"
+        class="inline-flex min-h-11 items-center gap-2 font-semibold text-ld-accent no-underline hover:underline"
+      >
+        <span>First-time setup guide</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <a
+        href="/guides/enable-usb-debugging"
+        class="inline-flex min-h-11 items-center gap-2 font-semibold text-ld-accent no-underline hover:underline"
+      >
+        <span>How to turn on USB debugging</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <a
+        href="/guides/control-android-from-pc"
+        class="inline-flex min-h-11 items-center gap-2 font-semibold text-ld-accent no-underline hover:underline"
+      >
+        <span>Control Android from PC guide</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+</section>

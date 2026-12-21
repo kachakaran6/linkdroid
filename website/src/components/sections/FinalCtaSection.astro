@@ -1,0 +1,47 @@
+---
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  windowsUrl: string;
+  androidUrl: string;
+  releaseAvailable: boolean;
+}
+
+const { windowsUrl, androidUrl, releaseAvailable } = Astro.props;
+---
+
+<section class="border-t border-ld-border py-20 sm:py-28">
+  <div class="ld-container">
+    <div class="rounded-3xl border border-ld-border bg-ld-surface p-8 shadow-[var(--ld-shadow-lg)] sm:p-14">
+      <h2 class="max-w-2xl text-ld-text">Put your phone on your screen.</h2>
+      <p class="ld-measure mt-4 text-ld-muted">
+        Direct USB mirroring for Windows 10 and 11, paired with the LinkDroid
+        Android app.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={windowsUrl}
+          class="ld-btn ld-btn-primary"
+          data-magnetic
+          data-track-download={
+            releaseAvailable ? "download_windows" : undefined
+          }
+        >
+          <Icon name="download" size={18} />
+          <span>Download for Windows</span>
+        </a>
+        <a
+          href={androidUrl}
+          class="ld-btn ld-btn-secondary"
+          data-magnetic
+          data-track-download={
+            releaseAvailable ? "download_android" : undefined
+          }
+        >
+          <Icon name="smartphone" size={18} />
+          <span>Get the Android app</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+interface Props {
+  captureId: string;
+  label: string;
+  aspectClass?: string;
+  description?: string;
+}
+
+const {
+  captureId,
+  label,
+  aspectClass = "aspect-[16/10]",
+  description,
+} = Astro.props;
+---
+
+<figure
+  class:list={[
+    "m-0 flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-ld-border bg-ld-bg/80 p-4 text-center",
+    aspectClass,
+  ]}
+  aria-label={label}
+>
+  <span class="ld-pill text-ld-muted">Real capture pending</span>
+  <p class="ld-mono-meta mt-3 mb-0 text-xs font-medium text-ld-text">
+    REPLACE WITH REAL CAPTURE: {captureId}
+  </p>
+  {description && (
+    <p class="mt-1.5 mb-0 max-w-[34ch] text-xs text-ld-muted">{description}</p>
+  )}
+</figure>

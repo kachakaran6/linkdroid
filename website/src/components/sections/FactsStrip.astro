@@ -1,0 +1,28 @@
+---
+import Icon from "@/components/Icon.astro";
+
+const facts = [
+  { icon: "user-x" as const, label: "No account" },
+  { icon: "shield" as const, label: "No cloud" },
+  { icon: "lock" as const, label: "No telemetry" },
+  { icon: "usb" as const, label: "USB only" },
+];
+---
+
+<section
+  aria-label="Core guarantees"
+  class="border-y border-ld-border bg-ld-surface/60"
+>
+  <div class="ld-container py-6">
+    <ul class="m-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-4">
+      {facts.map((item) => (
+        <li class="flex items-center gap-3 text-sm font-medium text-ld-text sm:justify-center">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ld-border bg-ld-surface text-ld-accent">
+            <Icon name={item.icon} size={18} />
+          </span>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

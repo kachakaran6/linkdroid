@@ -1,0 +1,139 @@
+---
+import CapturePlaceholder from "@/components/CapturePlaceholder.astro";
+import Icon from "@/components/Icon.astro";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+const steps = [
+  {
+    num: "01",
+    title: "Plug in.",
+    body: "Use a USB cable that carries data. Charge-only cables are the most common reason a phone does not show up.",
+  },
+  {
+    num: "02",
+    title: "Allow.",
+    body: "Turn on USB debugging once and tap Allow on your phone. LinkDroid installs its phone app for you.",
+  },
+  {
+    num: "03",
+    title: "Start now.",
+    body: "Android asks to share your screen. Tap Start now and your phone appears on your PC.",
+  },
+];
+---
+
+<section id="how-it-works" class="py-20 sm:py-28">
+  <div class="ld-container">
+    <div class="max-w-3xl">
+      <p class="ld-eyebrow m-0">How it works</p>
+      <h2 class="mt-3 text-ld-text">
+        Three steps, then it stays out of your way.
+      </h2>
+    </div>
+
+    <div
+      data-how-container
+      class="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14"
+    >
+      <div class="relative flex flex-col gap-8 pl-6">
+        <div
+          class="absolute top-2 bottom-2 left-1.5 w-0.5 bg-ld-border"
+          aria-hidden="true"
+        >
+          <div
+            data-how-rail-fill
+            class="h-full w-full origin-top bg-ld-accent"
+          ></div>
+        </div>
+
+        {steps.map((step, index) => (
+          <article
+            data-how-step={index}
+            class="rounded-2xl border border-ld-border bg-ld-surface p-6 shadow-[var(--ld-shadow-sm)]"
+          >
+            <div class="flex items-center gap-3">
+              <span class="ld-mono-meta text-ld-accent">{step.num}</span>
+              <h3 class="text-ld-text">{step.title}</h3>
+            </div>
+            <p class="ld-measure mt-2.5 mb-0 text-ld-muted">{step.body}</p>
+          </article>
+        ))}
+
+        <p class="ld-measure m-0 text-sm text-ld-muted">
+          The first time takes about {SITE_CONFIG.setupTimePlaceholder}. After
+          that it is plug in and tap Start now.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-ld-border bg-ld-surface p-6 shadow-[var(--ld-shadow-md)] lg:sticky lg:top-24">
+        <div class="grid gap-4">
+          <div
+            data-how-visual="0"
+            class="rounded-2xl border border-ld-border bg-ld-bg p-5"
+          >
+            <div class="flex items-center justify-between text-xs text-ld-muted">
+              <span class="ld-mono-meta">Step 01 · USB connection</span>
+              <Icon name="usb" size={16} class="text-ld-accent" />
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-4 py-4">
+              <div class="flex h-20 w-12 items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text">
+                <Icon name="smartphone" size={22} />
+              </div>
+              <div class="h-0.5 w-16 bg-ld-accent"></div>
+              <div class="flex h-16 w-24 items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text">
+                <Icon name="monitor" size={22} />
+              </div>
+            </div>
+            <p class="m-0 text-center text-xs text-ld-muted">
+              Choose File transfer (MTP) if your phone asks what to use USB for.
+            </p>
+          </div>
+
+          <div
+            data-how-visual="1"
+            class="rounded-2xl border border-ld-border bg-ld-bg p-5"
+          >
+            <div class="flex items-center justify-between text-xs text-ld-muted">
+              <span class="ld-mono-meta">Step 02 · Android prompt</span>
+              <Icon name="shield" size={16} class="text-ld-accent" />
+            </div>
+            <div class="mt-3 rounded-xl border border-ld-border bg-ld-surface p-4 text-sm">
+              <p class="m-0 font-semibold text-ld-text">Allow USB debugging?</p>
+              <p class="mt-1 mb-0 text-xs text-ld-muted">
+                The computer's RSA key fingerprint is checked locally over USB.
+              </p>
+              <div class="mt-3 flex items-center gap-2 text-xs text-ld-text">
+                <span class="inline-flex h-4 w-4 items-center justify-center rounded border border-ld-accent bg-ld-accent text-ld-on-accent">
+                  <Icon name="check" size={12} />
+                </span>
+                <span>Always allow from this computer</span>
+              </div>
+              <div class="mt-3 flex justify-end gap-3 text-xs font-semibold">
+                <span class="text-ld-muted">Cancel</span>
+                <span class="text-ld-accent">Allow</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            data-how-visual="2"
+            class="rounded-2xl border border-ld-border bg-ld-bg p-5"
+          >
+            <div class="flex items-center justify-between text-xs text-ld-muted">
+              <span class="ld-mono-meta">Step 03 · Screen consent</span>
+              <Icon name="smartphone" size={16} class="text-ld-accent" />
+            </div>
+            <div class="mt-3">
+              <CapturePlaceholder
+                captureId="android-consent-dialogs"
+                label="Android Allow USB debugging and Start now screen capture dialog"
+                aspectClass="aspect-[16/9]"
+                description="Real Android Start now prompt followed by live view."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

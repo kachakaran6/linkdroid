@@ -1,0 +1,229 @@
+---
+import Icon from "@/components/Icon.astro";
+---
+
+<section id="privacy" class="py-20 sm:py-28">
+  <div class="ld-container">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="ld-eyebrow m-0">Privacy</p>
+        <h2 class="mt-3 text-ld-text">Your screen never leaves the cable.</h2>
+        <p class="ld-measure mt-5 text-ld-muted">
+          Your phone sends its screen to your PC over USB. LinkDroid has no
+          servers to send it to. There are no accounts, no cloud relay and no
+          telemetry.
+        </p>
+        <p class="ld-measure mt-4 text-sm text-ld-muted">
+          Android protects some screens on purpose. Banking, payment and some
+          video apps appear black, and LinkDroid does not work around that.
+        </p>
+
+        <div class="mt-8">
+          <a
+            href="/privacy"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ld-accent no-underline hover:underline"
+          >
+            <span>Read the full privacy details</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <div
+        data-privacy-diagram
+        class="rounded-3xl border border-ld-border bg-ld-surface p-6 shadow-[var(--ld-shadow-md)] sm:p-8"
+      >
+        <svg
+          viewBox="0 0 520 260"
+          class="h-auto w-full"
+          role="img"
+          aria-label="Data path diagram showing screen frames moving locally from phone through USB cable to Windows PC with no route to the internet cloud"
+        >
+          <!-- Dashed cloud above -->
+          <g opacity="0.65">
+            <path
+              d="M210 56h100a20 20 0 0 0 2-39.9A28 28 0 0 0 258 10a24 24 0 0 0-46 9A18 18 0 0 0 210 56Z"
+              fill="none"
+              stroke="var(--ld-border)"
+              stroke-width="2"
+              stroke-dasharray="6 5"
+            />
+            <text
+              x="260"
+              y="38"
+              text-anchor="middle"
+              fill="var(--ld-text-muted)"
+              font-size="12"
+              font-family="var(--ld-font-mono)"
+            >
+              Cloud / Internet
+            </text>
+          </g>
+
+          <!-- Blocked route to cloud -->
+          <line
+            x1="260"
+            y1="146"
+            x2="260"
+            y2="92"
+            stroke="var(--ld-danger)"
+            stroke-width="2"
+            stroke-dasharray="4 4"
+          />
+          <line
+            x1="248"
+            y1="82"
+            x2="272"
+            y2="102"
+            stroke="var(--ld-danger)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="272"
+            y1="82"
+            x2="248"
+            y2="102"
+            stroke="var(--ld-danger)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <text
+            x="284"
+            y="96"
+            fill="var(--ld-danger)"
+            font-size="12"
+            font-family="var(--ld-font-mono)"
+          >
+            no route
+          </text>
+
+          <!-- Local USB line -->
+          <line
+            x1="114"
+            y1="184"
+            x2="406"
+            y2="184"
+            stroke="var(--ld-border)"
+            stroke-width="3"
+          />
+          <line
+            data-privacy-line
+            x1="114"
+            y1="184"
+            x2="406"
+            y2="184"
+            stroke="var(--ld-accent)"
+            stroke-width="3"
+          />
+          <circle
+            data-privacy-pulse
+            cx="114"
+            cy="184"
+            r="5"
+            fill="var(--ld-accent)"
+          />
+
+          <!-- Node 1: Phone -->
+          <rect
+            x="20"
+            y="148"
+            width="94"
+            height="72"
+            rx="14"
+            fill="var(--ld-bg)"
+            stroke="var(--ld-border)"
+            stroke-width="1.5"
+          />
+          <text
+            x="67"
+            y="181"
+            text-anchor="middle"
+            fill="var(--ld-text)"
+            font-size="13"
+            font-weight="600"
+            font-family="var(--ld-font)"
+          >
+            Phone
+          </text>
+          <text
+            x="67"
+            y="200"
+            text-anchor="middle"
+            fill="var(--ld-text-muted)"
+            font-size="11"
+            font-family="var(--ld-font-mono)"
+          >
+            Android 8+
+          </text>
+
+          <!-- Node 2: Cable -->
+          <rect
+            x="212"
+            y="156"
+            width="96"
+            height="56"
+            rx="12"
+            fill="var(--ld-surface)"
+            stroke="var(--ld-accent)"
+            stroke-width="1.5"
+          />
+          <text
+            x="260"
+            y="182"
+            text-anchor="middle"
+            fill="var(--ld-text)"
+            font-size="13"
+            font-weight="600"
+            font-family="var(--ld-font)"
+          >
+            Cable
+          </text>
+          <text
+            x="260"
+            y="198"
+            text-anchor="middle"
+            fill="var(--ld-accent)"
+            font-size="11"
+            font-family="var(--ld-font-mono)"
+          >
+            USB only
+          </text>
+
+          <!-- Node 3: PC -->
+          <rect
+            x="406"
+            y="148"
+            width="94"
+            height="72"
+            rx="14"
+            fill="var(--ld-bg)"
+            stroke="var(--ld-border)"
+            stroke-width="1.5"
+          />
+          <text
+            x="453"
+            y="181"
+            text-anchor="middle"
+            fill="var(--ld-text)"
+            font-size="13"
+            font-weight="600"
+            font-family="var(--ld-font)"
+          >
+            PC
+          </text>
+          <text
+            x="453"
+            y="200"
+            text-anchor="middle"
+            fill="var(--ld-text-muted)"
+            font-size="11"
+            font-family="var(--ld-font-mono)"
+          >
+            Windows
+          </text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
