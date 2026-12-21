@@ -7,8 +7,8 @@ export const SITE_CONFIG = {
   githubUrl: "https://github.com/kachakaran6/linkdroid",
   domain: process.env.SITE_URL || "https://linkdroid.samyukt.pro",
   supportEmail: "support@linkdroid.example",
-  pricingPlaceholder: "{{PRICING}}",
-  setupTimePlaceholder: "{{SETUP_TIME}}",
+  approvedPricingText: "",
+  measuredSetupTime: "",
   analyticsOrigin: "https://www.googletagmanager.com",
   gaMeasurementId: "G-1E9XK59SF2",
 } as const;

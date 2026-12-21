@@ -60,8 +60,9 @@ const steps = [
         ))}
 
         <p class="ld-measure m-0 text-sm text-ld-muted">
-          The first time takes about {SITE_CONFIG.setupTimePlaceholder}. After
-          that it is plug in and tap Start now.
+          {SITE_CONFIG.measuredSetupTime
+            ? `The first time takes about ${SITE_CONFIG.measuredSetupTime}. After that it is plug in and tap Start now.`
+            : "After the first setup, it is plug in and tap Start now."}
         </p>
       </div>
 
@@ -128,7 +129,9 @@ const steps = [
                 captureId="android-consent-dialogs"
                 label="Android Allow USB debugging and Start now screen capture dialog"
                 aspectClass="aspect-[16/9]"
-                description="Real Android Start now prompt followed by live view."
+                icon="smartphone"
+                summaryTitle="Tap Start now on Android"
+                summaryMeta="Android asks for screen-capture consent each sharing session. One tap starts the USB frame stream."
               />
             </div>
           </div>

@@ -2,11 +2,7 @@
 import Icon from "@/components/Icon.astro";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
-const faqs = [
-  {
-    q: "Is LinkDroid free?",
-    a: `${SITE_CONFIG.pricingPlaceholder} Check the download page and GitHub releases for current licensing and release status.`,
-  },
+const baseFaqs = [
   {
     q: "Do I need Wi-Fi?",
     a: "No. LinkDroid uses your USB cable.",
@@ -36,6 +32,13 @@ const faqs = [
     a: "This early release is not code-signed yet. Check the SHA-256 shown on the download page against your file before you install.",
   },
 ];
+
+const faqs = SITE_CONFIG.approvedPricingText
+  ? [
+      { q: "Is LinkDroid free?", a: SITE_CONFIG.approvedPricingText },
+      ...baseFaqs,
+    ]
+  : baseFaqs;
 ---
 
 <section id="faq" class="border-t border-ld-border py-20 sm:py-24">
@@ -47,8 +50,8 @@ const faqs = [
 
     <div class="mt-10 grid gap-3">
       {faqs.map((item) => (
-        <details class="rounded-2xl border border-ld-border bg-ld-surface px-6 py-4">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ld-text">
+        <details class="rounded-2xl border border-ld-border bg-ld-surface px-5 py-2 sm:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ld-text">
             <span>{item.q}</span>
             <Icon
               name="chevron-down"
@@ -56,7 +59,7 @@ const faqs = [
               class="shrink-0 text-ld-muted"
             />
           </summary>
-          <p class="ld-measure mt-3 mb-1 text-sm leading-relaxed text-ld-muted">
+          <p class="ld-measure mt-1 mb-3 text-base leading-relaxed text-ld-muted">
             {item.a}
           </p>
         </details>

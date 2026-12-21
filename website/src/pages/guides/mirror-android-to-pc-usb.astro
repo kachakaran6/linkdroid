@@ -140,9 +140,9 @@ const description =
     persistent notification with a live timer and Stop button.
   </p>
   <p>
-    The first-time setup takes about {SITE_CONFIG.setupTimePlaceholder}. Future
-    connections are much faster: plug in the USB cable, open LinkDroid on
-    Windows, and tap Start now when your phone asks.
+    {SITE_CONFIG.measuredSetupTime
+      ? `The first-time setup takes about ${SITE_CONFIG.measuredSetupTime}. Future connections are much faster: plug in the USB cable, open LinkDroid on Windows, and tap Start now when your phone asks.`
+      : "After the first setup, future connections are much faster: plug in the USB cable, open LinkDroid on Windows, and tap Start now when your phone asks."}
   </p>
 
   <h2>Troubleshooting common snags</h2>

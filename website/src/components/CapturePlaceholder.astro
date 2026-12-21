@@ -1,9 +1,22 @@
 ---
+import Icon from "@/components/Icon.astro";
+
 interface Props {
   captureId: string;
   label: string;
   aspectClass?: string;
   description?: string;
+  icon?:
+    | "monitor"
+    | "smartphone"
+    | "picture-in-picture"
+    | "presentation"
+    | "pen-tool"
+    | "eye-off"
+    | "camera"
+    | "shield";
+  summaryTitle?: string;
+  summaryMeta?: string;
 }
 
 const {
@@ -11,21 +24,50 @@ const {
   label,
   aspectClass = "aspect-[16/10]",
   description,
+  icon = "monitor",
+  summaryTitle,
+  summaryMeta,
 } = Astro.props;
+
+const isDev = import.meta.env.DEV;
 ---
 
-<figure
-  class:list={[
-    "m-0 flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-ld-border bg-ld-bg/80 p-4 text-center",
-    aspectClass,
-  ]}
-  aria-label={label}
->
-  <span class="ld-pill text-ld-muted">Real capture pending</span>
-  <p class="ld-mono-meta mt-3 mb-0 text-xs font-medium text-ld-text">
-    REPLACE WITH REAL CAPTURE: {captureId}
-  </p>
-  {description && (
-    <p class="mt-1.5 mb-0 max-w-[34ch] text-xs text-ld-muted">{description}</p>
-  )}
-</figure>
+{isDev ? (
+  <figure
+    class:list={[
+      "m-0 flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-ld-border bg-ld-bg/80 p-4 text-center",
+      aspectClass,
+    ]}
+    aria-label={label}
+  >
+    <span class="ld-pill text-ld-muted">Real capture pending</span>
+    <p class="ld-mono-meta mt-3 mb-0 text-xs font-medium text-ld-text">
+      REPLACE WITH REAL CAPTURE: {captureId}
+    </p>
+    {description && (
+      <p class="mt-1.5 mb-0 max-w-[34ch] text-xs text-ld-muted">
+        {description}
+      </p>
+    )}
+  </figure>
+) : (
+  <div
+    class="flex w-full items-start gap-3 rounded-xl border border-ld-border bg-ld-bg p-4 text-left"
+    role="group"
+    aria-label={label}
+  >
+    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ld-border bg-ld-surface text-ld-accent">
+      <Icon name={icon} size={18} />
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="m-0 text-sm font-semibold text-ld-text">
+        {summaryTitle || label}
+      </p>
+      {(description || summaryMeta) && (
+        <p class="mt-1 mb-0 text-xs leading-relaxed text-ld-muted">
+          {summaryMeta || description}
+        </p>
+      )}
+    </div>
+  </div>
+)}
