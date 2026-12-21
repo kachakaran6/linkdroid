@@ -89,3 +89,13 @@ Both Desktop (`src/styles/index.css`) and Mobile (`android/.../core/designsystem
 2. **Release Signing:** Android release signing config now reads `LINKDROID_KEYSTORE_PATH`, `LINKDROID_KEYSTORE_PASSWORD`, `LINKDROID_KEY_ALIAS`, and `LINKDROID_KEY_PASSWORD` from env vars / external `gradle.properties`. Until those secrets are provided, the APK (`app-release-unsigned.apk`) and Windows NSIS installer remain **unsigned**.
 3. **OEM Install Prompts:** On Xiaomi (MIUI/HyperOS) and some Oppo (ColorOS) phones, users may still need to enable "Install via USB" or tap Allow on an extra prompt during desktop-driven setup.
 4. **Timed Setup Test (Human QA):** Run `docs/ld-ux/UX-CHECKLIST.md` section A with 5 first-time users on a fresh phone.
+
+---
+
+## 7. Marketing Website (`website/`, Branch `website/landing`)
+
+- **Stack:** Astro 7 (static output), Tailwind CSS v4, `@astrojs/sitemap`, GSAP 3.15.1 + ScrollTrigger, Lenis 1.3.32, self-hosted Geist & Geist Mono (`website/public/fonts/` with SIL OFL `LICENSE`).
+- **Routes:** `/`, `/download`, `/guides/mirror-android-to-pc-usb`, `/guides/enable-usb-debugging`, `/guides/show-phone-screen-in-zoom-meet-teams`, `/guides/control-android-from-pc`, `/compare/scrcpy-alternative`, `/changelog`, `/privacy`, `/404`.
+- **Design & Accessibility:** Shares exact `tokens.css` / `tokens.json` Light & Dark palette; 100/100/100/100 Lighthouse scores (mobile & desktop) on `/`, `/download`, and `/guides/mirror-android-to-pc-usb`; 0 serious/critical `axe-core` violations in both themes.
+- **Deployment:** Includes `website/public/_headers` (Cloudflare Pages/Netlify CSP & cache), `website/Dockerfile` + `website/nginx.conf` (Coolify static serve), and `website/docs/LAUNCH-SEO.md`.
+- **Pending Owner Inputs:** Final domain (`SITE_URL`), pricing (`{{PRICING}}`), support email, median setup time (`{{SETUP_TIME}}`), cookieless analytics origin, and real app screenshots/recordings per `website/README.md`.

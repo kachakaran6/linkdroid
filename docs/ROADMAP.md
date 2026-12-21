@@ -52,6 +52,14 @@ Do one task per AI prompt. A task should be small enough to review independently
 - [ ] DF-062 Evaluate multiple connected phones.
 - [ ] DF-063 Add enterprise deployment options if required.
 
+## Milestone 7 — Marketing Website (`website/`)
+- [x] WEB-001 Scaffold Astro 7 + Tailwind v4 + LinkDroid tokens + self-hosted Geist fonts.
+- [x] WEB-002 Build home landing page, guide pages, scrcpy comparison, changelog, privacy, and build-time GitHub release cards.
+- [x] WEB-003 Add GSAP + ScrollTrigger + Lenis motion with reduced-motion and mobile fallbacks.
+- [x] WEB-004 Add JSON-LD structured data, sitemap, `robots.txt`, `og-image.png`, and `LAUNCH-SEO.md`.
+- [x] WEB-005 Verify Lighthouse (100s), `axe-core` (0 violations), responsive Light/Dark screenshots, and deployment configs (`_headers`, `Dockerfile`).
+- [ ] WEB-006 Replace capture placeholders with real app screenshots/recordings and fill owner domain/pricing/support/setup-time values.
+
 ## Task prompt format
 
 ```text
