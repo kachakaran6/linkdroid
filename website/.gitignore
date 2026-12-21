@@ -3,4 +3,5 @@ dist/
 .astro/
 .lighthouseci/
 qa-artifacts/
+qa/out/
 *.log

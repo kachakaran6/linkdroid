@@ -11,6 +11,7 @@ export default [
       "node_modules/**",
       ".lighthouseci/**",
       "qa-artifacts/**",
+      "qa/out/**",
     ],
   },
   {
