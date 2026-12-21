@@ -1,7 +1,7 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-ARG SITE_URL=https://linkdroid.example
+ARG SITE_URL=https://linkdroid.samyukt.pro
 ENV SITE_URL=$SITE_URL
 
 COPY package*.json ./

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   androidId: "com.linkdroid.flow",
   githubRepo: "kachakaran6/linkdroid",
   githubUrl: "https://github.com/kachakaran6/linkdroid",
-  domain: process.env.SITE_URL || "https://linkdroid.example",
+  domain: process.env.SITE_URL || "https://linkdroid.samyukt.pro",
   supportEmail: "support@linkdroid.example",
   pricingPlaceholder: "{{PRICING}}",
   setupTimePlaceholder: "{{SETUP_TIME}}",
