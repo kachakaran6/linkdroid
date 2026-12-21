@@ -1,0 +1,15 @@
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+
+const siteUrl = process.env.SITE_URL || "https://linkdroid.example";
+
+export default defineConfig({
+  site: siteUrl,
+  output: "static",
+  trailingSlash: "never",
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

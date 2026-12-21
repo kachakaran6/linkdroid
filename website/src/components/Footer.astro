@@ -1,0 +1,150 @@
+---
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+interface Props {
+  version: string;
+}
+
+const { version } = Astro.props;
+---
+
+<footer class="border-t border-ld-border bg-ld-surface pt-16 pb-10">
+  <div class="ld-container">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-1">
+        <p class="text-base font-semibold text-ld-text">LinkDroid</p>
+        <p class="mt-2 text-sm text-ld-muted">{SITE_CONFIG.tagline}</p>
+        <p class="ld-mono-meta mt-4 text-ld-muted">Version {version}</p>
+      </div>
+
+      <div>
+        <h2 class="ld-eyebrow text-ld-text">Product</h2>
+        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
+          <li>
+            <a
+              href="/download"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Download
+            </a>
+          </li>
+          <li>
+            <a
+              href="/changelog"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Changelog
+            </a>
+          </li>
+          <li>
+            <a
+              href="/privacy"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Privacy
+            </a>
+          </li>
+          <li>
+            <a
+              href="/compare/scrcpy-alternative"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Compare with scrcpy
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="ld-eyebrow text-ld-text">Guides</h2>
+        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
+          <li>
+            <a
+              href="/guides/mirror-android-to-pc-usb"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Mirror Android to PC over USB
+            </a>
+          </li>
+          <li>
+            <a
+              href="/guides/enable-usb-debugging"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Enable USB debugging
+            </a>
+          </li>
+          <li>
+            <a
+              href="/guides/show-phone-screen-in-zoom-meet-teams"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Show phone screen in meetings
+            </a>
+          </li>
+          <li>
+            <a
+              href="/guides/control-android-from-pc"
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Control Android from PC
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="ld-eyebrow text-ld-text">Project</h2>
+        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
+          <li>
+            <a
+              href={SITE_CONFIG.githubUrl}
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+              rel="noopener noreferrer"
+            >
+              GitHub repository
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${SITE_CONFIG.githubUrl}/releases`}
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+              rel="noopener noreferrer"
+            >
+              Watch releases
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${SITE_CONFIG.supportEmail}`}
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              {SITE_CONFIG.supportEmail}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 overflow-hidden border-t border-ld-border pt-8">
+      <p
+        data-footer-wordmark
+        class="select-none text-[clamp(3.25rem,13vw,10.5rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-ld-text"
+        aria-hidden="true"
+      >
+        LinkDroid
+      </p>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-3 border-t border-ld-border pt-6 text-xs text-ld-muted sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0">
+        Windows, Android, Zoom, Google Meet and Microsoft Teams are trademarks
+        of their respective owners. LinkDroid is not affiliated with or endorsed
+        by them.
+      </p>
+      <p class="ld-mono-meta m-0 shrink-0">
+        Desktop {SITE_CONFIG.desktopId} · Android {SITE_CONFIG.androidId}
+      </p>
+    </div>
+  </div>
+</footer>

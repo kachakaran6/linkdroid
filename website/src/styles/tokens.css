@@ -1,0 +1,162 @@
+/* LinkDroid design tokens + glass utilities. Source of truth: tokens.json */
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Latin-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src:
+    local("Segoe UI"), local("Arial"), local("Helvetica Neue"),
+    local("Liberation Sans");
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Latin-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+FEFF, U+FFFD;
+}
+
+:root {
+  --ld-bg: #f6f7f9;
+  --ld-surface: #ffffff;
+  --ld-elevated: #ffffff;
+  --ld-text: #171a21;
+  --ld-text-muted: #687080;
+  --ld-border: #e4e7ec;
+  --ld-accent: #356ae6;
+  --ld-on-accent: #ffffff;
+  --ld-success: #16845b;
+  --ld-warning: #a96b12;
+  --ld-danger: #c43d4b;
+
+  --ld-glass-fill: rgba(255, 255, 255, 0.66);
+  --ld-glass-fill-strong: rgba(255, 255, 255, 0.82);
+  --ld-glass-stroke: rgba(255, 255, 255, 0.7);
+  --ld-glass-edge: rgba(23, 26, 33, 0.06);
+  --ld-glass-highlight: rgba(255, 255, 255, 0.55);
+  --ld-blur: 24px;
+  --ld-saturate: 160%;
+
+  --ld-shadow-sm: 0 1px 2px rgba(23, 26, 33, 0.06);
+  --ld-shadow-md:
+    0 8px 24px rgba(23, 26, 33, 0.08), 0 1px 2px rgba(23, 26, 33, 0.06);
+  --ld-shadow-lg:
+    0 24px 60px rgba(23, 26, 33, 0.14), 0 2px 6px rgba(23, 26, 33, 0.06);
+
+  --ld-r-control: 8px;
+  --ld-r-button: 12px;
+  --ld-r-card: 16px;
+  --ld-r-sheet: 24px;
+  --ld-r-pill: 999px;
+  --ld-s1: 4px;
+  --ld-s2: 8px;
+  --ld-s3: 12px;
+  --ld-s4: 16px;
+  --ld-s5: 20px;
+  --ld-s6: 24px;
+  --ld-s8: 32px;
+
+  --ld-font:
+    "Geist", "Geist Fallback", "Nirmala UI", "Kohinoor Devanagari",
+    "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --ld-font-mono:
+    "Geist Mono", ui-monospace, "Cascadia Code", "Consolas", monospace;
+  --ld-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ld-dur-press: 120ms;
+  --ld-dur-state: 200ms;
+  --ld-dur-sheet: 320ms;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ld-bg: #111318;
+  --ld-surface: #1a1d24;
+  --ld-elevated: #222630;
+  --ld-text: #f3f4f6;
+  --ld-text-muted: #a1a8b5;
+  --ld-border: #303642;
+  --ld-accent: #7c9eff;
+  --ld-on-accent: #0b1020;
+  --ld-success: #43b987;
+  --ld-warning: #e7b45b;
+  --ld-danger: #f0717c;
+  --ld-glass-fill: rgba(34, 38, 48, 0.62);
+  --ld-glass-fill-strong: rgba(34, 38, 48, 0.8);
+  --ld-glass-stroke: rgba(255, 255, 255, 0.1);
+  --ld-glass-edge: rgba(0, 0, 0, 0.4);
+  --ld-glass-highlight: rgba(255, 255, 255, 0.08);
+  --ld-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ld-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ld-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --ld-bg: #111318;
+    --ld-surface: #1a1d24;
+    --ld-elevated: #222630;
+    --ld-text: #f3f4f6;
+    --ld-text-muted: #a1a8b5;
+    --ld-border: #303642;
+    --ld-accent: #7c9eff;
+    --ld-on-accent: #0b1020;
+    --ld-success: #43b987;
+    --ld-warning: #e7b45b;
+    --ld-danger: #f0717c;
+    --ld-glass-fill: rgba(34, 38, 48, 0.62);
+    --ld-glass-fill-strong: rgba(34, 38, 48, 0.8);
+    --ld-glass-stroke: rgba(255, 255, 255, 0.1);
+    --ld-glass-edge: rgba(0, 0, 0, 0.4);
+    --ld-glass-highlight: rgba(255, 255, 255, 0.08);
+    --ld-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --ld-shadow-md:
+      0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
+    --ld-shadow-lg:
+      0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ld-dur-press: 0ms;
+    --ld-dur-state: 0ms;
+    --ld-dur-sheet: 0ms;
+  }
+}
+
+@theme inline {
+  --color-ld-bg: var(--ld-bg);
+  --color-ld-surface: var(--ld-surface);
+  --color-ld-elevated: var(--ld-elevated);
+  --color-ld-text: var(--ld-text);
+  --color-ld-muted: var(--ld-text-muted);
+  --color-ld-border: var(--ld-border);
+  --color-ld-accent: var(--ld-accent);
+  --color-ld-on-accent: var(--ld-on-accent);
+  --color-ld-success: var(--ld-success);
+  --color-ld-warning: var(--ld-warning);
+  --color-ld-danger: var(--ld-danger);
+  --font-sans: var(--ld-font);
+  --font-mono: var(--ld-font-mono);
+}

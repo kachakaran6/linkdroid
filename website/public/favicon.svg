@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .accent { stroke: #356AE6; }
+    .frame { stroke: #171A21; }
+    @media (prefers-color-scheme: dark) {
+      .accent { stroke: #7C9EFF; }
+      .frame { stroke: #F3F4F6; }
+    }
+  </style>
+  <rect class="accent" x="5" y="10" width="22" height="44" rx="5" stroke-width="4" />
+  <path class="accent" d="M12 16h8M14 48h4" stroke-width="3" stroke-linecap="round" />
+  <rect class="frame" x="35" y="16" width="24" height="26" rx="4" stroke-width="4" />
+  <path class="frame" d="M47 42v7m-7 0h14" stroke-width="4" stroke-linecap="round" />
+  <path class="accent" d="M27 32h8m-3-3 3 3-3 3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

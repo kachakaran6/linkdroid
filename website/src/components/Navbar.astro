@@ -1,0 +1,227 @@
+---
+import BrandMark from "./BrandMark.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+const navLinks = [
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#features", label: "Features" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/guides/mirror-android-to-pc-usb", label: "Guides" },
+  { href: "/download", label: "Download" },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-30 border-b border-transparent transition-[background-color,border-color] duration-200"
+>
+  <div class="ld-container flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center rounded-lg px-1 no-underline"
+      aria-label="LinkDroid home"
+    >
+      <BrandMark />
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={currentPath === link.href ? "page" : undefined}
+          class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ld-muted no-underline transition-colors hover:text-ld-text"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text transition-transform active:scale-[0.98]"
+        aria-label="Switch color theme"
+        title="Switch color theme"
+      >
+        <span class="theme-icon-sun hidden">
+          <Icon name="sun" size={18} />
+        </span>
+        <span class="theme-icon-moon">
+          <Icon name="moon" size={18} />
+        </span>
+      </button>
+
+      <a href="/download" class="ld-btn ld-btn-primary hidden sm:inline-flex">
+        Download
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-menu-drawer"
+  class="fixed inset-0 z-50 hidden flex-col justify-between bg-ld-bg p-6 md:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+>
+  <div class="flex items-center justify-between">
+    <a href="/" class="inline-flex min-h-11 items-center no-underline">
+      <BrandMark />
+    </a>
+    <button
+      type="button"
+      id="mobile-menu-close"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text"
+      aria-label="Close navigation menu"
+    >
+      <Icon name="x" size={20} />
+    </button>
+  </div>
+
+  <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="flex min-h-12 items-center justify-between rounded-xl border border-ld-border bg-ld-surface px-4 text-lg font-medium text-ld-text no-underline"
+      >
+        <span>{link.label}</span>
+        <Icon name="arrow-right" size={18} class="text-ld-muted" />
+      </a>
+    ))}
+  </nav>
+
+  <div class="flex flex-col gap-3">
+    <a href="/download" class="ld-btn ld-btn-primary w-full">
+      Download LinkDroid
+    </a>
+    <button
+      type="button"
+      data-theme-toggle
+      class="ld-btn ld-btn-secondary w-full"
+    >
+      Switch color theme
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById("site-header");
+    const updateHeader = () => {
+      if (!header) return;
+      const scrolled = window.scrollY > 12;
+      header.classList.toggle("ld-glass", scrolled);
+      header.classList.toggle("rounded-none", scrolled);
+      header.classList.toggle("border-ld-border", scrolled);
+      header.classList.toggle("border-transparent", !scrolled);
+    };
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    const root = document.documentElement;
+    const syncIcons = () => {
+      const dark =
+        root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.querySelectorAll(".theme-icon-sun").forEach((el) => {
+        el.classList.toggle("hidden", !dark);
+      });
+      document.querySelectorAll(".theme-icon-moon").forEach((el) => {
+        el.classList.toggle("hidden", dark);
+      });
+    };
+    syncIcons();
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme");
+        const systemDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        const isDark = current === "dark" || (!current && systemDark);
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("ld-theme", next);
+        } catch {}
+        syncIcons();
+      });
+    });
+
+    const openBtn = document.getElementById("mobile-menu-open");
+    const closeBtn = document.getElementById("mobile-menu-close");
+    const drawer = document.getElementById("mobile-menu-drawer");
+    if (openBtn && closeBtn && drawer) {
+      let lastFocused = null;
+      const getFocusable = () =>
+        Array.from(
+          drawer.querySelectorAll(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+
+      const closeMenu = () => {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        if (lastFocused instanceof HTMLElement) lastFocused.focus();
+      };
+
+      const openMenu = () => {
+        lastFocused = document.activeElement;
+        drawer.classList.remove("hidden");
+        drawer.classList.add("flex");
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      };
+
+      openBtn.addEventListener("click", openMenu);
+      closeBtn.addEventListener("click", closeMenu);
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeMenu);
+      });
+      drawer.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeMenu();
+          return;
+        }
+        if (e.key === "Tab") {
+          const items = getFocusable();
+          if (items.length === 0) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+  })();
+</script>
