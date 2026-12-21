@@ -127,5 +127,19 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         );
       }
     </script>}
+    {SITE_CONFIG.analyticsOrigin && <script
+      is:inline
+      define:vars={{ analyticsOrigin: SITE_CONFIG.analyticsOrigin }}
+    >
+      document.querySelectorAll("[data-track-download]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const eventName = el.getAttribute("data-track-download");
+          if (!eventName || !analyticsOrigin) return;
+          if (typeof window.plausible === "function") {
+            window.plausible(eventName);
+          }
+        });
+      });
+    </script>}
   </body>
 </html>

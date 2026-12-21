@@ -11,7 +11,6 @@ import DownloadSection from "@/components/sections/DownloadSection.astro";
 import FaqSection from "@/components/sections/FaqSection.astro";
 import FinalCtaSection from "@/components/sections/FinalCtaSection.astro";
 import { getLatestRelease } from "@/lib/releases";
-import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const release = await getLatestRelease();
 const windowsUrl = release.windowsAsset?.url ?? "/download";
@@ -45,15 +44,3 @@ const androidUrl = release.androidAsset?.url ?? "/download";
     releaseAvailable={release.available}
   />
 </BaseLayout>
-
-<script define:vars={{ analyticsOrigin: SITE_CONFIG.analyticsOrigin }}>
-  document.querySelectorAll("[data-track-download]").forEach((el) => {
-    el.addEventListener("click", () => {
-      const eventName = el.getAttribute("data-track-download");
-      if (!eventName || !analyticsOrigin) return;
-      if (typeof window.plausible === "function") {
-        window.plausible(eventName);
-      }
-    });
-  });
-</script>

@@ -98,9 +98,12 @@ const headlineWords = [
           data-hero-phone
           class="mx-auto w-full max-w-[240px] rounded-[28px] border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)]"
         >
+          <div class="mb-2 flex justify-center" aria-hidden="true">
+            <span class="h-1.5 w-12 rounded-full bg-ld-border"></span>
+          </div>
           <div class="mb-3 flex items-center justify-between px-2 text-xs text-ld-muted">
             <span class="font-semibold text-ld-text">LinkDroid</span>
-            <span class="ld-pill text-ld-success">Ready</span>
+            <span class="ld-pill ld-pill-success">Ready</span>
           </div>
           <div class="flex aspect-[9/17] flex-col justify-between rounded-[20px] border border-ld-border bg-ld-surface p-3.5">
             <div class="flex flex-col items-center pt-4 text-center">
@@ -118,21 +121,24 @@ const headlineWords = [
             <div class="rounded-xl border border-ld-border bg-ld-bg p-2.5 text-xs">
               <div class="flex items-center justify-between py-1">
                 <span class="text-ld-muted">Cable</span>
-                <span class="text-ld-success">Connected</span>
+                <span class="font-medium text-ld-success">Connected</span>
               </div>
               <div class="flex items-center justify-between py-1">
                 <span class="text-ld-muted">USB debugging</span>
-                <span class="text-ld-success">On</span>
+                <span class="font-medium text-ld-success">On</span>
               </div>
               <div class="flex items-center justify-between py-1">
                 <span class="text-ld-muted">Computer allowed</span>
-                <span class="text-ld-success">Allowed</span>
+                <span class="font-medium text-ld-success">Allowed</span>
               </div>
             </div>
 
             <div class="rounded-xl bg-ld-accent py-2.5 text-center text-xs font-semibold text-ld-on-accent">
               Start sharing
             </div>
+          </div>
+          <div class="mt-2.5 flex justify-center" aria-hidden="true">
+            <span class="h-1 w-16 rounded-full bg-ld-border"></span>
           </div>
         </div>
 
@@ -195,10 +201,20 @@ const headlineWords = [
           class="w-full rounded-2xl border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)]"
         >
           <div class="mb-3 flex items-center justify-between border-b border-ld-border pb-2.5 text-xs">
-            <span class="font-semibold text-ld-text">
-              LinkDroid · Desktop Live
-            </span>
-            <span class="ld-pill text-ld-success">Live over USB</span>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-ld-text">
+                LinkDroid · Desktop Live
+              </span>
+              <span class="ld-pill ld-pill-success">Live over USB</span>
+            </div>
+            <div
+              class="flex items-center gap-2 text-ld-muted"
+              aria-hidden="true"
+            >
+              <span class="inline-block h-0.5 w-2.5 bg-current"></span>
+              <span class="inline-block h-2.5 w-2.5 border border-current"></span>
+              <Icon name="x" size={12} />
+            </div>
           </div>
 
           <div

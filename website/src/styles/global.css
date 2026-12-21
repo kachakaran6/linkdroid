@@ -196,15 +196,37 @@
   font-weight: 500;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--ld-text);
+  border: 1px solid var(--ld-border);
+  background: var(--ld-surface);
 }
 
 .ld-pill::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--ld-pill-dot, var(--ld-accent));
+}
+
+.ld-pill-success {
+  --ld-pill-dot: var(--ld-success);
+}
+
+.ld-pill-warning {
+  --ld-pill-dot: var(--ld-warning);
+}
+
+.ld-pill-danger {
+  --ld-pill-dot: var(--ld-danger);
+}
+
+details > summary svg {
+  transition: transform var(--ld-dur-state) var(--ld-ease);
+}
+
+details[open] > summary svg {
+  transform: rotate(180deg);
 }
 
 .ld-container {

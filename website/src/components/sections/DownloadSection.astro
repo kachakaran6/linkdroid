@@ -61,7 +61,7 @@ const { release } = Astro.props;
                 </div>
               </div>
               {release.isPrerelease && (
-                <span class="ld-pill text-ld-warning">Pre-release</span>
+                <span class="ld-pill ld-pill-warning">Pre-release</span>
               )}
             </div>
 
@@ -144,7 +144,7 @@ const { release } = Astro.props;
                 </div>
               </div>
               {release.isPrerelease && (
-                <span class="ld-pill text-ld-warning">Unsigned APK</span>
+                <span class="ld-pill ld-pill-warning">Unsigned APK</span>
               )}
             </div>
 
@@ -232,7 +232,7 @@ const { release } = Astro.props;
             code-signed. Only click More info and then Run anyway after checking
             the SHA-256 hash against the value above.
           </p>
-          <pre class="ld-mono-meta overflow-x-auto rounded-xl border border-ld-border bg-ld-bg p-3 text-xs text-ld-text"><code>Get-FileHash .\LinkDroid_0.2.0_x64-setup.exe -Algorithm SHA256</code></pre>
+          <pre class="ld-mono-meta overflow-x-auto rounded-xl border border-ld-border bg-ld-bg p-3 text-xs text-ld-text"><code>Get-FileHash .\{release.windowsAsset?.name ?? "LinkDroid_0.2.0_x64-setup.exe"} -Algorithm SHA256</code></pre>
         </div>
       </details>
 
