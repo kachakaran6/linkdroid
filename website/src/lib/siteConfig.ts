@@ -9,6 +9,6 @@ export const SITE_CONFIG = {
   supportEmail: "support@linkdroid.example",
   pricingPlaceholder: "{{PRICING}}",
   setupTimePlaceholder: "{{SETUP_TIME}}",
-  analyticsOrigin: "",
-  analyticsScriptUrl: "",
+  analyticsOrigin: "https://www.googletagmanager.com",
+  gaMeasurementId: "G-1E9XK59SF2",
 } as const;

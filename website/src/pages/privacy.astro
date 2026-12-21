@@ -80,9 +80,9 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
             </li>
             <li>
               <strong class="text-ld-text">Aggregate analytics:</strong>{" "}
-              {SITE_CONFIG.analyticsOrigin
-                ? `Only cookieless aggregate download counts are recorded via ${SITE_CONFIG.analyticsOrigin}, without fingerprinting or personal identifiers.`
-                : "No third-party analytics script is currently enabled on this build. When enabled, only cookieless aggregate counts (download_windows, download_android) are planned."}
+              {SITE_CONFIG.gaMeasurementId
+                ? `This site uses Google Analytics 4 (${SITE_CONFIG.gaMeasurementId}) in cookieless Consent Mode (analytics_storage, ad_storage, ad_user_data and ad_personalization are all set to denied) to measure aggregate page views, downloads (download_windows, download_android), theme switches and FAQ opens without setting tracking cookies or ad personalization.`
+                : "No third-party analytics script is currently enabled on this build."}
             </li>
           </ul>
         </section>
