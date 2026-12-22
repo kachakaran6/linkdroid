@@ -55,7 +55,10 @@ import PcLinkActions from "@/components/PcLinkActions.astro";
     };
 
     const copyText = async (text) => {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      if (
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
         try {
           await navigator.clipboard.writeText(text);
           return true;
@@ -109,7 +112,8 @@ import PcLinkActions from "@/components/PcLinkActions.astro";
       const shareBtn = group.querySelector("[data-pc-share]");
       if (shareBtn) {
         shareBtn.addEventListener("click", async () => {
-          const url = shareBtn.getAttribute("data-pc-share") || window.location.href;
+          const url =
+            shareBtn.getAttribute("data-pc-share") || window.location.href;
           if (typeof navigator.share === "function") {
             try {
               await navigator.share({
@@ -143,7 +147,8 @@ import PcLinkActions from "@/components/PcLinkActions.astro";
       const copyBtn = group.querySelector("[data-pc-copy]");
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
-          const url = copyBtn.getAttribute("data-pc-copy") || window.location.href;
+          const url =
+            copyBtn.getAttribute("data-pc-copy") || window.location.href;
           const ok = await copyText(url);
           const label = copyBtn.querySelector("[data-pc-copy-label]");
           if (ok) {
@@ -156,7 +161,9 @@ import PcLinkActions from "@/components/PcLinkActions.astro";
             }
             setStatus("Link copied to clipboard.");
           } else {
-            setStatus("Copy not permitted. Use Email it to me or select the URL.");
+            setStatus(
+              "Copy not permitted. Use Email it to me or select the URL.",
+            );
           }
         });
       }

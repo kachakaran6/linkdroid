@@ -308,7 +308,10 @@ export function initMotion(): void {
     const revealBlocks = gsap.utils.toArray<HTMLElement>(
       "[data-how-step], [data-bento-card]",
     );
-    if (revealBlocks.length > 0 && typeof IntersectionObserver !== "undefined") {
+    if (
+      revealBlocks.length > 0 &&
+      typeof IntersectionObserver !== "undefined"
+    ) {
       gsap.set(revealBlocks, { opacity: 0, y: 16 });
       const io = new IntersectionObserver(
         (entries) => {
