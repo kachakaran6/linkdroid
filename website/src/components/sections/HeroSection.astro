@@ -11,50 +11,57 @@ interface Props {
 
 const { version, windowsUrl, androidUrl, releaseAvailable } = Astro.props;
 
-const headlineWords = [
+const headlineChunks = [
   "Your",
   "Android",
   "screen,",
   "on",
   "your",
   "PC.",
-  "Over",
-  "USB.",
+  "Over\u00A0USB.",
 ];
 ---
 
-<section class="relative pt-12 pb-20 sm:pt-16 sm:pb-28">
+<section class="relative pt-6 pb-[72px] sm:pt-14 sm:pb-24">
   <div class="ld-container">
     <div class="max-w-4xl">
-      <h1 data-hero-title class="text-ld-text">
-        {headlineWords.map((word, index) => (
+      <p class="ld-eyebrow m-0">USB screen mirroring for Windows &amp; Android</p>
+
+      <h1 data-hero-title class="mt-2.5 text-ld-text">
+        {headlineChunks.map((word, index) => (
           <>
             <span class="inline-block overflow-hidden align-bottom">
               <span
                 data-hero-word
                 class:list={[
                   "inline-block",
-                  word === "USB." ? "text-ld-accent" : "",
+                  word.includes("USB.") ? "text-ld-accent" : "",
                 ]}
               >
                 {word}
               </span>
             </span>
-            {index < headlineWords.length - 1 ? " " : ""}
+            {index < headlineChunks.length - 1 ? " " : ""}
           </>
         ))}
       </h1>
 
-      <p data-hero-sub class="ld-measure mt-6 text-lg text-ld-muted sm:text-xl">
+      <p
+        data-hero-sub
+        class="ld-measure mt-3.5 text-base leading-[1.55] text-ld-muted sm:mt-5 sm:text-xl"
+      >
         LinkDroid shows your phone in a window on Windows. Tap, swipe and type
         with your mouse and keyboard. It runs over a USB cable, so there is no
         account, no cloud and no Wi-Fi to set up.
       </p>
 
-      <div data-hero-actions class="mt-8 flex flex-wrap items-center gap-3">
+      <div
+        data-hero-actions
+        class="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
+      >
         <a
           href={windowsUrl}
-          class="ld-btn ld-btn-primary"
+          class="ld-desktop-only ld-btn ld-btn-primary min-h-[52px] w-full sm:w-auto"
           data-magnetic
           data-track-download={
             releaseAvailable ? "download_windows" : undefined
@@ -63,9 +70,19 @@ const headlineWords = [
           <Icon name="download" size={18} />
           <span>Download for Windows</span>
         </a>
+
+        <a
+          href="/download#send-pc-link"
+          data-open-pc-sheet
+          class="ld-touch-only ld-btn ld-btn-primary min-h-[52px] w-full sm:w-auto"
+        >
+          <Icon name="send" size={18} />
+          <span>Send the PC link to myself</span>
+        </a>
+
         <a
           href={androidUrl}
-          class="ld-btn ld-btn-secondary"
+          class="ld-btn ld-btn-secondary min-h-[52px] w-full sm:w-auto"
           data-magnetic
           data-track-download={
             releaseAvailable ? "download_android" : undefined
@@ -76,80 +93,127 @@ const headlineWords = [
         </a>
       </div>
 
-      <p data-hero-meta class="ld-mono-meta mt-4 text-ld-muted">
+      <p data-hero-meta class="ld-mono-meta mt-3.5 mb-0 text-ld-muted">
         Windows 10 and 11. Android 8 and up. Version {version}.
       </p>
     </div>
 
     <div
       data-hero-scene
-      class="relative mt-14 rounded-3xl border border-ld-border bg-ld-surface p-5 shadow-[var(--ld-shadow-lg)] sm:p-8 lg:p-10"
+      class="relative mt-10 rounded-[20px] border border-ld-border bg-ld-surface p-4 shadow-[var(--ld-shadow-lg)] [container-type:inline-size] sm:mt-14 sm:rounded-3xl sm:p-8 lg:p-10"
     >
       <div
         data-hero-glow
-        class="pointer-events-none absolute inset-0 -z-10 rounded-3xl opacity-30"
+        class="pointer-events-none absolute inset-0 -z-10 rounded-[20px] opacity-30 sm:rounded-3xl"
         style="background: radial-gradient(50% 60% at 50% 50%, color-mix(in srgb, var(--ld-accent) 22%, transparent), transparent 75%);"
         aria-hidden="true"
       ></div>
 
-      <div class="grid min-w-0 items-center gap-6 lg:grid-cols-[240px_1fr_1.45fr] lg:gap-4">
+      <div class="flex min-w-0 flex-col items-center gap-4 lg:grid lg:grid-cols-[240px_1fr_1.45fr] lg:items-center lg:gap-4">
         <!-- Android phone mockup -->
         <div
           data-hero-phone
-          class="mx-auto w-full max-w-[240px] rounded-[28px] border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)]"
+          class="mx-auto w-[min(100%,76cqw)] max-w-[260px] rounded-[24px] border border-ld-border bg-ld-bg p-3 shadow-[var(--ld-shadow-md)] lg:w-full lg:max-w-[240px]"
         >
           <div class="mb-2 flex justify-center" aria-hidden="true">
             <span class="h-1.5 w-12 rounded-full bg-ld-border"></span>
           </div>
-          <div class="mb-3 flex items-center justify-between px-2 text-xs text-ld-muted">
+          <div class="mb-2.5 flex items-center justify-between gap-2 px-1 text-xs text-ld-muted">
             <span class="font-semibold text-ld-text">LinkDroid</span>
             <span class="ld-pill ld-pill-success">Ready</span>
           </div>
-          <div class="flex aspect-[9/17] flex-col justify-between rounded-[20px] border border-ld-border bg-ld-surface p-3.5">
-            <div class="flex flex-col items-center pt-4 text-center">
-              <div class="flex h-20 w-20 items-center justify-center rounded-full border border-ld-accent/40 bg-ld-accent/10 text-ld-accent">
-                <Icon name="smartphone" size={28} />
+          <div class="flex flex-col justify-between gap-3 rounded-[18px] border border-ld-border bg-ld-surface p-3 sm:aspect-[9/16]">
+            <div class="flex flex-col items-center pt-1 text-center sm:pt-3">
+              <div class="flex h-14 w-14 items-center justify-center rounded-full border border-ld-accent/40 bg-ld-accent/10 text-ld-accent sm:h-16 sm:w-16">
+                <Icon name="smartphone" size={24} />
               </div>
-              <p class="mt-4 mb-0 text-sm font-semibold text-ld-text">
+              <p class="mt-3 mb-0 text-sm font-semibold text-ld-text">
                 Ready to share
               </p>
-              <p class="mt-1 mb-0 text-xs text-ld-muted">
+              <p class="mt-1 mb-0 hidden text-xs text-ld-muted sm:block">
                 Your screen stays on the cable. Nothing goes online.
               </p>
             </div>
 
             <div class="rounded-xl border border-ld-border bg-ld-surface p-2.5 text-xs">
-              <div class="flex items-center justify-between py-1">
+              <div class="flex items-center justify-between gap-2 py-0.5">
                 <span class="text-ld-muted">Cable</span>
                 <span class="font-medium text-ld-success">Connected</span>
               </div>
-              <div class="flex items-center justify-between py-1">
+              <div class="flex items-center justify-between gap-2 py-0.5">
                 <span class="text-ld-muted">USB debugging</span>
                 <span class="font-medium text-ld-success">On</span>
               </div>
-              <div class="flex items-center justify-between py-1">
-                <span class="text-ld-muted">Computer allowed</span>
+              <div class="hidden items-center justify-between gap-2 py-0.5 sm:flex">
+                <span class="text-ld-muted">Computer</span>
                 <span class="font-medium text-ld-success">Allowed</span>
               </div>
             </div>
 
-            <div class="rounded-xl bg-ld-accent py-2.5 text-center text-xs font-semibold text-ld-on-accent">
+            <div class="rounded-xl bg-ld-accent py-2 text-center text-xs font-semibold text-ld-on-accent">
               Start sharing
             </div>
           </div>
-          <div class="mt-2.5 flex justify-center" aria-hidden="true">
+          <div class="mt-2.5 hidden justify-center sm:flex" aria-hidden="true">
             <span class="h-1 w-16 rounded-full bg-ld-border"></span>
           </div>
         </div>
 
-        <!-- USB Cable connector SVG -->
+        <!-- USB Cable connector SVG (portrait vertical on mobile, horizontal on desktop) -->
         <div
-          class="flex items-center justify-center py-2 lg:py-0"
+          class="flex items-center justify-center py-1 lg:py-0"
           aria-hidden="true"
         >
           <svg
+            viewBox="0 0 64 64"
+            class="h-14 w-16 lg:hidden"
+            fill="none"
+          >
+            <path
+              d="M32 10 L32 54"
+              stroke="var(--ld-border)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              data-cable-path-mobile
+              d="M32 10 L32 54"
+              stroke="var(--ld-accent)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle
+              data-cable-pulse-mobile
+              cx="32"
+              cy="10"
+              r="5"
+              fill="var(--ld-accent)"
+            />
+            <rect
+              x="24"
+              y="2"
+              width="16"
+              height="12"
+              rx="3"
+              fill="var(--ld-surface)"
+              stroke="var(--ld-border)"
+              stroke-width="2"
+            />
+            <rect
+              x="24"
+              y="50"
+              width="16"
+              height="12"
+              rx="3"
+              fill="var(--ld-surface)"
+              stroke="var(--ld-border)"
+              stroke-width="2"
+            />
+          </svg>
+
+          <svg
             viewBox="0 0 220 80"
-            class="h-14 w-full max-w-[220px] rotate-90 lg:h-20 lg:rotate-0"
+            class="hidden h-20 w-full max-w-[220px] lg:block"
             fill="none"
           >
             <path
@@ -232,7 +296,7 @@ const headlineWords = [
 
             <div
               data-hero-toolbar
-              class="ld-glass ld-glass-strong mt-3 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl px-3.5 py-2 text-xs text-ld-text sm:rounded-full sm:px-4"
+              class="mt-3 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-ld-border bg-ld-elevated px-3.5 py-2 text-xs text-ld-text shadow-[var(--ld-shadow-md)] sm:rounded-full sm:px-4"
             >
               <span class="inline-flex items-center gap-1.5">
                 <Icon name="chevron-left" size={14} />

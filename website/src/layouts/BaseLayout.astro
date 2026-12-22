@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import tokens from "@/styles/tokens.json";
 import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
+import PcLinkSheet from "@/components/PcLinkSheet.astro";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -34,7 +35,10 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -114,9 +118,13 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <Footer version={version} />
 
+    <PcLinkSheet />
+
     {enableMotion && <script>
       import { initMotion } from "@/scripts/motion";
-      const start = () => initMotion();
+      const start = () => {
+        requestAnimationFrame(() => initMotion());
+      };
       if (typeof window.requestIdleCallback === "function") {
         window.requestIdleCallback(start, { timeout: 1200 });
       } else {

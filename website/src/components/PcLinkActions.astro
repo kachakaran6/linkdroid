@@ -1,0 +1,57 @@
+---
+import Icon from "@/components/Icon.astro";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+interface Props {
+  downloadUrl?: string;
+}
+
+const { downloadUrl = `${SITE_CONFIG.domain}/download` } = Astro.props;
+
+const subject = encodeURIComponent("LinkDroid download link for Windows");
+const body = encodeURIComponent(
+  `Open this link on your Windows PC to install LinkDroid:\n${downloadUrl}`,
+);
+const mailtoHref = `mailto:?subject=${subject}&body=${body}`;
+---
+
+<div class="flex flex-col gap-3" data-pc-actions-group>
+  <p class="m-0 text-base leading-[1.55] text-ld-muted">
+    Open this link on your Windows PC to install LinkDroid.
+  </p>
+
+  <div class="flex flex-col gap-2.5">
+    <button
+      type="button"
+      data-pc-share={downloadUrl}
+      class="ld-btn ld-btn-primary min-h-12 w-full"
+    >
+      <Icon name="share-2" size={18} />
+      <span>Share</span>
+    </button>
+
+    <a
+      href={mailtoHref}
+      data-pc-email
+      class="ld-btn ld-btn-secondary min-h-12 w-full"
+    >
+      <Icon name="mail" size={18} />
+      <span>Email it to me</span>
+    </a>
+
+    <button
+      type="button"
+      data-pc-copy={downloadUrl}
+      class="ld-btn ld-btn-secondary min-h-12 w-full"
+    >
+      <Icon name="copy" size={18} />
+      <span data-pc-copy-label>Copy link</span>
+    </button>
+  </div>
+
+  <p
+    data-pc-status
+    class="m-0 min-h-5 text-xs font-medium text-ld-success"
+    aria-live="polite"
+  ></p>
+</div>
