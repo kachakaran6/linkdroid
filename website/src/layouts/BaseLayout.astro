@@ -1,0 +1,198 @@
+---
+import "@/styles/global.css";
+import tokens from "@/styles/tokens.json";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import PcLinkSheet from "@/components/PcLinkSheet.astro";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  version?: string;
+  ogType?: "website" | "article";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  enableMotion?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  version = "0.2.0",
+  ogType = "website",
+  jsonLd,
+  enableMotion = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.domain).toString();
+const ogImageUrl = new URL("/og-image.png", SITE_CONFIG.domain).toString();
+const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link
+      rel="preload"
+      href="/fonts/Geist-Latin-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content={tokens.color.light.bg}
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content={tokens.color.dark.bg}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="LinkDroid" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ld-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch {}
+      })();
+    </script>
+
+    {jsonLdBlocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+  </head>
+  <body class="ld-backdrop">
+    <a href="#main-content" class="ld-skip-link">
+      Skip to main content
+    </a>
+
+    <svg class="ld-grain" width="100%" height="100%" aria-hidden="true">
+      <filter id="ld-film-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.8"
+          numOctaves="3"
+          stitchTiles="stitch"
+        />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#ld-film-grain)" />
+    </svg>
+
+    <Navbar currentPath={canonicalPath} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer version={version} />
+
+    <PcLinkSheet />
+
+    {enableMotion && <script>
+      import { initMotion } from "@/scripts/motion";
+      const start = () => {
+        requestAnimationFrame(() => initMotion());
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(start, { timeout: 1200 });
+      } else {
+        globalThis.addEventListener(
+          "DOMContentLoaded",
+          () => setTimeout(start, 60),
+          { once: true },
+        );
+      }
+    </script>}
+    {SITE_CONFIG.gaMeasurementId && (
+      <>
+        <script is:inline define:vars={{ gaId: SITE_CONFIG.gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            // eslint-disable-next-line prefer-rest-params
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = gtag;
+          gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+            wait_for_update: 500,
+          });
+          gtag("js", new Date());
+          gtag("config", gaId, {
+            anonymize_ip: true,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+
+          document.querySelectorAll("[data-track-download]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const eventName = el.getAttribute("data-track-download");
+              if (!eventName) return;
+              gtag("event", eventName, {
+                event_category: "download",
+                transport_type: "beacon",
+              });
+            });
+          });
+
+          document.querySelectorAll("details").forEach((el) => {
+            el.addEventListener("toggle", () => {
+              if (!el.open) return;
+              const label =
+                el.querySelector("summary")?.textContent?.trim() || "faq";
+              gtag("event", "accordion_open", {
+                event_label: label.slice(0, 80),
+              });
+            });
+          });
+
+          document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const theme =
+                document.documentElement.getAttribute("data-theme") || "system";
+              gtag("event", "theme_switch", { theme });
+            });
+          });
+        </script>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaMeasurementId}`}
+        ></script>
+      </>
+    )}
+  </body>
+</html>

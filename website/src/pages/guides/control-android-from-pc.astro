@@ -1,0 +1,192 @@
+---
+import GuideLayout from "@/layouts/GuideLayout.astro";
+
+const title = "How to Control Your Android Phone From a Windows PC";
+const description =
+  "Use your mouse, keyboard, navigation buttons, clipboard push and keyboard shortcuts to control an Android phone on Windows over USB with LinkDroid.";
+---
+
+<GuideLayout
+  title={title}
+  metaTitle="Control Android Phone from PC | LinkDroid Guide"
+  description={description}
+  canonicalPath="/guides/control-android-from-pc"
+  eyebrow="Guide"
+  readingTime="5 min read"
+  relatedLinks={[
+    {
+      href: "/guides/mirror-android-to-pc-usb",
+      label: "Mirror Android to PC over USB",
+    },
+    {
+      href: "/guides/show-phone-screen-in-zoom-meet-teams",
+      label: "Show phone screen in meetings",
+    },
+    { href: "/download", label: "Download LinkDroid" },
+  ]}
+>
+  <h2>How USB input control works</h2>
+  <p>
+    Once your phone screen is live in LinkDroid Desktop, you do not have to pick
+    up the phone to tap buttons, scroll lists, or type long messages. LinkDroid
+    maps pointer positions on the Desktop Live stage to your phone's display
+    coordinates and sends validated tap, swipe, keyevent and text commands back
+    over the USB connection.
+  </p>
+  <p>
+    If you only want to show your screen without anyone accidentally clicking
+    inside the phone view, you can switch remote control off from LinkDroid
+    Desktop while keeping the live mirror running.
+  </p>
+
+  <h2>Mouse gestures on the phone stage</h2>
+  <ul>
+    <li>
+      <strong>Tap:</strong> Single-click anywhere on the phone screen inside
+      LinkDroid Live or the Floating window.
+    </li>
+    <li>
+      <strong>Scroll and swipe:</strong> Click, hold, and drag across the stage,
+      then release. Dragging upward scrolls down a feed; dragging left or right
+      switches carousel cards or home screen pages; dragging down from the top
+      edge opens Android's notification shade.
+    </li>
+    <li>
+      <strong>Touch ripples:</strong> Enable touch ripples when presenting so
+      every tap and swipe leaves a visual indicator on screen.
+    </li>
+  </ul>
+
+  <h2>Navigation, volume and text input</h2>
+  <p>
+    Gesture navigation on modern Android phones can be awkward with a trackpad.
+    LinkDroid puts hardware and system controls directly on the floating toolbar
+    and its More menu:
+  </p>
+  <ul>
+    <li>
+      <strong>Back, Home and Recents:</strong> Single-click buttons to go back a
+      screen, jump home, or open the app switcher.
+    </li>
+    <li>
+      <strong>Volume Up and Volume Down:</strong> Adjust media or ringer volume
+      on the phone from your desk.
+    </li>
+    <li>
+      <strong>Text input and clipboard push:</strong> Focus a text field on your
+      phone and type from your PC keyboard, or use LinkDroid's explicit
+      clipboard push control when you want to send a URL, test account, or
+      snippet to the phone. LinkDroid only sends clipboard text when you ask it
+      to, never in the background.
+    </li>
+  </ul>
+
+  <h2>Desktop keyboard shortcuts</h2>
+  <p>
+    Every frequent presentation and capture action has a keyboard shortcut on
+    Windows (inactive while typing inside a text field):
+  </p>
+  <div class="overflow-x-auto rounded-2xl border border-ld-border bg-ld-surface">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-ld-border text-xs text-ld-muted">
+          <th class="px-4 py-3 font-semibold">Action</th>
+          <th class="px-4 py-3 font-semibold">Shortcut</th>
+        </tr>
+      </thead>
+      <tbody class="ld-mono-meta divide-y divide-ld-border text-xs">
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Take local PNG screenshot</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + S</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Start or stop MP4 recording</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + Shift + R</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Toggle Privacy Hide</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + H</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Open Meeting mode</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + M</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Open Floating phone window</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + F</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">Pin or unpin Always-on-Top</td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + Shift + P</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2.5 text-ld-text">
+            Show or hide floating toolbar
+          </td>
+          <td class="px-4 py-2.5 text-ld-accent">Ctrl + Shift + H</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Using the floating window while you work</h2>
+  <p>
+    Press <strong>Ctrl+F</strong> to open LinkDroid's borderless floating
+    window, and <strong>Ctrl+Shift+P</strong> to keep it pinned above your code
+    editor, browser, or slide deck. You can switch between Compact PiP and full
+    view, and toggle Portrait or Landscape orientation from the toolbar.
+  </p>
+
+  <h2>Xiaomi note on input control</h2>
+  <p>
+    On Xiaomi phones running MIUI or HyperOS, if you can see the phone screen on
+    Windows but clicks and swipes do nothing, open Developer options on the
+    phone and turn on <strong>USB debugging (Security settings)</strong>. Xiaomi
+    separates screen display from simulated input permission.
+  </p>
+
+  <h2>Turning off control for view-only sessions</h2>
+  <p>
+    When you hand over a presentation or record a bug reproduction where you
+    still prefer tapping directly on the phone glass, toggle remote control off
+    in LinkDroid Desktop. The live mirror, annotations, screenshots and
+    recordings continue working normally, while accidental mouse clicks inside
+    the window will not tap buttons on your phone.
+  </p>
+
+  <h2>Tips for smooth typing and navigation</h2>
+  <ul>
+    <li>
+      <strong>Tap the field first:</strong> Click the search box or login field
+      inside the phone view so Android opens focus before you start typing on
+      your Windows keyboard.
+    </li>
+    <li>
+      <strong>Use clipboard push for long strings:</strong> Passwords, API
+      tokens, and long URLs are easier to push intentionally from LinkDroid's
+      clipboard control than to type character by character.
+    </li>
+    <li>
+      <strong>Take screenshots without touching hardware buttons:</strong> Press{" "}
+      <strong>Ctrl+S</strong> instead of squeezing Power and Volume Down on the
+      phone. LinkDroid writes the PNG directly to your local Library folder on
+      Windows, ready to drop into a ticket or document.
+    </li>
+    <li>
+      <strong>Respect protected screens:</strong> If you open a banking or
+      payment app while remote control is active, Android hides the screen
+      frames as black for security. You can switch back with the Home button on
+      the toolbar at any time.
+    </li>
+  </ul>
+
+  <h2>When clicks miss or feel offset after rotation</h2>
+  <p>
+    If you rotate your phone from portrait to landscape and a click lands in the
+    wrong spot for a moment, give the mirrored window a second to resize to the
+    new aspect ratio before clicking again. LinkDroid Desktop updates the
+    display width and height from the incoming frame header and maps pointer
+    coordinates proportionally, so once the frame settles, taps and drags line
+    up with the buttons on screen.
+  </p>
+</GuideLayout>

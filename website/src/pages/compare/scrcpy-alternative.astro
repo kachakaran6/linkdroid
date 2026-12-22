@@ -1,0 +1,210 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+
+const compareTitle = "LinkDroid vs scrcpy on Windows";
+const compareDescription =
+  "An honest comparison between LinkDroid and Genymobile scrcpy on Windows, covering verified scrcpy strengths and when each tool fits best.";
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Compare with scrcpy", path: "/compare/scrcpy-alternative" },
+  ]),
+  buildArticleJsonLd({
+    headline: compareTitle,
+    description: compareDescription,
+    path: "/compare/scrcpy-alternative",
+  }),
+];
+
+const rows = [
+  {
+    feature: "Platforms",
+    linkdroid: "Windows 10/11 desktop, Android 8.0+ phone",
+    scrcpy: "Windows, macOS, Linux desktop; Android 5.0+ (API 21+) phone",
+  },
+  {
+    feature: "Interface",
+    linkdroid: "Desktop GUI installer, guided 4-step setup checklist",
+    scrcpy:
+      "Command-line binary (zip archive on Windows; community GUIs exist)",
+  },
+  {
+    feature: "Connection",
+    linkdroid: "USB cable only",
+    scrcpy: "USB cable and TCP/IP (Wi-Fi)",
+  },
+  {
+    feature: "Phone app install",
+    linkdroid:
+      "Installs LinkDroid Android app automatically (shows MediaProjection Start now dialog per session)",
+    scrcpy:
+      "Leaves nothing installed on the phone (runs a temporary server over ADB)",
+  },
+  {
+    feature: "Resolution and frame rate",
+    linkdroid: "Up to 960 px long edge at about 25 fps (tuned for demos)",
+    scrcpy: "1920x1080 or higher, 30 to 120 fps depending on device",
+  },
+  {
+    feature: "Phone audio forwarding",
+    linkdroid: "Not supported yet",
+    scrcpy: "Supported on Android 11+ (API 30+)",
+  },
+  {
+    feature: "Presentation and drawing tools",
+    linkdroid:
+      "Built-in Meeting mode presets, Pen, Highlighter, Laser pointer, touch ripples, Ctrl+H Privacy Hide",
+    scrcpy:
+      "Focused on clean mirroring and recording; no built-in drawing overlay",
+  },
+  {
+    feature: "Screenshots and recordings",
+    linkdroid: "Built-in Library UI, confirmation modal, local PNG and MP4",
+    scrcpy: "CLI flags for recording and screenshot shortcuts",
+  },
+];
+---
+
+<BaseLayout
+  title="LinkDroid vs scrcpy: Honest Comparison for Windows | LinkDroid"
+  description={compareDescription}
+  canonicalPath="/compare/scrcpy-alternative"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="py-10 sm:py-20">
+    <div class="ld-container max-w-4xl">
+      <nav aria-label="Breadcrumb" class="mb-4 sm:mb-6">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ld-muted">
+          <li>
+            <a
+              href="/"
+              class="inline-flex min-h-11 min-w-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
+              Home
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <span class="inline-flex min-h-11 items-center text-ld-text">
+              Compare with scrcpy
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <header class="border-b border-ld-border pb-6 sm:pb-8">
+        <p class="ld-eyebrow m-0">Comparison</p>
+        <h1 class="mt-3 text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.035em] text-ld-text">
+          LinkDroid vs scrcpy on Windows.
+        </h1>
+        <p class="ld-measure ld-prose mt-4 mb-0 text-base leading-[1.55] text-ld-muted sm:text-lg">
+          <a
+            href="https://github.com/Genymobile/scrcpy"
+            class="font-semibold text-ld-accent no-underline hover:underline"
+            rel="noopener noreferrer"
+          >
+            Genymobile scrcpy
+          </a>{" "}
+          is the benchmark open-source tool for Android mirroring. LinkDroid is
+          not a wrapper around scrcpy; it uses its own first-party capture
+          pipeline and focuses on Windows presentation workflows. Here is an
+          honest breakdown of where each one fits best.
+        </p>
+      </header>
+
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-ld-border bg-ld-surface">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-ld-border text-xs text-ld-muted">
+              <th class="px-5 py-4 font-semibold">Area</th>
+              <th class="px-5 py-4 font-semibold text-ld-text">LinkDroid</th>
+              <th class="px-5 py-4 font-semibold text-ld-text">
+                scrcpy (official README)
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ld-border">
+            {rows.map((row) => (
+              <tr>
+                <td class="px-5 py-4 align-top font-semibold text-ld-text">
+                  {row.feature}
+                </td>
+                <td class="px-5 py-4 align-top text-ld-muted">
+                  {row.linkdroid}
+                </td>
+                <td class="px-5 py-4 align-top text-ld-muted">{row.scrcpy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <section class="rounded-2xl border border-ld-border bg-ld-surface p-6">
+          <h2 class="text-xl text-ld-text">When scrcpy is the better choice</h2>
+          <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ld-muted">
+            <li>
+              You need high resolution (1080p+) or 30 to 120 fps for video or
+              gaming.
+            </li>
+            <li>
+              You want Android 11+ phone audio forwarded to your computer.
+            </li>
+            <li>
+              You use macOS or Linux, or need wireless mirroring over Wi-Fi.
+            </li>
+            <li>
+              You support older phones down to Android 5.0 (API 21) or want zero
+              companion APK installed on the device.
+            </li>
+            <li>
+              You are comfortable launching a command-line utility and passing
+              CLI flags.
+            </li>
+          </ul>
+          <a
+            href="https://github.com/Genymobile/scrcpy"
+            class="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ld-accent no-underline hover:underline"
+            rel="noopener noreferrer"
+          >
+            <span>Read official scrcpy documentation</span>
+            <Icon name="external-link" size={14} />
+          </a>
+        </section>
+
+        <section class="rounded-2xl border border-ld-border bg-ld-surface p-6">
+          <h2 class="text-xl text-ld-text">When LinkDroid fits better</h2>
+          <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ld-muted">
+            <li>
+              You want a standard Windows installer and a guided setup checklist
+              with no terminal commands.
+            </li>
+            <li>
+              You present your phone in Zoom, Google Meet or Microsoft Teams and
+              want Meeting mode layouts plus a sharing guide.
+            </li>
+            <li>
+              You annotate during demos with a Pen, Highlighter, Laser pointer,
+              and touch ripples.
+            </li>
+            <li>
+              You need a one-key Privacy Hide shortcut (Ctrl+H) to blank the
+              view while keeping the USB connection open.
+            </li>
+            <li>
+              You want an integrated screenshot and MP4 Library UI in one
+              desktop app.
+            </li>
+          </ul>
+          <a href="/download" class="ld-btn ld-btn-primary mt-5">
+            <Icon name="download" size={16} />
+            <span>Download LinkDroid</span>
+          </a>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

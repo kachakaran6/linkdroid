@@ -1,6 +1,6 @@
 [package]
 name = "linkdroid"
-version = "0.1.0-alpha.1"
+version = "0.2.0"
 description = "LinkDroid — Android-to-Windows USB screen sharing and presentation utility"
 authors = ["Samyukt"]
 edition = "2021"

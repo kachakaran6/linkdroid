@@ -1,0 +1,55 @@
+---
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  windowsUrl: string;
+  androidUrl: string;
+  releaseAvailable: boolean;
+}
+
+const { windowsUrl, androidUrl, releaseAvailable } = Astro.props;
+---
+
+<section class="border-t border-ld-border py-[72px] sm:py-24">
+  <div class="ld-container">
+    <div class="rounded-[20px] border border-ld-border bg-ld-surface p-5 shadow-[var(--ld-shadow-lg)] sm:rounded-3xl sm:p-14">
+      <h2 class="max-w-2xl text-ld-text">Put your phone on your screen.</h2>
+      <p class="ld-measure mt-4 text-base leading-[1.55] text-ld-muted">
+        Direct USB mirroring for Windows 10 and 11, paired with the LinkDroid
+        Android app.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+        <a
+          href={windowsUrl}
+          class="ld-desktop-only ld-btn ld-btn-primary min-h-[52px] w-full sm:w-auto"
+          data-magnetic
+          data-track-download={
+            releaseAvailable ? "download_windows" : undefined
+          }
+        >
+          <Icon name="download" size={18} />
+          <span>Download for Windows</span>
+        </a>
+        <a
+          href="/download#send-pc-link"
+          data-open-pc-sheet
+          class="ld-touch-only ld-btn ld-btn-primary min-h-[52px] w-full sm:w-auto"
+        >
+          <Icon name="send" size={18} />
+          <span>Send the PC link to myself</span>
+        </a>
+        <a
+          href={androidUrl}
+          class="ld-btn ld-btn-secondary min-h-[52px] w-full sm:w-auto"
+          data-magnetic
+          data-track-download={
+            releaseAvailable ? "download_android" : undefined
+          }
+        >
+          <Icon name="smartphone" size={18} />
+          <span>Get the Android app</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

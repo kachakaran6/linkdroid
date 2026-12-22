@@ -1,4 +1,5 @@
-import { AlertCircle, CircleDot, X } from "lucide-react";
+import { CircleDot, X } from "lucide-react";
+import { COPY } from "@/copy";
 import { useAppStore } from "@/stores/useAppStore";
 
 export function RecordingConfirmModal() {
@@ -14,20 +15,23 @@ export function RecordingConfirmModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="rec-confirm-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[color-mix(in_srgb,var(--ld-bg)_55%,transparent)] p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-elevated)]">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--status-danger)]/15 text-[var(--status-danger)]">
+      <div className="ld-glass ld-glass-strong w-full max-w-md rounded-[var(--ld-r-sheet)] p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--ld-danger)_14%,transparent)] text-[var(--ld-danger)]">
               <CircleDot className="h-5 w-5" />
             </div>
             <div>
-              <h2 id="rec-confirm-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
-                Start Local Screen Recording?
+              <h2
+                id="rec-confirm-title"
+                className="text-[16px] font-semibold text-[var(--ld-text)]"
+              >
+                {COPY["rec.confirm.title"]}
               </h2>
-              <p className="text-[12px] text-[var(--text-secondary)]">
-                Explicit consent & visible indicator required
+              <p className="mt-0.5 text-[13px] font-normal text-[var(--ld-text-muted)]">
+                {COPY["rec.confirm.body"]}
               </p>
             </div>
           </div>
@@ -35,42 +39,30 @@ export function RecordingConfirmModal() {
             type="button"
             onClick={close}
             aria-label="Cancel recording"
-            className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-app)]"
+            className="rounded-lg p-1.5 text-[var(--ld-text-muted)] transition-transform duration-[var(--ld-dur-press)] ease-[var(--ld-ease)] hover:text-[var(--ld-text)] active:scale-[.98]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-2.5 text-[13px] text-[var(--text-secondary)]">
-          <p>
-            LinkDroid will record your mirrored Android screen to a local file in:
-          </p>
-          <div className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[12px] text-[var(--text-primary)]">
-            {captureDirectory}
-          </div>
-          <div className="flex items-start gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-app)] p-2.5 text-[12px]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]" />
-            <span>
-              No audio or screen frames are uploaded. Apps protected by Android{" "}
-              <code className="font-mono">FLAG_SECURE</code> (banking, DRM) will appear blank.
-            </span>
-          </div>
+        <div className="mt-4 rounded-[var(--ld-r-button)] border border-[var(--ld-glass-edge)] bg-[var(--ld-surface)]/60 px-3 py-2 text-[12px] font-normal text-[var(--ld-text-muted)]">
+          {captureDirectory}
         </div>
 
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={close}
-            className="h-8 rounded-md border border-[var(--border-subtle)] px-3 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-app)]"
+            className="h-9 rounded-[var(--ld-r-button)] border border-[var(--ld-glass-stroke)] bg-[var(--ld-glass-fill)] px-3.5 text-[13px] font-medium text-[var(--ld-text)] transition-transform duration-[var(--ld-dur-press)] ease-[var(--ld-ease)] hover:border-[var(--ld-border)] active:scale-[.98]"
           >
-            Cancel
+            {COPY["rec.confirm.cancel"]}
           </button>
           <button
             type="button"
             onClick={() => void confirm()}
-            className="h-8 rounded-md bg-[var(--status-danger)] px-3.5 text-[13px] font-medium text-white hover:opacity-90"
+            className="h-9 rounded-[var(--ld-r-button)] bg-[var(--ld-danger)] px-4 text-[13px] font-semibold text-[var(--ld-on-accent)] transition-transform duration-[var(--ld-dur-press)] ease-[var(--ld-ease)] hover:opacity-90 active:scale-[.98]"
           >
-            Start Recording
+            {COPY["rec.confirm.btn"]}
           </button>
         </div>
       </div>

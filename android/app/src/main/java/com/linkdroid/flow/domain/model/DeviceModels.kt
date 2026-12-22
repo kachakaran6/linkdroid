@@ -38,7 +38,7 @@ data class SessionRecord(
     val id: String,
     val startedAtMillis: Long,
     val endedAtMillis: Long? = null,
-    val transport: String = "USB (ADB / scrcpy)",
+    val transport: String = "USB cable",
     val desktopName: String = "Windows PC",
     val status: String = "Active",
 )

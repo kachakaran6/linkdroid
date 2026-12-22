@@ -5,8 +5,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.linkdroid.flow.core.designsystem.LinkDroidTheme
 import com.linkdroid.flow.domain.model.DeviceHardwareInfo
-import com.linkdroid.flow.feature.home.HomeDashboardScreen
-import com.linkdroid.flow.feature.onboarding.OnboardingScreen
+import com.linkdroid.flow.feature.home.LinkDroidHomeScreen
+import com.linkdroid.flow.feature.settings.SettingsScreen
 import org.junit.Rule
 import org.junit.Test
 
@@ -15,49 +15,62 @@ class LinkDroidUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    @Test
-    fun onboardingDisplaysBrandingAndGetStarted() {
-        composeRule.setContent {
-            LinkDroidTheme {
-                OnboardingScreen(onGetStarted = {})
-            }
-        }
-        composeRule.onNodeWithText("Welcome to LinkDroid").assertIsDisplayed()
-        composeRule.onNodeWithText("Get Started").assertIsDisplayed()
-    }
+    private fun sampleInfo() = DeviceHardwareInfo(
+        manufacturer = "Google",
+        model = "Pixel 8",
+        androidVersion = "15",
+        sdkInt = 35,
+        displayWidthPx = 1080,
+        displayHeightPx = 2400,
+        refreshRateHz = 120,
+        supportsH264 = true,
+        supportsHevc = true,
+        adbEnabled = true,
+        usbChargingOrConnected = true,
+        appVersion = "0.2.0",
+    )
 
     @Test
-    fun homeDashboardDisplaysStandbyAndDeviceInfo() {
+    fun homeShowsReadyChecklistAndStartButton() {
         val state = LinkDroidUiState(
-            deviceInfo = DeviceHardwareInfo(
-                manufacturer = "Google",
-                model = "Pixel 8",
-                androidVersion = "15",
-                sdkInt = 35,
-                displayWidthPx = 1080,
-                displayHeightPx = 2400,
-                refreshRateHz = 120,
-                supportsH264 = true,
-                supportsHevc = true,
-                adbEnabled = true,
-                usbChargingOrConnected = true,
-                appVersion = "0.1.0-alpha.1",
-            ),
+            deviceInfo = sampleInfo(),
             sessionActive = false,
         )
         composeRule.setContent {
             LinkDroidTheme {
-                HomeDashboardScreen(
+                LinkDroidHomeScreen(
                     uiState = state,
-                    onStartSession = {},
+                    onOpenSettings = {},
+                    onStartScreenProjection = { _, _ -> },
                     onStopSession = {},
                     onRefresh = {},
-                    onNavigate = {},
                 )
             }
         }
-        composeRule.onNodeWithText("LinkDroid Mobile").assertIsDisplayed()
-        composeRule.onNodeWithText("Standby").assertIsDisplayed()
-        composeRule.onNodeWithText("Google Pixel 8").assertIsDisplayed()
+        composeRule.onNodeWithText("Ready to share").assertIsDisplayed()
+        composeRule.onNodeWithText("Cable").assertIsDisplayed()
+        composeRule.onNodeWithText("USB debugging").assertIsDisplayed()
+        composeRule.onNodeWithText("Computer allowed").assertIsDisplayed()
+        composeRule.onNodeWithText("Start sharing").assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsShowsGroupedGlassSections() {
+        val state = LinkDroidUiState(deviceInfo = sampleInfo())
+        composeRule.setContent {
+            LinkDroidTheme {
+                SettingsScreen(
+                    uiState = state,
+                    onSetTheme = {},
+                    onBack = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("General").assertIsDisplayed()
+        composeRule.onNodeWithText("Privacy").assertIsDisplayed()
+        composeRule.onNodeWithText("Only your screen, only over the cable.").assertIsDisplayed()
+        composeRule.onNodeWithText("Device").assertIsDisplayed()
+        composeRule.onNodeWithText("History").assertIsDisplayed()
+        composeRule.onNodeWithText("About").assertIsDisplayed()
     }
 }

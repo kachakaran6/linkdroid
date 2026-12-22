@@ -1,0 +1,249 @@
+---
+import Icon from "@/components/Icon.astro";
+import PcLinkActions from "@/components/PcLinkActions.astro";
+---
+
+<div
+  id="pc-link-sheet"
+  class="fixed inset-0 z-50 hidden items-end justify-center sm:items-center sm:p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="pc-link-sheet-title"
+>
+  <div
+    data-pc-backdrop
+    class="fixed inset-0 bg-ld-text/45"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    data-pc-panel
+    class="ld-glass ld-glass-strong relative z-10 w-full max-w-md rounded-t-[24px] rounded-b-none p-5 pb-[calc(20px+env(safe-area-inset-bottom))] pl-[max(20px,env(safe-area-inset-left))] pr-[max(20px,env(safe-area-inset-right))] sm:rounded-[24px] sm:p-6"
+  >
+    <div
+      class="mx-auto mb-3 h-1 w-10 rounded-full bg-ld-border sm:hidden"
+      aria-hidden="true"
+    ></div>
+
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2
+        id="pc-link-sheet-title"
+        class="text-lg font-semibold leading-snug text-ld-text"
+      >
+        Send the PC link to myself
+      </h2>
+      <button
+        type="button"
+        id="pc-link-sheet-close"
+        class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text ld-touch-press"
+        aria-label="Close send link dialog"
+      >
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+
+    <PcLinkActions />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const emitEvent = (name, params) => {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params || { transport_type: "beacon" });
+      }
+    };
+
+    const copyText = async (text) => {
+      if (
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const execCopy = Reflect.get(document, "execCommand");
+        const ok =
+          typeof execCopy === "function"
+            ? Boolean(execCopy.call(document, "copy"))
+            : false;
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    };
+
+    // Generic copy buttons (SHA-256 hashes, PowerShell command)
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = btn.getAttribute("data-copy-text");
+        if (!val) return;
+        const ok = await copyText(val);
+        const label = btn.querySelector("[data-copy-label]");
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = ok ? "Copied" : "Copy failed";
+          setTimeout(() => {
+            label.textContent = prev || "Copy";
+          }, 2000);
+        }
+      });
+    });
+
+    // PC link actions (used in both bottom sheet and /download touch card)
+    document.querySelectorAll("[data-pc-actions-group]").forEach((group) => {
+      const statusEl = group.querySelector("[data-pc-status]");
+      const setStatus = (msg) => {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+      };
+
+      const shareBtn = group.querySelector("[data-pc-share]");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const url =
+            shareBtn.getAttribute("data-pc-share") || window.location.href;
+          if (typeof navigator.share === "function") {
+            try {
+              await navigator.share({
+                title: "LinkDroid for Windows",
+                text: "Open this link on your Windows PC to install LinkDroid.",
+                url,
+              });
+              emitEvent("share_pc_link");
+              setStatus("Link ready to send.");
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          const ok = await copyText(url);
+          if (ok) {
+            emitEvent("share_pc_link");
+            setStatus("System share unavailable here. Link copied instead.");
+          }
+        });
+      }
+
+      const emailLink = group.querySelector("[data-pc-email]");
+      if (emailLink) {
+        emailLink.addEventListener("click", () => {
+          emitEvent("email_pc_link");
+          setStatus("Opening your email app.");
+        });
+      }
+
+      const copyBtn = group.querySelector("[data-pc-copy]");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const url =
+            copyBtn.getAttribute("data-pc-copy") || window.location.href;
+          const ok = await copyText(url);
+          const label = copyBtn.querySelector("[data-pc-copy-label]");
+          if (ok) {
+            emitEvent("copy_pc_link");
+            if (label) {
+              label.textContent = "Copied";
+              setTimeout(() => {
+                label.textContent = "Copy link";
+              }, 2000);
+            }
+            setStatus("Link copied to clipboard.");
+          } else {
+            setStatus(
+              "Copy not permitted. Use Email it to me or select the URL.",
+            );
+          }
+        });
+      }
+    });
+
+    // Bottom sheet open/close & focus trap
+    const sheet = document.getElementById("pc-link-sheet");
+    const closeBtn = document.getElementById("pc-link-sheet-close");
+    const backdrop = sheet ? sheet.querySelector("[data-pc-backdrop]") : null;
+    if (!sheet || !closeBtn) return;
+
+    let lastFocused = null;
+    const setBackgroundInert = (isInert) => {
+      ["site-header", "main-content", "site-footer"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isInert) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+      });
+    };
+
+    const getFocusable = () =>
+      Array.from(
+        sheet.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+
+    const closeSheet = () => {
+      sheet.classList.add("hidden");
+      sheet.classList.remove("flex");
+      document.documentElement.style.overflow = "";
+      document.body.style.paddingRight = "";
+      setBackgroundInert(false);
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    };
+
+    const openSheet = (trigger) => {
+      lastFocused = trigger || document.activeElement;
+      const scrollbarW =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = "hidden";
+      if (scrollbarW > 0) {
+        document.body.style.paddingRight = `${scrollbarW}px`;
+      }
+      sheet.classList.remove("hidden");
+      sheet.classList.add("flex");
+      setBackgroundInert(true);
+      closeBtn.focus();
+    };
+
+    document.querySelectorAll("[data-open-pc-sheet]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSheet(btn);
+      });
+    });
+
+    closeBtn.addEventListener("click", closeSheet);
+    if (backdrop) backdrop.addEventListener("click", closeSheet);
+
+    sheet.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (e.key === "Tab") {
+        const items = getFocusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  })();
+</script>

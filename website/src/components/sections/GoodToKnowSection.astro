@@ -1,0 +1,27 @@
+---
+const limits = [
+  "Windows only for now. Android 8.0 and newer. iPhone is not supported.",
+  "USB debugging has to be on. Android needs it for this kind of connection.",
+  "Android asks for permission to share the screen each time you start.",
+  "Built for presenting and demos. The stream is up to 960 pixels on the long edge at about 25 frames per second, so it is not made for gaming or video playback.",
+  "No phone audio yet.",
+  "This is an early release. The installers are not yet signed, so Windows SmartScreen or Google Play Protect may warn you. The download page explains what to do and how to check the file.",
+];
+---
+
+<section class="border-t border-ld-border py-[72px] sm:py-24">
+  <div class="ld-container">
+    <div class="max-w-3xl">
+      <p class="ld-eyebrow m-0">Good to know</p>
+      <h2 class="mt-3 text-ld-text">What to expect.</h2>
+    </div>
+
+    <ul class="mt-8 grid list-none grid-cols-1 gap-3 p-0 sm:mt-10 sm:gap-4 md:grid-cols-2">
+      {limits.map((item) => (
+        <li class="min-w-0 rounded-[20px] border border-ld-border bg-ld-surface p-4 text-base leading-[1.55] text-ld-muted sm:p-5">
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

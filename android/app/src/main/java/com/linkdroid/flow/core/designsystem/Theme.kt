@@ -13,6 +13,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.linkdroid.flow.domain.model.ThemePreference
+import com.linkdroid.flow.ui.theme.LdDark
+import com.linkdroid.flow.ui.theme.LdLight
+import com.linkdroid.flow.ui.theme.LinkDroidTheme as TokenLinkDroidTheme
+import com.linkdroid.flow.ui.theme.LocalLdColors
 
 data class LinkDroidExtendedColors(
     val border: Color,
@@ -49,16 +53,16 @@ private val LightColorScheme = lightColorScheme(
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = LinkDroidColors.DarkAccent,
-    onPrimary = Color(0xFF0B1220),
-    background = LinkDroidColors.DarkBackground,
-    onBackground = LinkDroidColors.DarkTextPrimary,
-    surface = LinkDroidColors.DarkSurface,
-    onSurface = LinkDroidColors.DarkTextPrimary,
-    surfaceVariant = LinkDroidColors.DarkElevated,
-    onSurfaceVariant = LinkDroidColors.DarkTextSecondary,
-    outline = LinkDroidColors.DarkBorder,
-    error = LinkDroidColors.Danger,
+    primary = LdDark.accent,
+    onPrimary = LdDark.onAccent,
+    background = LdDark.bg,
+    onBackground = LdDark.text,
+    surface = LdDark.surface,
+    onSurface = LdDark.text,
+    surfaceVariant = LdDark.elevated,
+    onSurfaceVariant = LdDark.textMuted,
+    outline = LdDark.border,
+    error = LdDark.danger,
     onError = Color.White,
 )
 
@@ -102,32 +106,24 @@ fun LinkDroidTheme(
         ThemePreference.SYSTEM -> isSystemInDarkTheme()
     }
 
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val extended = if (darkTheme) {
-        LinkDroidExtendedColors(
-            border = LinkDroidColors.DarkBorder,
-            elevatedSurface = LinkDroidColors.DarkElevated,
-            textSecondary = LinkDroidColors.DarkTextSecondary,
-            success = LinkDroidColors.Success,
-            warning = LinkDroidColors.Warning,
-            danger = LinkDroidColors.Danger,
+    TokenLinkDroidTheme(darkTheme = darkTheme) {
+        val c = LocalLdColors.current
+        val extended = LinkDroidExtendedColors(
+            border = c.border,
+            elevatedSurface = c.elevated,
+            textSecondary = c.textMuted,
+            success = c.success,
+            warning = c.warning,
+            danger = c.danger,
         )
-    } else {
-        LinkDroidExtendedColors(
-            border = LinkDroidColors.LightBorder,
-            elevatedSurface = LinkDroidColors.LightElevated,
-            textSecondary = LinkDroidColors.LightTextSecondary,
-            success = LinkDroidColors.Success,
-            warning = LinkDroidColors.Warning,
-            danger = LinkDroidColors.Danger,
-        )
-    }
 
-    CompositionLocalProvider(LocalLinkDroidColors provides extended) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            typography = LinkDroidTypography,
-            content = content,
-        )
+        CompositionLocalProvider(LocalLinkDroidColors provides extended) {
+            MaterialTheme(
+                colorScheme = MaterialTheme.colorScheme,
+                typography = LinkDroidTypography,
+                shapes = MaterialTheme.shapes,
+                content = content,
+            )
+        }
     }
 }

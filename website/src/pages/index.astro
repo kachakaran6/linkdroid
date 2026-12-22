@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeroSection from "@/components/sections/HeroSection.astro";
+import FactsStrip from "@/components/sections/FactsStrip.astro";
+import HowItWorksSection from "@/components/sections/HowItWorksSection.astro";
+import FeaturesBento from "@/components/sections/FeaturesBento.astro";
+import MeetingsSection from "@/components/sections/MeetingsSection.astro";
+import PrivacySection from "@/components/sections/PrivacySection.astro";
+import GoodToKnowSection from "@/components/sections/GoodToKnowSection.astro";
+import DownloadSection from "@/components/sections/DownloadSection.astro";
+import FaqSection from "@/components/sections/FaqSection.astro";
+import FinalCtaSection from "@/components/sections/FinalCtaSection.astro";
+import { getLatestRelease } from "@/lib/releases";
+import {
+  buildAndroidAppJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  buildWindowsAppJsonLd,
+} from "@/lib/seo";
+
+const release = await getLatestRelease();
+const windowsUrl = release.windowsAsset?.url ?? "/download";
+const androidUrl = release.androidAsset?.url ?? "/download";
+const jsonLd = [
+  buildOrganizationJsonLd(),
+  buildWebSiteJsonLd(),
+  buildWindowsAppJsonLd(release),
+  buildAndroidAppJsonLd(release),
+];
+---
+
+<BaseLayout
+  title="LinkDroid: Mirror and Control Android on Windows over USB"
+  description="LinkDroid shows your Android phone screen on Windows 10 and 11 over USB. Tap, swipe, type, draw and record locally with no account or cloud."
+  canonicalPath="/"
+  version={release.version}
+  jsonLd={jsonLd}
+  enableMotion={true}
+>
+  <HeroSection
+    version={release.version}
+    windowsUrl={windowsUrl}
+    androidUrl={androidUrl}
+    releaseAvailable={release.available}
+  />
+  <FactsStrip />
+  <HowItWorksSection />
+  <FeaturesBento />
+  <MeetingsSection />
+  <PrivacySection />
+  <GoodToKnowSection />
+  <DownloadSection release={release} />
+  <FaqSection />
+  <FinalCtaSection
+    windowsUrl={windowsUrl}
+    androidUrl={androidUrl}
+    releaseAvailable={release.available}
+  />
+</BaseLayout>

@@ -1,5 +1,6 @@
 mod adb;
 mod commands;
+mod companion_setup;
 mod input;
 mod mirroring;
 mod models;
@@ -22,6 +23,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            eprintln!("[linkdroid] setup() entered");
             let app_data_dir = app
                 .path()
                 .app_data_dir()
@@ -34,13 +36,22 @@ pub fn run() {
                 config_path,
                 preferences: Mutex::new(preferences),
                 stream_stop_flag: Mutex::new(None),
+                active_recordings: Mutex::new(std::collections::HashMap::new()),
             });
+            if let Some(win) = app.get_webview_window("main") {
+                eprintln!("[linkdroid] main window found, calling show()");
+                let _ = win.show();
+                let _ = win.set_focus();
+            } else {
+                eprintln!("[linkdroid] main window NOT found!");
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::get_adb_status,
             commands::list_devices,
             commands::restart_adb,
+            commands::setup_companion_app,
             commands::get_capabilities,
             commands::start_mirroring,
             commands::stop_mirroring,

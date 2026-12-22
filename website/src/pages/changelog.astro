@@ -1,0 +1,119 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { getAllReleases } from "@/lib/releases";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+const releases = await getAllReleases();
+const latestVersion = releases[0]?.version ?? "0.2.0";
+
+function summarizeBody(raw: string): string[] {
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("- ") || line.startsWith("* "))
+    .map((line) =>
+      line
+        .slice(2)
+        .replace(/\*\*/g, "")
+        .replace(/`/g, "")
+        .replace(/\u2014/g, ":"),
+    );
+}
+---
+
+<BaseLayout
+  title="LinkDroid Changelog and Release Notes"
+  description="View LinkDroid release notes, Windows installer and Android APK downloads, published dates, and SHA-256 checksums across every public version."
+  canonicalPath="/changelog"
+  version={latestVersion}
+>
+  <section class="py-10 sm:py-20">
+    <div class="ld-container max-w-4xl">
+      <p class="ld-eyebrow m-0">Changelog</p>
+      <h1 class="mt-3 text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.035em] text-ld-text">
+        Releases and changes.
+      </h1>
+      <p class="ld-measure mt-4 mb-0 text-base leading-[1.55] text-ld-muted sm:text-lg">
+        Built at publish time from the LinkDroid GitHub releases feed.
+      </p>
+
+      {releases.length === 0 ? (
+        <div class="mt-10 rounded-2xl border border-ld-border bg-ld-surface p-8">
+          <h2 class="text-xl text-ld-text">No releases loaded</h2>
+          <p class="mt-2 text-sm text-ld-muted">
+            Check GitHub Releases directly to follow published versions.
+          </p>
+          <a
+            href={`${SITE_CONFIG.githubUrl}/releases`}
+            class="ld-btn ld-btn-primary mt-4"
+            rel="noopener noreferrer"
+          >
+            <span>Open GitHub Releases</span>
+            <Icon name="external-link" size={16} />
+          </a>
+        </div>
+      ) : (
+        <div class="mt-10 flex flex-col gap-8">
+          {releases.map((rel) => {
+            const bullets = summarizeBody(rel.body);
+            return (
+              <article class="rounded-[20px] border border-ld-border bg-ld-surface p-4 shadow-[var(--ld-shadow-sm)] sm:rounded-3xl sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ld-border pb-4">
+                  <div>
+                    <h2 class="text-2xl text-ld-text">{rel.name}</h2>
+                    <p class="ld-mono-meta mt-1 mb-0 text-xs text-ld-muted">
+                      Tag {rel.tagName} · Published {rel.publishedDateFormatted}
+                    </p>
+                  </div>
+                  {rel.isPrerelease ? (
+                    <span class="ld-pill ld-pill-warning">Pre-release</span>
+                  ) : (
+                    <span class="ld-pill ld-pill-success">Release</span>
+                  )}
+                </div>
+
+                {bullets.length > 0 && (
+                  <ul class="mt-5 flex list-disc flex-col gap-2 pl-5 text-base leading-[1.55] text-ld-muted">
+                    {bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  {rel.windowsAsset && (
+                    <a
+                      href={rel.windowsAsset.url}
+                      class="ld-btn ld-btn-primary min-h-[52px] w-full sm:w-auto"
+                    >
+                      <Icon name="download" size={16} />
+                      <span>Windows ({rel.windowsAsset.sizeFormatted})</span>
+                    </a>
+                  )}
+                  {rel.androidAsset && (
+                    <a
+                      href={rel.androidAsset.url}
+                      class="ld-btn ld-btn-secondary min-h-[52px] w-full sm:w-auto"
+                    >
+                      <Icon name="smartphone" size={16} />
+                      <span>Android ({rel.androidAsset.sizeFormatted})</span>
+                    </a>
+                  )}
+                  <a
+                    href={rel.htmlUrl}
+                    class="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 text-base font-semibold text-ld-accent no-underline hover:underline sm:justify-start"
+                    rel="noopener noreferrer"
+                  >
+                    <span>View on GitHub</span>
+                    <Icon name="external-link" size={14} />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

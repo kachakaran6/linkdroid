@@ -47,6 +47,32 @@ pub fn send_tap(serial: &str, x: i32, y: i32) -> Result<(), AppError> {
     run_adb_input(serial, &["tap", &xs, &ys])
 }
 
+pub fn build_swipe_args(
+    serial: &str,
+    x1: i32,
+    y1: i32,
+    x2: i32,
+    y2: i32,
+    duration_ms: u32,
+) -> Result<Vec<String>, AppError> {
+    let safe_serial = validate_device_serial(serial)?;
+    let (sx1, sy1) = validate_coordinates(x1, y1)?;
+    let (sx2, sy2) = validate_coordinates(x2, y2)?;
+    let dur = duration_ms.clamp(50, 3000);
+    Ok(vec![
+        "-s".to_string(),
+        safe_serial,
+        "shell".to_string(),
+        "input".to_string(),
+        "swipe".to_string(),
+        sx1.to_string(),
+        sy1.to_string(),
+        sx2.to_string(),
+        sy2.to_string(),
+        dur.to_string(),
+    ])
+}
+
 pub fn send_swipe(
     serial: &str,
     x1: i32,
@@ -112,5 +138,17 @@ mod tests {
     fn sanitizes_text_safely() {
         assert_eq!(sanitize_adb_text("hello world!"), "hello%sworld");
         assert_eq!(sanitize_adb_text("test;rm -rf"), "testrm%s-rf");
+    }
+
+    #[test]
+    fn builds_validated_swipe_args() {
+        let args = build_swipe_args("DEV1", 100, 1500, 100, 400, 10).unwrap();
+        assert_eq!(
+            args,
+            vec!["-s", "DEV1", "shell", "input", "swipe", "100", "1500", "100", "400", "50"]
+        );
+        assert!(build_swipe_args("bad;id", 0, 0, 10, 10, 200).is_err());
+        assert!(build_swipe_args("DEV1", -5, 0, 10, 10, 200).is_err());
+        assert!(build_swipe_args("DEV1", 0, 0, 99999, 10, 200).is_err());
     }
 }

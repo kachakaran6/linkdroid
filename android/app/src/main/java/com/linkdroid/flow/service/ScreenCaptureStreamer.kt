@@ -41,6 +41,8 @@ class ScreenCaptureStreamer(
     private var acceptJob: Job? = null
     private val clients = CopyOnWriteArrayList<DataOutputStream>()
     private val lastFrameTimeMs = AtomicLong(0L)
+    @Volatile
+    private var cachedFrame: Triple<Int, Int, ByteArray>? = null
 
     @SuppressLint("WrongConstant")
     fun start(scope: CoroutineScope) {
@@ -68,7 +70,7 @@ class ScreenCaptureStreamer(
             try {
                 val now = System.currentTimeMillis()
                 // Target ~25 FPS over USB to keep latency low and CPU usage minimal
-                if (now - lastFrameTimeMs.get() < 38L || clients.isEmpty()) {
+                if (now - lastFrameTimeMs.get() < 38L || (clients.isEmpty() && cachedFrame != null)) {
                     return@setOnImageAvailableListener
                 }
                 lastFrameTimeMs.set(now)
@@ -95,6 +97,7 @@ class ScreenCaptureStreamer(
                 cropped.compress(Bitmap.CompressFormat.JPEG, 72, baos)
                 cropped.recycle()
                 val jpegBytes = baos.toByteArray()
+                cachedFrame = Triple(width, height, jpegBytes)
 
                 broadcastFrame(width, height, jpegBytes)
             } finally {
@@ -121,6 +124,15 @@ class ScreenCaptureStreamer(
                     val socket: LocalSocket = server.accept()
                     val dos = DataOutputStream(socket.outputStream)
                     clients.add(dos)
+                    cachedFrame?.let { (w, h, bytes) ->
+                        runCatching {
+                            dos.writeInt(bytes.size)
+                            dos.writeInt(w)
+                            dos.writeInt(h)
+                            dos.write(bytes)
+                            dos.flush()
+                        }
+                    }
                 }
             }
         }

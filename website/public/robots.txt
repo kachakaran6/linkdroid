@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linkdroid.samyukt.pro/sitemap-index.xml

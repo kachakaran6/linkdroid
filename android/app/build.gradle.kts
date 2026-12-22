@@ -13,16 +13,44 @@ android {
         applicationId = "com.linkdroid.flow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-alpha.1"
+        versionCode = 2
+        versionName = "0.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    val releaseKeystorePath = System.getenv("LINKDROID_KEYSTORE_PATH")
+        ?: project.findProperty("LINKDROID_KEYSTORE_PATH") as? String
+    val releaseKeystorePassword = System.getenv("LINKDROID_KEYSTORE_PASSWORD")
+        ?: project.findProperty("LINKDROID_KEYSTORE_PASSWORD") as? String
+    val releaseKeyAlias = System.getenv("LINKDROID_KEY_ALIAS")
+        ?: project.findProperty("LINKDROID_KEY_ALIAS") as? String
+    val releaseKeyPassword = System.getenv("LINKDROID_KEY_PASSWORD")
+        ?: project.findProperty("LINKDROID_KEY_PASSWORD") as? String
+
+    val hasReleaseSigning = !releaseKeystorePath.isNullOrBlank() &&
+        !releaseKeystorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

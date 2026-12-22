@@ -1,0 +1,69 @@
+---
+import Icon from "@/components/Icon.astro";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+const baseFaqs = [
+  {
+    q: "Do I need Wi-Fi?",
+    a: "No. LinkDroid uses your USB cable.",
+  },
+  {
+    q: "Does it need root?",
+    a: "No.",
+  },
+  {
+    q: "Is my screen uploaded anywhere?",
+    a: "No. It goes from your phone to your PC over the cable. There is no server involved.",
+  },
+  {
+    q: "Does it work with iPhone?",
+    a: "No. LinkDroid is for Android phones and Windows PCs.",
+  },
+  {
+    q: "Why is my screen black in some apps?",
+    a: "Android blocks screen capture in some apps, such as banking and payment apps. LinkDroid respects that.",
+  },
+  {
+    q: "Can I use it in Zoom, Meet or Teams?",
+    a: "Yes. Share the LinkDroid window, or share your entire screen, using your meeting app's normal share option.",
+  },
+  {
+    q: "Why does Windows or Android warn me about the download?",
+    a: "This early release is not code-signed yet. Check the SHA-256 shown on the download page against your file before you install.",
+  },
+];
+
+const faqs = SITE_CONFIG.approvedPricingText
+  ? [
+      { q: "Is LinkDroid free?", a: SITE_CONFIG.approvedPricingText },
+      ...baseFaqs,
+    ]
+  : baseFaqs;
+---
+
+<section id="faq" class="border-t border-ld-border py-[72px] sm:py-24">
+  <div class="ld-container">
+    <div class="max-w-3xl">
+      <p class="ld-eyebrow m-0">FAQ</p>
+      <h2 class="mt-3 text-ld-text">Questions and direct answers.</h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10">
+      {faqs.map((item) => (
+        <details class="min-w-0 rounded-[20px] border border-ld-border bg-ld-surface px-4 py-1 sm:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 text-base font-semibold text-ld-text ld-touch-press">
+            <span>{item.q}</span>
+            <Icon
+              name="chevron-down"
+              size={18}
+              class="shrink-0 text-ld-muted"
+            />
+          </summary>
+          <p class="ld-measure mt-1 mb-4 text-base leading-[1.55] text-ld-muted">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

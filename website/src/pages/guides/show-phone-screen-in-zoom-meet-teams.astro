@@ -1,0 +1,156 @@
+---
+import GuideLayout from "@/layouts/GuideLayout.astro";
+
+const title = "How to Show Your Android Screen in Zoom, Google Meet and Teams";
+const description =
+  "Present your Android phone cleanly in video meetings from Windows using LinkDroid Meeting mode, annotation tools, and Ctrl+H privacy hide.";
+---
+
+<GuideLayout
+  title={title}
+  metaTitle="Show Android Screen in Zoom, Meet or Teams | LinkDroid Guide"
+  description={description}
+  canonicalPath="/guides/show-phone-screen-in-zoom-meet-teams"
+  eyebrow="Guide"
+  readingTime="5 min read"
+  relatedLinks={[
+    {
+      href: "/guides/mirror-android-to-pc-usb",
+      label: "Mirror Android to PC over USB",
+    },
+    {
+      href: "/guides/control-android-from-pc",
+      label: "Control Android from PC",
+    },
+    { href: "/privacy", label: "Privacy model" },
+  ]}
+>
+  <h2>Why mirror over USB instead of joining the call twice</h2>
+  <p>
+    Joining a Zoom, Google Meet or Microsoft Teams call directly from your phone
+    often triggers audio echo, drains battery, and puts your small phone camera
+    on hold while you share. When you mirror your phone to Windows over USB with
+    LinkDroid, you stay on one device with your desktop microphone and webcam,
+    and share the phone inside your existing meeting session.
+  </p>
+
+  <h2>Prepare your phone and LinkDroid before the meeting</h2>
+  <ol>
+    <li>
+      Connect your phone over USB, open LinkDroid on Windows, and tap{" "}
+      <strong>Start now</strong> on your phone so the screen is live.
+    </li>
+    <li>
+      Switch on Do Not Disturb on your phone so personal text previews or
+      incoming alerts do not pop up while you present.
+    </li>
+    <li>
+      Open LinkDroid's <strong>Meeting mode</strong> with the presentation icon
+      on the floating toolbar or by pressing <strong>Ctrl+M</strong>.
+    </li>
+  </ol>
+
+  <h2>Choosing a layout: window vs entire screen</h2>
+  <p>
+    LinkDroid includes three presentation presets inside Meeting mode:{" "}
+    <strong>Balanced</strong>, <strong>Compact PiP</strong>, and{" "}
+    <strong>Stage Focus</strong>. Pick the sharing method in your meeting app
+    that matches what your audience needs to see:
+  </p>
+  <ul>
+    <li>
+      <strong>Share only the LinkDroid window:</strong> Best when the phone app
+      is the whole demo. Everything else on your Windows desktop stays private.
+      In Zoom, Google Meet or Microsoft Teams, click Share screen, switch to the{" "}
+      <strong>Window</strong> tab, and select LinkDroid.
+    </li>
+    <li>
+      <strong>Share your entire screen:</strong> Best when you are comparing
+      your phone side by side with a browser, Figma, code editor, or slide deck.
+      Press <strong>Ctrl+F</strong> to pop LinkDroid into a borderless{" "}
+      <strong>Floating window</strong> and <strong>Ctrl+Shift+P</strong> to pin
+      it always-on-top above your browser or slides.
+    </li>
+  </ul>
+
+  <h2>Step-by-step in Zoom, Google Meet and Microsoft Teams</h2>
+  <h3>Zoom</h3>
+  <p>
+    Click <strong>Share Screen</strong> at the bottom of your Zoom window.
+    Choose either your whole Screen or the specific LinkDroid window. Do not
+    check "Share sound" expecting phone audio, because LinkDroid does not
+    forward phone audio yet.
+  </p>
+
+  <h3>Google Meet</h3>
+  <p>
+    Click <strong>Present now</strong>, then choose <strong>A window</strong>{" "}
+    (to isolate LinkDroid) or <strong>Your entire screen</strong> (to show
+    desktop plus phone). If you pop out LinkDroid's Floating window, select that
+    floating window from Meet's window picker.
+  </p>
+
+  <h3>Microsoft Teams</h3>
+  <p>
+    Click <strong>Share</strong> in the meeting controls, choose{" "}
+    <strong>Window</strong>, and pick LinkDroid. If your mouse pointer is small
+    on a high-DPI monitor, turn on LinkDroid's touch ripples and laser pointer
+    so people watching on compressed video can follow your clicks.
+  </p>
+
+  <h2>Tools built for live walkthroughs</h2>
+  <ul>
+    <li>
+      <strong>Pen, Highlighter and Laser pointer:</strong> Available in the
+      floating bottom toolbar. Use the laser pointer to draw attention to a
+      button without leaving permanent ink, or use the pen and clear drawings
+      from the More menu when moving to the next screen.
+    </li>
+    <li>
+      <strong>Touch ripples:</strong> Shows a visible ripple where you click or
+      drag, making mobile navigation easy to follow over a video call.
+    </li>
+    <li>
+      <strong>Privacy Hide (Ctrl+H):</strong> Press Ctrl+H at any moment to
+      blank the mirrored phone view on Windows while keeping the USB session
+      alive. Use this before typing a password, switching accounts, or opening a
+      private app, then press Ctrl+H again to resume showing the screen.
+    </li>
+    <li>
+      <strong>Show or hide the toolbar (Ctrl+Shift+H):</strong> The floating
+      toolbar hides itself after 3 seconds of mouse stillness so your phone UI
+      is unobstructed. Move your cursor or press Ctrl+Shift+H to bring it back.
+    </li>
+  </ul>
+
+  <h2>What to expect during meetings</h2>
+  <p>
+    LinkDroid streams up to 960 pixels on the long edge at about 25 frames per
+    second, which keeps CPU usage predictable alongside video-conferencing
+    software. Banking, payment, and DRM-protected video apps appear black on the
+    shared window by Android OS design. And remember that phone audio is not
+    forwarded over USB in this release, so explain any audio cues with your
+    headset microphone.
+  </p>
+
+  <h2>Handling orientation changes and full-screen demos</h2>
+  <p>
+    If the mobile app you are demonstrating rotates into landscape mode,
+    LinkDroid adjusts the phone stage automatically. When you are sharing a
+    single window in Zoom, Google Meet or Microsoft Teams, give your audience a
+    second after rotating so the meeting software rescales the shared frame. If
+    you want the phone view to stay locked to a predictable shape beside slides,
+    switch between Portrait and Landscape inside LinkDroid's toolbar before
+    starting the share.
+  </p>
+
+  <h2>Sharing a recording with teammates who missed the call</h2>
+  <p>
+    If someone could not join the live meeting, press{" "}
+    <strong>Ctrl+Shift+R</strong> to record the walkthrough locally as an MP4
+    file. LinkDroid asks for confirmation first, displays a visible timer on
+    both Windows and Android, and saves the finished MP4 directly to your chosen
+    Library folder when you stop. Nothing is uploaded until you decide where to
+    send the file.
+  </p>
+</GuideLayout>

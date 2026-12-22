@@ -1,37 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --bg-app: #F6F7F9;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #FFFFFF;
-  --text-primary: #171A21;
-  --text-secondary: #687080;
-  --border-subtle: #E4E7EC;
-  --accent-primary: #356AE6;
-  --accent-hover: #2957C7;
-  --accent-muted: rgba(53, 106, 230, 0.1);
-  --status-success: #16845B;
-  --status-warning: #A96B12;
-  --status-danger: #C43D4B;
-  --shadow-subtle: 0 1px 2px rgba(23, 26, 33, 0.06), 0 1px 3px rgba(23, 26, 33, 0.04);
-  --shadow-elevated: 0 8px 24px rgba(23, 26, 33, 0.08);
+@theme inline {
+  --color-ld-bg: var(--ld-bg);
+  --color-ld-surface: var(--ld-surface);
+  --color-ld-elevated: var(--ld-elevated);
+  --color-ld-text: var(--ld-text);
+  --color-ld-muted: var(--ld-text-muted);
+  --color-ld-border: var(--ld-border);
+  --color-ld-accent: var(--ld-accent);
+  --color-ld-on-accent: var(--ld-on-accent);
+  --color-ld-success: var(--ld-success);
+  --color-ld-warning: var(--ld-warning);
+  --color-ld-danger: var(--ld-danger);
 }
 
-.dark {
-  --bg-app: #111318;
-  --bg-surface: #1A1D24;
-  --bg-elevated: #222630;
-  --text-primary: #F3F4F6;
-  --text-secondary: #A1A8B5;
-  --border-subtle: #303642;
-  --accent-primary: #7C9EFF;
-  --accent-hover: #96B2FF;
-  --accent-muted: rgba(124, 158, 255, 0.14);
-  --status-success: #16845B;
-  --status-warning: #A96B12;
-  --status-danger: #C43D4B;
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.38);
+:root {
+  --bg-app: var(--ld-bg);
+  --bg-surface: var(--ld-surface);
+  --bg-elevated: var(--ld-elevated);
+  --text-primary: var(--ld-text);
+  --text-secondary: var(--ld-text-muted);
+  --border-subtle: var(--ld-border);
+  --accent-primary: var(--ld-accent);
+  --accent-hover: color-mix(in srgb, var(--ld-accent) 88%, var(--ld-text));
+  --accent-muted: color-mix(in srgb, var(--ld-accent) 12%, transparent);
+  --status-success: var(--ld-success);
+  --status-warning: var(--ld-warning);
+  --status-danger: var(--ld-danger);
+  --shadow-subtle: var(--ld-shadow-sm);
+  --shadow-elevated: var(--ld-shadow-md);
 }
 
 * {
