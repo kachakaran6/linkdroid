@@ -19,12 +19,12 @@ const navLinks = [
 
 <header
   id="site-header"
-  class="sticky top-0 z-30 border-b border-transparent transition-[background-color,border-color] duration-200"
+  class="sticky top-0 z-30 border-b border-transparent pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200"
 >
-  <div class="ld-container flex h-16 items-center justify-between gap-4">
+  <div class="ld-container flex min-h-14 items-center justify-between gap-2 md:min-h-16 md:gap-4">
     <a
       href="/"
-      class="inline-flex min-h-11 items-center rounded-lg px-1 no-underline"
+      class="inline-flex min-h-11 shrink-0 items-center rounded-lg px-1 no-underline"
       aria-label="LinkDroid home"
     >
       <BrandMark />
@@ -42,11 +42,11 @@ const navLinks = [
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
         data-theme-toggle
-        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text transition-transform active:scale-[0.98]"
+        class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text ld-touch-press md:inline-flex"
         aria-label="Switch color theme"
         title="Switch color theme"
       >
@@ -58,14 +58,17 @@ const navLinks = [
         </span>
       </button>
 
-      <a href="/download" class="ld-btn ld-btn-primary hidden sm:inline-flex">
+      <a
+        href="/download"
+        class="ld-btn ld-btn-primary px-3.5 text-sm md:px-5 md:text-[0.9375rem]"
+      >
         Download
       </a>
 
       <button
         type="button"
         id="mobile-menu-open"
-        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text md:hidden"
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text ld-touch-press md:hidden"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
@@ -78,30 +81,30 @@ const navLinks = [
 
 <div
   id="mobile-menu-drawer"
-  class="fixed inset-0 z-50 hidden flex-col justify-between bg-ld-bg p-6 md:hidden"
+  class="fixed inset-0 z-50 hidden min-h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain bg-ld-bg pt-[calc(12px+env(safe-area-inset-top))] pb-[calc(20px+env(safe-area-inset-bottom))] pl-[max(20px,env(safe-area-inset-left))] pr-[max(20px,env(safe-area-inset-right))] md:hidden"
   role="dialog"
   aria-modal="true"
   aria-label="Navigation menu"
 >
-  <div class="flex items-center justify-between">
-    <a href="/" class="inline-flex min-h-11 items-center no-underline">
+  <div class="flex min-h-14 items-center justify-between gap-2">
+    <a href="/" class="inline-flex min-h-11 items-center px-1 no-underline">
       <BrandMark />
     </a>
     <button
       type="button"
       id="mobile-menu-close"
-      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-ld-border bg-ld-surface text-ld-text ld-touch-press"
       aria-label="Close navigation menu"
     >
       <Icon name="x" size={20} />
     </button>
   </div>
 
-  <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
+  <nav aria-label="Mobile navigation" class="my-6 flex flex-col gap-2">
     {navLinks.map((link) => (
       <a
         href={link.href}
-        class="flex min-h-12 items-center justify-between rounded-xl border border-ld-border bg-ld-surface px-4 text-lg font-medium text-ld-text no-underline"
+        class="flex min-h-12 items-center justify-between rounded-xl border border-ld-border bg-ld-surface px-4 text-base font-medium text-ld-text no-underline ld-touch-press"
       >
         <span>{link.label}</span>
         <Icon name="arrow-right" size={18} class="text-ld-muted" />
@@ -110,15 +113,21 @@ const navLinks = [
   </nav>
 
   <div class="flex flex-col gap-3">
-    <a href="/download" class="ld-btn ld-btn-primary w-full">
+    <a href="/download" class="ld-btn ld-btn-primary min-h-12 w-full">
       Download LinkDroid
     </a>
     <button
       type="button"
       data-theme-toggle
-      class="ld-btn ld-btn-secondary w-full"
+      class="ld-btn ld-btn-secondary min-h-12 w-full"
     >
-      Switch color theme
+      <span class="theme-icon-sun hidden">
+        <Icon name="sun" size={18} />
+      </span>
+      <span class="theme-icon-moon">
+        <Icon name="moon" size={18} />
+      </span>
+      <span>Switch color theme</span>
     </button>
   </div>
 </div>
@@ -173,6 +182,15 @@ const navLinks = [
     const drawer = document.getElementById("mobile-menu-drawer");
     if (openBtn && closeBtn && drawer) {
       let lastFocused = null;
+      const setBackgroundInert = (isInert) => {
+        ["site-header", "main-content", "site-footer"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (isInert) el.setAttribute("inert", "");
+          else el.removeAttribute("inert");
+        });
+      };
+
       const getFocusable = () =>
         Array.from(
           drawer.querySelectorAll(
@@ -184,16 +202,24 @@ const navLinks = [
         drawer.classList.add("hidden");
         drawer.classList.remove("flex");
         openBtn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+        document.body.style.paddingRight = "";
+        setBackgroundInert(false);
         if (lastFocused instanceof HTMLElement) lastFocused.focus();
       };
 
       const openMenu = () => {
         lastFocused = document.activeElement;
+        const scrollbarW =
+          window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = "hidden";
+        if (scrollbarW > 0) {
+          document.body.style.paddingRight = `${scrollbarW}px`;
+        }
         drawer.classList.remove("hidden");
         drawer.classList.add("flex");
         openBtn.setAttribute("aria-expanded", "true");
-        document.body.style.overflow = "hidden";
+        setBackgroundInert(true);
         closeBtn.focus();
       };
 

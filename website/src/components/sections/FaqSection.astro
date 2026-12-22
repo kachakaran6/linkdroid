@@ -41,17 +41,17 @@ const faqs = SITE_CONFIG.approvedPricingText
   : baseFaqs;
 ---
 
-<section id="faq" class="border-t border-ld-border py-20 sm:py-24">
+<section id="faq" class="border-t border-ld-border py-[72px] sm:py-24">
   <div class="ld-container">
     <div class="max-w-3xl">
       <p class="ld-eyebrow m-0">FAQ</p>
       <h2 class="mt-3 text-ld-text">Questions and direct answers.</h2>
     </div>
 
-    <div class="mt-10 grid gap-3">
+    <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10">
       {faqs.map((item) => (
-        <details class="rounded-2xl border border-ld-border bg-ld-surface px-5 py-2 sm:px-6">
-          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ld-text">
+        <details class="min-w-0 rounded-[20px] border border-ld-border bg-ld-surface px-4 py-1 sm:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 text-base font-semibold text-ld-text ld-touch-press">
             <span>{item.q}</span>
             <Icon
               name="chevron-down"
@@ -59,7 +59,7 @@ const faqs = SITE_CONFIG.approvedPricingText
               class="shrink-0 text-ld-muted"
             />
           </summary>
-          <p class="ld-measure mt-1 mb-3 text-base leading-relaxed text-ld-muted">
+          <p class="ld-measure mt-1 mb-4 text-base leading-[1.55] text-ld-muted">
             {item.a}
           </p>
         </details>

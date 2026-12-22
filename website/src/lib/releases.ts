@@ -184,7 +184,7 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
     name: "LinkDroid v0.2.0",
     isPrerelease: true,
     publishedAt: "",
-    publishedDateFormatted: "Pending",
+    publishedDateFormatted: "Not published",
     htmlUrl: `${SITE_CONFIG.githubUrl}/releases`,
     body: "",
     windowsAsset: null,

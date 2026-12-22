@@ -74,28 +74,33 @@ const rows = [
   ogType="article"
   jsonLd={jsonLd}
 >
-  <article class="py-14 sm:py-20">
+  <article class="py-10 sm:py-20">
     <div class="ld-container max-w-4xl">
-      <nav aria-label="Breadcrumb" class="mb-6">
+      <nav aria-label="Breadcrumb" class="mb-4 sm:mb-6">
         <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ld-muted">
           <li>
-            <a href="/" class="text-ld-muted no-underline hover:text-ld-text">
+            <a
+              href="/"
+              class="inline-flex min-h-11 min-w-11 items-center text-ld-muted no-underline hover:text-ld-text"
+            >
               Home
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <span class="text-ld-text">Compare with scrcpy</span>
+            <span class="inline-flex min-h-11 items-center text-ld-text">
+              Compare with scrcpy
+            </span>
           </li>
         </ol>
       </nav>
 
-      <header class="border-b border-ld-border pb-8">
+      <header class="border-b border-ld-border pb-6 sm:pb-8">
         <p class="ld-eyebrow m-0">Comparison</p>
-        <h1 class="mt-3 text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] text-ld-text">
+        <h1 class="mt-3 text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.035em] text-ld-text">
           LinkDroid vs scrcpy on Windows.
         </h1>
-        <p class="ld-measure mt-4 mb-0 text-lg text-ld-muted">
+        <p class="ld-measure ld-prose mt-4 mb-0 text-base leading-[1.55] text-ld-muted sm:text-lg">
           <a
             href="https://github.com/Genymobile/scrcpy"
             class="font-semibold text-ld-accent no-underline hover:underline"
