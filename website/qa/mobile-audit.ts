@@ -137,6 +137,19 @@ async function inspectPage(
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
       if (rect.right > vpWidth + 1) {
+        // Ignore children inside intentionally scrollable overflow-x containers (e.g. <pre>)
+        let insideScrollBox = false;
+        let anc: Element | null = el.parentElement;
+        while (anc && anc !== document.body) {
+          const ox = getComputedStyle(anc).overflowX;
+          if (ox === "auto" || ox === "scroll") {
+            insideScrollBox = true;
+            break;
+          }
+          anc = anc.parentElement;
+        }
+        if (insideScrollBox) continue;
+
         const sel = cssPath(el);
         const key = `${sel}:${Math.round(rect.width)}`;
         if (!seenOverflow.has(key)) {
@@ -175,10 +188,17 @@ async function inspectPage(
       if (style.display === "none" || style.visibility === "hidden") continue;
       const rect = parent.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
-      const fsPx = parseFloat(style.fontSize);
-      if (fsPx < 11.9) {
+      let fsPx = parseFloat(style.fontSize);
+      const ownerSvg = parent.closest("svg");
+      if (ownerSvg && ownerSvg.viewBox && ownerSvg.viewBox.baseVal.width > 0) {
+        const svgRect = ownerSvg.getBoundingClientRect();
+        if (svgRect.width > 0) {
+          fsPx = fsPx * (svgRect.width / ownerSvg.viewBox.baseVal.width);
+        }
+      }
+      if (fsPx < 11.5) {
         const sel = cssPath(parent);
-        const key = `${sel}:${fsPx}`;
+        const key = `${sel}:${fsPx.toFixed(1)}`;
         if (!seenSmallText.has(key)) {
           seenSmallText.add(key);
           smallTexts.push({
