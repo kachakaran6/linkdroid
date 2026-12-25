@@ -9,7 +9,6 @@ const cards = [
     title: "Control it from your desk.",
     body: "Click to tap, drag to swipe, type text, and use Back, Home and Recents without picking up the phone.",
     label: "Live control from Windows desktop using mouse and keyboard",
-    isDrawDemo: false,
   },
   {
     id: "floating-window-loop",
@@ -17,7 +16,6 @@ const cards = [
     title: "A window that stays put.",
     body: "Pop the phone out into a borderless window that stays on top of your other apps.",
     label: "Floating always-on-top borderless phone window",
-    isDrawDemo: false,
   },
   {
     id: "meeting-mode-presets",
@@ -25,7 +23,6 @@ const cards = [
     title: "Meeting mode.",
     body: "Three layouts for presenting, and a short guide to sharing the window in Zoom, Google Meet or Microsoft Teams.",
     label: "Meeting mode layout presets in LinkDroid Desktop",
-    isDrawDemo: false,
   },
   {
     id: "drawing-tools-active",
@@ -34,7 +31,6 @@ const cards = [
     body: "Pen, highlighter and laser pointer, plus touch ripples so people can follow your taps.",
     label:
       "Pen stroke, laser pointer and touch ripple over the mirrored phone screen",
-    isDrawDemo: true,
   },
   {
     id: "privacy-hide-loop",
@@ -42,7 +38,6 @@ const cards = [
     title: "Hide it in one key.",
     body: "Press Ctrl+H to blank the view on your PC. The connection stays open.",
     label: "Privacy hide screen overlay keeping the USB session active",
-    isDrawDemo: false,
   },
   {
     id: "capture-library",
@@ -50,7 +45,6 @@ const cards = [
     title: "Keep what you capture.",
     body: "PNG screenshots and MP4 recordings go to a folder you choose. Recording always asks first and shows a timer.",
     label: "LinkDroid Library showing local PNG screenshots and MP4 recordings",
-    isDrawDemo: false,
   },
 ];
 ---
@@ -84,41 +78,6 @@ const cards = [
             data-bento-media
             class="relative mt-5 flex min-w-0 flex-col gap-3 overflow-hidden rounded-xl"
           >
-            {card.isDrawDemo && (
-              <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-ld-border bg-ld-bg">
-                <svg
-                  data-draw-demo
-                  viewBox="0 0 320 200"
-                  class="pointer-events-none block h-full w-full"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle
-                    data-draw-ripple
-                    cx="74"
-                    cy="126"
-                    r="12"
-                    stroke="var(--ld-accent)"
-                    stroke-width="2"
-                  />
-                  <path
-                    data-draw-stroke
-                    d="M74 126 C 115 70, 175 150, 244 74"
-                    stroke="var(--ld-accent)"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                  />
-                  <circle
-                    data-draw-laser
-                    cx="74"
-                    cy="126"
-                    r="6"
-                    fill="var(--ld-danger)"
-                  />
-                </svg>
-              </div>
-            )}
-
             <CapturePlaceholder
               captureId={card.id}
               label={card.label}
@@ -126,13 +85,332 @@ const cards = [
               icon={card.icon}
               summaryTitle={card.title}
               summaryMeta={card.label}
-            />
+            >
+              {card.id === "desktop-live-control" && (
+                <div class="flex flex-col justify-between gap-3 rounded-xl border border-ld-border bg-ld-bg p-3.5">
+                  <div class="flex items-center justify-between gap-2 text-xs text-ld-muted">
+                    <span class="font-medium text-ld-text">
+                      Mouse &amp; keyboard
+                    </span>
+                    <span class="ld-mono-meta text-ld-success">USB input</span>
+                  </div>
+                  <div class="relative flex items-center justify-between gap-2 rounded-lg border border-ld-border bg-ld-surface px-3 py-2.5">
+                    <span class="text-xs text-ld-muted">Search or type...</span>
+                    <span class="inline-flex items-center gap-1 rounded-md border border-ld-accent/40 bg-ld-accent/10 px-2 py-1 text-xs font-medium text-ld-accent">
+                      <Icon name="mouse-pointer" size={12} />
+                      <span>Click</span>
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-around rounded-lg border border-ld-border bg-ld-surface py-1.5 text-xs text-ld-muted">
+                    <span class="inline-flex items-center gap-1">
+                      <Icon name="chevron-left" size={14} />
+                      <span>Back</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <Icon name="home" size={14} />
+                      <span>Home</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <Icon name="square" size={12} />
+                      <span>Recents</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {card.id === "floating-window-loop" && (
+                <div class="relative rounded-xl border border-ld-border bg-ld-bg p-3.5">
+                  <div
+                    class="flex flex-col gap-2 opacity-65"
+                    aria-hidden="true"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-ld-border"></span>
+                      <span class="h-2 w-16 rounded-full bg-ld-border"></span>
+                    </div>
+                    <div class="h-14 rounded-lg border border-ld-border bg-ld-surface p-2">
+                      <div class="h-2 w-24 rounded bg-ld-border"></div>
+                      <div class="mt-2 h-2 w-16 rounded bg-ld-border"></div>
+                    </div>
+                  </div>
+                  <div class="mt-2 ml-auto w-[72%] rounded-xl border border-ld-accent bg-ld-surface p-2.5 shadow-[var(--ld-shadow-md)]">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-ld-text">
+                        LinkDroid PiP
+                      </span>
+                      <span class="ld-pill">On top</span>
+                    </div>
+                    <p class="ld-mono-meta mt-1.5 mb-0 text-xs text-ld-muted">
+                      Ctrl+F · Ctrl+Shift+P
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {card.id === "meeting-mode-presets" && (
+                <div
+                  data-meeting-preview
+                  class="rounded-xl border border-ld-border bg-ld-bg p-3.5"
+                >
+                  <div
+                    class="flex flex-wrap gap-2"
+                    role="group"
+                    aria-label="Meeting layout presets"
+                  >
+                    <button
+                      type="button"
+                      data-preset-btn="balanced"
+                      aria-pressed="true"
+                      class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-ld-accent bg-ld-accent/10 px-2.5 text-xs font-semibold text-ld-accent ld-touch-press"
+                    >
+                      Balanced
+                    </button>
+                    <button
+                      type="button"
+                      data-preset-btn="pip"
+                      aria-pressed="false"
+                      class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-ld-border bg-ld-surface px-2.5 text-xs font-medium text-ld-muted ld-touch-press"
+                    >
+                      Compact PiP
+                    </button>
+                    <button
+                      type="button"
+                      data-preset-btn="stage"
+                      aria-pressed="false"
+                      class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-ld-border bg-ld-surface px-2.5 text-xs font-medium text-ld-muted ld-touch-press"
+                    >
+                      Stage Focus
+                    </button>
+                  </div>
+
+                  <div
+                    data-preset-stage
+                    class="mt-3 grid grid-cols-[1fr_1fr] gap-2 rounded-lg border border-ld-border bg-ld-surface p-2.5 text-xs"
+                  >
+                    <div
+                      data-preset-deck
+                      class="flex h-12 items-center justify-center rounded border border-ld-border bg-ld-bg text-ld-muted"
+                    >
+                      Slides
+                    </div>
+                    <div
+                      data-preset-phone
+                      class="flex h-12 items-center justify-center rounded border border-ld-accent bg-ld-accent/10 font-semibold text-ld-accent"
+                    >
+                      Phone
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {card.id === "drawing-tools-active" && (
+                <div class="rounded-xl border border-ld-border bg-ld-bg p-3">
+                  <div class="flex items-center justify-between gap-2 pb-2 text-xs text-ld-muted">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-ld-text">
+                      <Icon name="pen-tool" size={14} class="text-ld-accent" />
+                      <span>Pen</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <Icon name="highlighter" size={14} />
+                      <span>Highlighter</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <Icon name="crosshair" size={14} class="text-ld-danger" />
+                      <span>Laser</span>
+                    </span>
+                  </div>
+                  <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-ld-border bg-ld-surface">
+                    <svg
+                      data-draw-demo
+                      viewBox="0 0 320 180"
+                      class="pointer-events-none block h-full w-full"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        data-draw-ripple
+                        cx="74"
+                        cy="116"
+                        r="12"
+                        stroke="var(--ld-accent)"
+                        stroke-width="2"
+                      />
+                      <path
+                        data-draw-stroke
+                        d="M74 116 C 115 62, 175 138, 244 64"
+                        stroke="var(--ld-accent)"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        data-draw-laser
+                        cx="74"
+                        cy="116"
+                        r="6"
+                        fill="var(--ld-danger)"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              )}
+
+              {card.id === "privacy-hide-loop" && (
+                <div
+                  data-privacy-preview
+                  class="flex flex-col gap-2.5 rounded-xl border border-ld-border bg-ld-bg p-3.5"
+                >
+                  <div
+                    data-privacy-screen
+                    class="flex min-h-[76px] flex-col items-center justify-center rounded-lg border border-ld-border bg-ld-surface px-3 py-2 text-center transition-colors duration-200"
+                  >
+                    <p
+                      data-privacy-state-title
+                      class="m-0 text-xs font-semibold text-ld-text"
+                    >
+                      Live view visible
+                    </p>
+                    <p
+                      data-privacy-state-meta
+                      class="ld-mono-meta mt-1 mb-0 text-xs text-ld-muted"
+                    >
+                      USB session open
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-privacy-toggle
+                    aria-pressed="false"
+                    class="ld-btn ld-btn-secondary min-h-11 w-full text-xs"
+                  >
+                    <Icon name="eye-off" size={14} />
+                    <span data-privacy-btn-label>Preview Ctrl+H hide</span>
+                  </button>
+                </div>
+              )}
+
+              {card.id === "capture-library" && (
+                <div class="flex flex-col gap-2 rounded-xl border border-ld-border bg-ld-bg p-3.5 text-xs">
+                  <div class="flex items-center justify-between gap-2 rounded-lg border border-ld-border bg-ld-surface px-3 py-2">
+                    <span class="inline-flex min-w-0 items-center gap-2 font-medium text-ld-text">
+                      <Icon
+                        name="camera"
+                        size={14}
+                        class="shrink-0 text-ld-accent"
+                      />
+                      <span class="truncate">shot_01.png</span>
+                    </span>
+                    <span class="ld-mono-meta shrink-0 text-ld-muted">
+                      Ctrl+S
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 rounded-lg border border-ld-border bg-ld-surface px-3 py-2">
+                    <span class="inline-flex min-w-0 items-center gap-2 font-medium text-ld-text">
+                      <Icon
+                        name="video"
+                        size={14}
+                        class="shrink-0 text-ld-accent"
+                      />
+                      <span class="truncate">demo_00-42.mp4</span>
+                    </span>
+                    <span class="ld-mono-meta shrink-0 text-ld-muted">
+                      Local
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 px-1 pt-0.5 text-xs text-ld-muted">
+                    <Icon name="folder" size={14} class="shrink-0" />
+                    <span>Saved to your chosen folder</span>
+                  </div>
+                </div>
+              )}
+            </CapturePlaceholder>
           </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const meetingRoot = document.querySelector("[data-meeting-preview]");
+    if (meetingRoot) {
+      const stage = meetingRoot.querySelector("[data-preset-stage]");
+      const deck = meetingRoot.querySelector("[data-preset-deck]");
+      const phone = meetingRoot.querySelector("[data-preset-phone]");
+      const btns = Array.from(
+        meetingRoot.querySelectorAll("[data-preset-btn]"),
+      );
+      const applyPreset = (mode) => {
+        btns.forEach((b) => {
+          const active = b.getAttribute("data-preset-btn") === mode;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = active
+            ? "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-ld-accent bg-ld-accent/10 px-2.5 text-xs font-semibold text-ld-accent ld-touch-press"
+            : "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-ld-border bg-ld-surface px-2.5 text-xs font-medium text-ld-muted ld-touch-press";
+        });
+        if (!stage || !deck || !phone) return;
+        if (mode === "balanced") {
+          stage.className =
+            "mt-3 grid grid-cols-[1fr_1fr] gap-2 rounded-lg border border-ld-border bg-ld-surface p-2.5 text-xs";
+          deck.className =
+            "flex h-12 items-center justify-center rounded border border-ld-border bg-ld-bg text-ld-muted";
+          phone.className =
+            "flex h-12 items-center justify-center rounded border border-ld-accent bg-ld-accent/10 font-semibold text-ld-accent";
+        } else if (mode === "pip") {
+          stage.className =
+            "mt-3 grid grid-cols-[1.6fr_0.7fr] gap-2 rounded-lg border border-ld-border bg-ld-surface p-2.5 text-xs";
+          deck.className =
+            "flex h-12 items-center justify-center rounded border border-ld-border bg-ld-bg text-ld-muted";
+          phone.className =
+            "flex h-12 items-center justify-center rounded border border-ld-accent bg-ld-accent/10 font-semibold text-ld-accent";
+        } else {
+          stage.className =
+            "mt-3 grid grid-cols-[0.65fr_1.65fr] gap-2 rounded-lg border border-ld-border bg-ld-surface p-2.5 text-xs";
+          deck.className =
+            "flex h-12 items-center justify-center rounded border border-ld-border bg-ld-bg text-ld-muted";
+          phone.className =
+            "flex h-12 items-center justify-center rounded border border-ld-accent bg-ld-accent/10 font-semibold text-ld-accent";
+        }
+      };
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyPreset(btn.getAttribute("data-preset-btn") || "balanced");
+        });
+      });
+    }
+
+    const privRoot = document.querySelector("[data-privacy-preview]");
+    if (privRoot) {
+      const btn = privRoot.querySelector("[data-privacy-toggle]");
+      const screen = privRoot.querySelector("[data-privacy-screen]");
+      const title = privRoot.querySelector("[data-privacy-state-title]");
+      const meta = privRoot.querySelector("[data-privacy-state-meta]");
+      const label = privRoot.querySelector("[data-privacy-btn-label]");
+      let hidden = false;
+      if (btn && screen && title && meta && label) {
+        btn.addEventListener("click", () => {
+          hidden = !hidden;
+          btn.setAttribute("aria-pressed", String(hidden));
+          screen.classList.toggle("bg-ld-text", hidden);
+          screen.classList.toggle("bg-ld-surface", !hidden);
+          title.classList.toggle("text-ld-bg", hidden);
+          title.classList.toggle("text-ld-text", !hidden);
+          meta.classList.toggle("text-ld-bg/80", hidden);
+          meta.classList.toggle("text-ld-muted", !hidden);
+          title.textContent = hidden
+            ? "Screen blanked (Ctrl+H)"
+            : "Live view visible";
+          meta.textContent = hidden
+            ? "USB session stays open"
+            : "USB session open";
+          label.textContent = hidden
+            ? "Show view again"
+            : "Preview Ctrl+H hide";
+        });
+      }
+    }
+  })();
+</script>
 
 <style>
   .ld-bento-card {

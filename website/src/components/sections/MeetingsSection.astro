@@ -41,7 +41,7 @@ import Icon from "@/components/Icon.astro";
       </div>
 
       <div class="min-w-0 rounded-[20px] border border-ld-border bg-ld-surface p-4 shadow-[var(--ld-shadow-md)] sm:rounded-3xl sm:p-6">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-[1.3fr_0.9fr]">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-[1.25fr_0.95fr]">
           <div class="min-w-0 rounded-2xl border border-ld-border bg-ld-bg p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ld-muted">
               <span class="font-medium text-ld-text">Meeting window</span>
@@ -57,13 +57,13 @@ import Icon from "@/components/Icon.astro";
               <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-border bg-ld-surface px-2 text-center text-xs text-ld-muted">
                 Colleague
               </div>
-              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-accent bg-ld-surface px-2 text-center text-xs font-semibold text-ld-accent">
+              <div class="flex aspect-video items-center justify-center rounded-lg border border-ld-accent bg-ld-accent/10 px-2 text-center text-xs font-semibold text-ld-accent">
                 LinkDroid stage
               </div>
             </div>
           </div>
 
-          <div class="min-w-0 rounded-2xl border border-ld-border bg-ld-bg p-4 sm:p-3">
+          <div class="min-w-0 rounded-2xl border border-ld-border bg-ld-bg p-4 sm:p-3.5">
             <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ld-muted">
               <span class="font-medium text-ld-text">LinkDroid window</span>
               <span class="ld-pill">On top</span>
@@ -75,7 +75,26 @@ import Icon from "@/components/Icon.astro";
               icon="presentation"
               summaryTitle="Ready to present"
               summaryMeta="Balanced, Compact PiP, and Stage Focus layouts."
-            />
+            >
+              <div class="flex flex-col gap-2.5 rounded-xl border border-ld-border bg-ld-surface p-3">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-ld-text">Meeting mode</span>
+                  <span class="ld-mono-meta text-ld-accent">Ctrl+M</span>
+                </div>
+                <div class="flex flex-col gap-1.5 text-xs">
+                  <div class="flex items-center justify-between rounded-lg border border-ld-accent bg-ld-accent/10 px-2.5 py-1.5 font-medium text-ld-accent">
+                    <span>Balanced</span>
+                    <Icon name="check" size={14} />
+                  </div>
+                  <div class="rounded-lg border border-ld-border bg-ld-bg px-2.5 py-1.5 text-ld-muted">
+                    Compact PiP
+                  </div>
+                  <div class="rounded-lg border border-ld-border bg-ld-bg px-2.5 py-1.5 text-ld-muted">
+                    Stage Focus
+                  </div>
+                </div>
+              </div>
+            </CapturePlaceholder>
           </div>
         </div>
       </div>

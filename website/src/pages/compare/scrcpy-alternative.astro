@@ -115,7 +115,33 @@ const rows = [
         </p>
       </header>
 
-      <div class="mt-10 overflow-x-auto rounded-2xl border border-ld-border bg-ld-surface">
+      <!-- Mobile stacked comparison cards -->
+      <div class="mt-8 flex flex-col gap-3 md:hidden">
+        {rows.map((row) => (
+          <section class="rounded-[20px] border border-ld-border bg-ld-surface p-4">
+            <h2 class="text-base font-semibold text-ld-text">{row.feature}</h2>
+            <dl class="mt-3 flex flex-col gap-2.5 text-sm">
+              <div class="rounded-xl border border-ld-accent/30 bg-ld-accent/5 p-3">
+                <dt class="ld-eyebrow text-ld-accent">LinkDroid</dt>
+                <dd class="m-0 mt-1 text-base leading-[1.5] text-ld-text">
+                  {row.linkdroid}
+                </dd>
+              </div>
+              <div class="rounded-xl border border-ld-border bg-ld-bg p-3">
+                <dt class="ld-eyebrow text-ld-muted">
+                  scrcpy (official README)
+                </dt>
+                <dd class="m-0 mt-1 text-base leading-[1.5] text-ld-muted">
+                  {row.scrcpy}
+                </dd>
+              </div>
+            </dl>
+          </section>
+        ))}
+      </div>
+
+      <!-- Desktop comparison table -->
+      <div class="mt-10 hidden overflow-x-auto rounded-2xl border border-ld-border bg-ld-surface md:block">
         <table class="w-full border-collapse text-left text-sm">
           <thead>
             <tr class="border-b border-ld-border text-xs text-ld-muted">

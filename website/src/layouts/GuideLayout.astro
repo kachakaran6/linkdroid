@@ -84,7 +84,7 @@ const defaultJsonLd = [
       </header>
 
       <div class="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-[minmax(0,68ch)_280px] lg:gap-12">
-        <div class="ld-prose flex min-w-0 flex-col gap-5 text-base leading-[1.55] text-ld-muted sm:gap-6 [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:text-ld-text [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:text-ld-text [&_li]:leading-[1.55] [&_ol]:m-0 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-2 [&_ol]:pl-5 [&_p]:m-0 [&_p]:leading-[1.55] [&_strong]:text-ld-text [&_ul]:m-0 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
+        <div class="ld-prose flex min-w-0 flex-col gap-5 text-base leading-[1.55] text-ld-muted sm:gap-6 [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:text-ld-text [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:text-ld-text [&_li]:leading-[1.55] [&_ol]:m-0 [&_ol]:flex [&_ol]:list-decimal [&_ol]:flex-col [&_ol]:gap-2 [&_ol]:pl-5 [&_p]:m-0 [&_p]:leading-[1.55] [&_strong]:text-ld-text [&_ul]:m-0 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
           <slot />
         </div>
 
@@ -114,7 +114,7 @@ const defaultJsonLd = [
                     class="inline-flex min-h-11 items-center gap-1.5 text-ld-accent no-underline hover:underline"
                   >
                     <span>{item.label}</span>
-                    <Icon name="arrow-right" size={14} />
+                    <Icon name="arrow-right" size={14} class="shrink-0" />
                   </a>
                 </li>
               ))}

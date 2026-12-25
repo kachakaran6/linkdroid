@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 let activeLenis: Lenis | null = null;
 let tickerCallback: ((time: number) => void) | null = null;
@@ -107,19 +107,22 @@ export function initMotion(): void {
 
   // Lenis smooth scroll on desktop fine-pointer devices only (never on touch)
   if (isDesktopPointer && window.innerWidth >= 768) {
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    activeLenis = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
+    void import("lenis").then(({ default: LenisClass }) => {
+      if (activeLenis) return;
+      const lenis = new LenisClass({
+        duration: 1.05,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      activeLenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
 
-    tickerCallback = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+      tickerCallback = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    });
   }
 
   // 1. Hero headline entrance (< 0.6s total, keep opacity=1 for fast LCP)
@@ -155,10 +158,10 @@ export function initMotion(): void {
         strokeDasharray: length,
         strokeDashoffset: length,
       });
-      gsap.set(heroScreen, { scale: 0.96, opacity: 0.85 });
-      gsap.set(heroToolbar, { y: 16, opacity: 0 });
+      gsap.set(heroScreen, { scale: 0.98, opacity: 0.92 });
+      gsap.set(heroToolbar, { y: 6, opacity: 0.9 });
       if (cablePulse) {
-        gsap.set(cablePulse, { opacity: 0, x: 0 });
+        gsap.set(cablePulse, { opacity: 0.85, x: 0 });
       }
 
       const heroTl = gsap.timeline({
@@ -176,7 +179,7 @@ export function initMotion(): void {
         .to(cablePath, { strokeDashoffset: 0, duration: 0.45, ease: "none" })
         .to(
           cablePulse,
-          { opacity: 1, x: 196, duration: 0.45, ease: "none" },
+          { opacity: 1, x: 92, duration: 0.45, ease: "none" },
           "<",
         )
         .to(
@@ -287,7 +290,7 @@ export function initMotion(): void {
               activePulse,
               useMobileSvg
                 ? { opacity: 1, y: 44, duration: 0.45, ease: "power2.out" }
-                : { opacity: 1, x: 196, duration: 0.45, ease: "power2.out" },
+                : { opacity: 1, x: 92, duration: 0.45, ease: "power2.out" },
               "<",
             );
           }

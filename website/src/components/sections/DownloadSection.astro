@@ -87,7 +87,7 @@ const psVerifyCommand = `Get-FileHash .\\${release.windowsAsset?.name ?? "LinkDr
                   {release.publishedDateFormatted}
                 </dd>
               </div>
-              <div class="min-w-0">
+              <div class="col-span-2 min-w-0 border-t border-ld-border pt-3">
                 <dt class="text-ld-muted">Asset</dt>
                 <dd class="m-0 mt-0.5 font-semibold text-ld-text [overflow-wrap:anywhere]">
                   {release.windowsAsset?.name ?? "LinkDroid-Setup.exe"}
@@ -183,7 +183,7 @@ const psVerifyCommand = `Get-FileHash .\\${release.windowsAsset?.name ?? "LinkDr
                   {release.publishedDateFormatted}
                 </dd>
               </div>
-              <div class="min-w-0">
+              <div class="col-span-2 min-w-0 border-t border-ld-border pt-3">
                 <dt class="text-ld-muted">Asset</dt>
                 <dd class="m-0 mt-0.5 font-semibold text-ld-text [overflow-wrap:anywhere]">
                   {release.androidAsset?.name ?? "LinkDroid.apk"}

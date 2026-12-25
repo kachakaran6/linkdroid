@@ -121,78 +121,102 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <PcLinkSheet />
 
     {enableMotion && <script>
-      import { initMotion } from "@/scripts/motion";
-      const start = () => {
-        requestAnimationFrame(() => initMotion());
+      const runMotion = () => {
+        import("@/scripts/motion").then(({ initMotion }) => {
+          requestAnimationFrame(() => initMotion());
+        });
       };
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(start, { timeout: 1200 });
+      const scheduleMotion = () => {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(runMotion, { timeout: 2000 });
+        } else {
+          setTimeout(runMotion, 120);
+        }
+      };
+      if (document.readyState === "complete") {
+        scheduleMotion();
       } else {
-        globalThis.addEventListener(
-          "DOMContentLoaded",
-          () => setTimeout(start, 60),
-          { once: true },
-        );
+        window.addEventListener("load", scheduleMotion, { once: true });
       }
     </script>}
-    {SITE_CONFIG.gaMeasurementId && (
-      <>
-        <script is:inline define:vars={{ gaId: SITE_CONFIG.gaMeasurementId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            // eslint-disable-next-line prefer-rest-params
-            window.dataLayer.push(arguments);
-          }
-          window.gtag = gtag;
-          gtag("consent", "default", {
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
-            analytics_storage: "denied",
-            wait_for_update: 500,
-          });
-          gtag("js", new Date());
-          gtag("config", gaId, {
-            anonymize_ip: true,
-            allow_google_signals: false,
-            allow_ad_personalization_signals: false,
-          });
+    {SITE_CONFIG.gaMeasurementId && <script
+      is:inline
+      define:vars={{ gaId: SITE_CONFIG.gaMeasurementId }}
+    >
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+      gtag("js", new Date());
+      gtag("config", gaId, {
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
 
-          document.querySelectorAll("[data-track-download]").forEach((el) => {
-            el.addEventListener("click", () => {
-              const eventName = el.getAttribute("data-track-download");
-              if (!eventName) return;
-              gtag("event", eventName, {
-                event_category: "download",
-                transport_type: "beacon",
-              });
-            });
+      document.querySelectorAll("[data-track-download]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const eventName = el.getAttribute("data-track-download");
+          if (!eventName) return;
+          gtag("event", eventName, {
+            event_category: "download",
+            transport_type: "beacon",
           });
+        });
+      });
 
-          document.querySelectorAll("details").forEach((el) => {
-            el.addEventListener("toggle", () => {
-              if (!el.open) return;
-              const label =
-                el.querySelector("summary")?.textContent?.trim() || "faq";
-              gtag("event", "accordion_open", {
-                event_label: label.slice(0, 80),
-              });
-            });
+      document.querySelectorAll("details").forEach((el) => {
+        el.addEventListener("toggle", () => {
+          if (!el.open) return;
+          const label =
+            el.querySelector("summary")?.textContent?.trim() || "faq";
+          gtag("event", "accordion_open", {
+            event_label: label.slice(0, 80),
           });
+        });
+      });
 
-          document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const theme =
-                document.documentElement.getAttribute("data-theme") || "system";
-              gtag("event", "theme_switch", { theme });
-            });
-          });
-        </script>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaMeasurementId}`}
-        ></script>
-      </>
-    )}
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const theme =
+            document.documentElement.getAttribute("data-theme") || "system";
+          gtag("event", "theme_switch", { theme });
+        });
+      });
+
+      let gaLoaded = false;
+      const loadGa = () => {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(s);
+      };
+      const scheduleGa = () => {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(loadGa, { timeout: 2500 });
+        } else {
+          setTimeout(loadGa, 1500);
+        }
+      };
+      if (document.readyState === "complete") {
+        scheduleGa();
+      } else {
+        window.addEventListener("load", scheduleGa, { once: true });
+      }
+      ["pointerdown", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, loadGa, { once: true, passive: true });
+      });
+    </script>}
   </body>
 </html>

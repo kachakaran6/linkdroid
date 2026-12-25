@@ -13,18 +13,18 @@ const { version } = Astro.props;
   class="border-t border-ld-border bg-ld-surface pt-14 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
 >
   <div class="ld-container">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-      <div class="min-w-0">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-10">
+      <div class="col-span-2 min-w-0 lg:col-span-1">
         <p class="text-base font-semibold text-ld-text">LinkDroid</p>
         <p class="mt-2 text-base leading-[1.55] text-ld-muted">
           {SITE_CONFIG.tagline}
         </p>
-        <p class="ld-mono-meta mt-4 text-ld-muted">Version {version}</p>
+        <p class="ld-mono-meta mt-3 text-ld-muted">Version {version}</p>
       </div>
 
       <div class="min-w-0">
         <h2 class="ld-eyebrow text-ld-text">Product</h2>
-        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
+        <ul class="mt-3 flex list-none flex-col gap-1 p-0 text-sm">
           <li>
             <a
               href="/download"
@@ -61,8 +61,40 @@ const { version } = Astro.props;
       </div>
 
       <div class="min-w-0">
+        <h2 class="ld-eyebrow text-ld-text">Project</h2>
+        <ul class="mt-3 flex list-none flex-col gap-1 p-0 text-sm">
+          <li>
+            <a
+              href={SITE_CONFIG.githubUrl}
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+              rel="noopener noreferrer"
+            >
+              GitHub repository
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${SITE_CONFIG.githubUrl}/releases`}
+              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
+              rel="noopener noreferrer"
+            >
+              Watch releases
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${SITE_CONFIG.supportEmail}`}
+              class="inline-flex min-h-11 items-center break-all text-xs text-ld-muted no-underline [overflow-wrap:anywhere] hover:text-ld-text sm:text-sm"
+            >
+              {SITE_CONFIG.supportEmail}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 min-w-0 lg:col-span-1 lg:col-start-3 lg:row-start-1">
         <h2 class="ld-eyebrow text-ld-text">Guides</h2>
-        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
+        <ul class="mt-3 flex list-none flex-col gap-1 p-0 text-sm">
           <li>
             <a
               href="/guides/mirror-android-to-pc-usb"
@@ -93,38 +125,6 @@ const { version } = Astro.props;
               class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
             >
               Control Android from PC
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="min-w-0">
-        <h2 class="ld-eyebrow text-ld-text">Project</h2>
-        <ul class="mt-3 flex list-none flex-col gap-2 p-0 text-sm">
-          <li>
-            <a
-              href={SITE_CONFIG.githubUrl}
-              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
-              rel="noopener noreferrer"
-            >
-              GitHub repository
-            </a>
-          </li>
-          <li>
-            <a
-              href={`${SITE_CONFIG.githubUrl}/releases`}
-              class="inline-flex min-h-11 items-center text-ld-muted no-underline hover:text-ld-text"
-              rel="noopener noreferrer"
-            >
-              Watch releases
-            </a>
-          </li>
-          <li>
-            <a
-              href={`mailto:${SITE_CONFIG.supportEmail}`}
-              class="inline-flex min-h-11 items-center break-all text-ld-muted no-underline [overflow-wrap:anywhere] hover:text-ld-text"
-            >
-              {SITE_CONFIG.supportEmail}
             </a>
           </li>
         </ul>

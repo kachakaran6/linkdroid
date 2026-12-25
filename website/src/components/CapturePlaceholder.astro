@@ -30,6 +30,7 @@ const {
 } = Astro.props;
 
 const isDev = import.meta.env.DEV;
+const hasSlot = Astro.slots.has("default");
 ---
 
 {isDev ? (
@@ -50,6 +51,10 @@ const isDev = import.meta.env.DEV;
       </p>
     )}
   </figure>
+) : hasSlot ? (
+  <div class="w-full min-w-0" role="group" aria-label={label}>
+    <slot />
+  </div>
 ) : (
   <div
     class="flex w-full items-start gap-3 rounded-xl border border-ld-border bg-ld-bg p-4 text-left"
