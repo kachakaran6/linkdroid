@@ -111,7 +111,9 @@ async function inspectPage(
         }
       });
       obs.observe({ type: "layout-shift", buffered: true });
-    } catch {}
+    } catch {
+      // PerformanceObserver layout-shift is optional across browsers
+    }
 
     // Scroll down gradually to trigger scroll scenes and measure CLS
     const totalHeight = document.documentElement.scrollHeight;
@@ -321,7 +323,9 @@ async function runEngine(
                   `sec-${engineName}-${vp.name}-${theme}-${String(i + 1).padStart(2, "0")}.png`,
                 ),
               });
-            } catch {}
+            } catch {
+              // Skip section screenshot if detached or scrolled out
+            }
           }
         }
 
